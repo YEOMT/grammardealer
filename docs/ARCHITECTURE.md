@@ -1,3 +1,16 @@
+# 0.16.1 Firestore Top50 경계
+
+- `hallOfFame`는 실제 DEFEAT/CONTENT_COMPLETE에서 로컬 최고 기록과 종료 근거를 먼저 저장한다. 네트워크는 결과/엔딩 표시를 기다리게 하지 않는다. 기존 전투·보상 상태 커밋은 계속 RunController만 수행한다.
+- 현재 정책의 엄격한 개인 최고 개선만 영속 후보가 된다. 이전 정책 후보/개인 기록은 보존하고 종료 근거 없는 옛 pending은 전송하지 않는다. UID·requestKey가 늦은 응답의 신규 후보 삭제를 막는다.
+- `firebaseAnonymousAuth`는 기존 `syntax-atlas-hall` 앱/익명 UID와 브라우저 영속 인증을 유지한다. `firestoreHallTransport`는 일회성 서버 읽기와 최대3회 트랜잭션 시도만 사용하며 realtime listener는 설치하지 않는다.
+- 로비에서 명예의 전당을 열 때 board 한 문서(최대50행)를 읽는다. 제출 후보는 작은 cut 문서를 먼저 확인하고, 가능할 때만 트랜잭션에서 최신 board/cut을 다시 읽어 비교한다. 전투/새 원정으로 장면이 바뀌면 대기 중 후속 요청을 취소한다. 이미 서버에 전달된 요청의 수신 완료가 게임 정산을 재실행하지 않는다.
+- `shared/firestoreHallContract`는 공개 최소3필드 후보와 UID/acceptedOrder가 추가된 행을 정의한다. 진행도 우선, 최종 클리어 동률에서만 데미지 우선, 완전 동점은 기존 유지다. 개인 문장·runId·공격 원문은 upload 경로에 없다.
+- Firestore `syntaxAtlasHall/board`에 `rows` map과 정렬 `order`를 함께 저장하며 최대50명만 존재한다. `syntaxAtlasHall/cut`은 마지막 순위의 작은 메타데이터다. 탈락자 문서/전체 이력은 만들지 않는다.
+- Rules는 자기 행 신규/엄격 개선과 full50의 기존 마지막 UID 탈락만 허용한다. 나머지 행과 상대 순서가 불변이고 새 자기 행의 양옆 정렬을 확인하므로 기존 정렬에서 한 행의 삽입만 허용된다. 두 문서는 `getAfter`와 동일 revision으로 원자적 갱신을 요구한다. 전체 문서 삭제/다른 경로/목록 조회는 금지한다.
+- 앱 버전만 변경하고 local contract/기존 IDB stores는 유지한다. 과거 Functions 파일은 역사적 단위 검사용이며 활성 Firebase 배포 설정과 production import에서 제외했다.
+
+[실제 검증](FIRESTORE_HALL_0.16.1_REPORT.md), [연결과 한계](HALL_FIRESTORE_SETUP.md). 아래 Firebase Functions 설명은 이전 설계다.
+
 # 0.16.0 표시 자산과 기록 경계
 
 - `sceneAssets`/`monsterAssetsLater`는 원본 경로·공통 기하·확정 골렘 상태만 매핑한다. `monsterArt`는 IMPACT에 피격하고 기존 view의 취소/늦은 로딩을 정리한다. 게임 계산과 원정 상태에 에셋 필드를 추가하지 않는다.

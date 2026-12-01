@@ -40,26 +40,32 @@ try{
     await boot(844,390,true);await page.evaluate(async()=>{
       const {openHallOfFame}=await import('/src/ui/hallOfFame.js');window.hallUI={calls:0,state:'UNCONFIGURED',entries:[],own:{displayName:'QA',clearedBattles:49,bestDamage:9000,bestSentence:'I go.'}};
       hallUI.service={getStatus:async()=>({state:hallUI.state,persistent:true}),getOwnBest:async()=>hallUI.own,listTop:async()=>{hallUI.calls++;if(hallUI.fail)throw Error('test network');if(hallUI.slow)return new Promise(resolve=>hallUI.resolve=resolve);return {uid:'mine',entries:hallUI.entries};}};
-      hallUI.open=()=>hallUI.view=openHallOfFame(hallUI.service,{profile:{playerId:'local'}});hallUI.open();
+      hallUI.retries=0;hallUI.open=()=>hallUI.view=openHallOfFame(hallUI.service,{profile:{playerId:'local'},onRetrySubmission:async()=>{hallUI.retries++;hallUI.state='REGISTERED';}});hallUI.open();
     });
     await expect(page.locator('.hall-connection')).toHaveText('공용 명예의 전당 미연결');assert.equal(await page.evaluate(()=>hallUI.calls),0);
     await page.getByRole('button',{name:'명예의 전당 닫기',exact:true}).click();
     await page.evaluate(()=>{hallUI.state='REGISTERED';hallUI.entries=[{uid:'mine',displayName:'<img src=x onerror=alert(1)>',clearedBattles:50,bestDamage:900,bestSentence:'I <think> & go.'},{uid:'other',displayName:'QA',clearedBattles:49,bestDamage:9000,bestSentence:'I go.'}];hallUI.open();});
     await expect(page.locator('.hall-entry')).toHaveCount(2);assert.equal(await page.evaluate(()=>hallUI.calls),1);
     await expect(page.locator('.hall-own')).toHaveCount(1);await expect(page.locator('.hall-entry img')).toHaveCount(0);
-    await page.locator('.hall-entry summary').first().tap();await expect(page.locator('.hall-entry').first().locator('.hall-sentence')).toBeVisible();
-    await expect(page.locator('.hall-entry').first().locator('.hall-sentence')).toHaveText('I <think> & go.');
-    await page.locator('#hall-refresh').tap();await expect(page.locator('.hall-entry')).toHaveCount(2);assert.equal(await page.evaluate(()=>hallUI.calls),2);
+    // Firestore publishes no sentence, and a lobby opening performs only one public read.
+    await expect(page.locator('.hall-entry .hall-sentence')).toHaveCount(0);
+    await expect(page.locator('#hall-refresh')).toHaveCount(0);
+    await page.locator('.hall-row').first().tap();assert.equal(await page.evaluate(()=>hallUI.calls),1);
+    await expect(page.locator('.hall-name').first()).toHaveText('<img src=x onerror=alert(1)>');
     const closeHall=async()=>{await page.evaluate(()=>hallUI.view.close());await expect(page.locator('.hall-dialog')).toHaveCount(0);};
     await closeHall();await page.evaluate(()=>{hallUI.state='OUTSIDE_TOP50';hallUI.entries=[];hallUI.open();});
     await expect(page.locator('.hall-own-position')).toContainText('50위 밖');await expect(page.locator('.hall-local-best')).toContainText('49/50');
+    await expect(page.locator('.hall-local-best .hall-sentence')).toHaveText('I go.');
+    await closeHall();await page.evaluate(()=>{hallUI.state='PENDING';hallUI.open();});
+    await expect(page.getByRole('button',{name:'전송 다시 시도',exact:true})).toBeVisible();const readsBeforeRetry=await page.evaluate(()=>hallUI.calls);
+    await page.getByRole('button',{name:'전송 다시 시도',exact:true}).tap();await expect(page.locator('.hall-connection')).toHaveText('등록 완료');assert.equal(await page.evaluate(()=>hallUI.calls),readsBeforeRetry);assert.equal(await page.evaluate(()=>hallUI.retries),1);
     await closeHall();await context.setOffline(true);await page.evaluate(()=>hallUI.open());await expect(page.locator('.hall-connection')).toContainText('오프라인');await context.setOffline(false);
     await closeHall();await page.evaluate(()=>{hallUI.fail=true;hallUI.open();});await expect(page.locator('.hall-connection')).toHaveText('랭킹을 불러오지 못했습니다');
     await closeHall();await page.evaluate(()=>{hallUI.fail=false;hallUI.slow=true;hallUI.open();});await page.waitForFunction(()=>typeof hallUI.resolve==='function');
     await page.evaluate(()=>{hallUI.view.close();hallUI.resolve({entries:[],uid:'mine'});});await page.waitForTimeout(30);await expect(page.locator('.hall-dialog')).toHaveCount(0);
     await page.evaluate(()=>{hallUI.slow=false;hallUI.state='REGISTERED';hallUI.entries=[{uid:'mine',displayName:'여행자',clearedBattles:50,bestDamage:900,bestSentence:'I give you a book.'},{uid:'other',displayName:'아틀라스',clearedBattles:49,bestDamage:9000,bestSentence:'I go.'}];hallUI.open();});
-    await expect(page.locator('.hall-entry')).toHaveCount(2);await page.locator('.hall-entry summary').first().tap();await capture('hall-phone');
-    return {unconfiguredNoQuery:true,queryOnlyOpenRefresh:true,textSafe:true,ownRow:true,outsideNoInventedRank:true,offlineErrorDistinct:true,lateCloseSafe:true};
+    await expect(page.locator('.hall-entry')).toHaveCount(2);await capture('hall-phone');
+    return {unconfiguredNoQuery:true,oneQueryPerOpen:true,retryDoesNotQueryBoard:true,publicSentenceAbsent:true,localSentenceRetained:true,textSafe:true,ownRow:true,outsideNoInventedRank:true,offlineErrorDistinct:true,lateCloseSafe:true};
   });
   await check('C-lobby-button-order-and-access',async()=>{
     const boxes=[];

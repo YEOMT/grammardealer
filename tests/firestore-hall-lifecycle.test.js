@@ -1,0 +1,84 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {HallOfFameService,buildHallCandidate,emptyHallState,mergeHallCapture,HALL_SUBMISSION_POLICY,isEndedHallRun,shouldCaptureHallResult,HALL_CURRENT_RULESET} from '../src/services/hallOfFame.js';
+import {buildBestAttackSnapshot,buildClearRecord} from '../src/services/clearLeaderboard.js';
+const profile={playerId:'local-owner',displayName:'여행자'};
+function run(n=49,power=1000,id='run-ended'){
+ const r={version:'0.14.0',playFeedbackPolicy:'play-feedback.0.15.0',runId:id,config:{},revision:20,status:n===50?'CONTENT_COMPLETE':'DEFEAT',progress:{battleNumber:Math.min(n+1,50),stageId:'stage.final',contentBoundary:n===50?'FINAL50_CLEAR':null},settlementIds:Array.from({length:n},(_,i)=>`${id}:${i+1}:VICTORY`),finale:{}};
+ r.finale.bestAttackSnapshot=buildBestAttackSnapshot({run:r,resolution:{attackId:id+'.attack',accepted:true,status:'VALID',finalPower:power,actualHpLoss:10,overkill:power-10,versions:{language:'0.14.0',balance:'0.10.2'},sentenceSnapshot:{orderedTokens:[{cardDefId:'card.i',lexemeId:'lex.i',selectionId:'form.i',surface:'I'},{cardDefId:'card.run',lexemeId:'lex.run',selectionId:'form.run.past',surface:'ran'}],punctuation:[]}}});
+ if(n===50){r.clearKind='FINAL_CLEAR';r.finale.clearRecord=buildClearRecord({runId:id,playerId:profile.playerId,displayName:profile.displayName,campaignVersion:r.version,rulesetId:HALL_CURRENT_RULESET,bestAttackSnapshot:r.finale.bestAttackSnapshot,completionEvidence:{boundary:'FINAL50_CLEAR',phaseClearReceipts:[48,49,50].map(battleNumber=>({battleNumber,runId:id,settlementId:`${id}:${battleNumber}:VICTORY`}))},eligible:true});}
+ return r;
+}
+function store(initial=emptyHallState()){
+ let state=structuredClone(initial);return{available:true,archives:[],async getHallState(){return structuredClone(state);},async updateHallState(fn,archive){state=fn(structuredClone(state));if(archive)this.archives.push(archive);return structuredClone(state);}};
+}
+function transport(){return{configured:true,calls:{auth:0,cut:0,submit:0,list:0},async getUid(){this.calls.auth++;return 'owner';},async readCut(){this.calls.cut++;return null;},async submit(){this.calls.submit++;return {status:'REGISTERED'};},async listTop(){this.calls.list++;return[];}};}
+const cut=(clearedBattles,bestDamage=1000)=>({schemaVersion:1,revision:100,count:50,uid:'cut-owner',clearedBattles,bestDamage,acceptedOrder:50});
+const yieldToCallbacks=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('Firestore capture boundary excludes victories, ongoing/restored games and lobby exit',async()=>{
+ const db=store(),remote=transport(),service=new HallOfFameService({store:db,transport:remote});
+ for(const status of ['STAGE_INTRO','BATTLE','REWARD','BETWEEN_BATTLES','SHOP','STAGE_CLEAR','GAME_OVER']){
+  const ongoing={...run(),status};assert.equal(isEndedHallRun(ongoing),false);assert.equal(shouldCaptureHallResult(null,ongoing,{restored:true}),false);assert.equal(await service.capture(ongoing,profile),null);
+ }
+ assert.deepEqual(await db.getHallState(),emptyHallState());assert.deepEqual(remote.calls,{auth:0,cut:0,submit:0,list:0});
+ for(const ended of [run(),run(50)]){assert.equal(shouldCaptureHallResult({runId:ended.runId,status:'BATTLE'},ended),true);assert.equal(shouldCaptureHallResult(ended,ended),false);assert.equal(shouldCaptureHallResult(null,ended,{restored:true}),true);}
+});
+
+test('only a strict ended personal improvement queues; incomplete ties ignore damage and keep the whole prior run',async()=>{
+ const db=store(),service=new HallOfFameService({store:db,transport:transport()});
+ await service.capture(run(48,1000,'first'),profile);const first=await db.getHallState();
+ await service.capture(run(48,100000,'same-progress'),{...profile,displayName:'renamed'});assert.deepEqual(await db.getHallState(),first);
+ await service.capture(run(47,999999,'lower-progress'),profile);assert.deepEqual(await db.getHallState(),first);
+ await service.capture(run(49,500,'higher-progress'),profile);assert.equal((await service.getOwnBest({playerId:profile.playerId})).runId,'higher-progress');
+ const row=Object.values((await db.getHallState()).pending)[0];assert.equal(row.policy,HALL_SUBMISSION_POLICY);assert.equal(row.endedRunId,'higher-progress');assert.equal(row.endedStatus,'DEFEAT');assert.equal(row.candidate.bestDamage,500);
+ await service.capture(run(50,100,'clear-first'),profile);await service.capture(run(50,200,'clear-better'),profile);
+ const best=await service.getOwnBest({playerId:profile.playerId});assert.equal(best.runId,'clear-better');assert.equal(best.bestSentence,'I ran');assert.equal(db.archives.length,2);
+});
+
+test('legacy pending and registration status stay local; no auth or cutoff query without ended policy evidence',async()=>{
+ const candidate=buildHallCandidate(run(),profile),legacy=mergeHallCapture(emptyHallState(),candidate,profile.playerId,'owner');
+ const db=store(legacy),remote=transport(),service=new HallOfFameService({store:db,transport:remote});
+ assert.equal((await service.flush()).status,'EMPTY');assert.deepEqual(await db.getHallState(),legacy);assert.equal((await service.getStatus({playerId:profile.playerId})).state,'LOCAL_ONLY');assert.equal(remote.calls.auth,0);
+ await service.capture(run(50,20,'new-clear'),profile);assert.equal(Object.keys((await db.getHallState()).pending).length,2);
+ await service.flush();assert.equal(Object.keys((await db.getHallState()).pending).length,1);assert.deepEqual(Object.values((await db.getHallState()).pending)[0],Object.values(legacy.pending)[0]);
+});
+
+test('cutoff is read once only for a new ended best; ties/outside cut do not submit a board transaction',async()=>{
+ const db=store(),remote=transport();remote.readCut=async()=>{remote.calls.cut++;return cut(49,1);};
+ const service=new HallOfFameService({store:db,transport:remote});await service.capture(run(49,99999),profile);
+ assert.equal((await service.flush()).status,'COMPLETE');assert.equal(remote.calls.cut,1);assert.equal(remote.calls.submit,0);assert.equal((await service.getStatus({playerId:profile.playerId})).state,'OUTSIDE_TOP50');
+ await service.capture(run(49,999999,'equal-progress'),profile);await service.flush();assert.equal(remote.calls.cut,1);
+ await service.capture(run(50,100,'qualifying-clear'),profile);await service.flush();assert.equal(remote.calls.cut,2);assert.equal(remote.calls.submit,1);
+});
+
+test('local result/archive capture completes without waiting for any network or authentication',async()=>{
+ const db=store(),remote=transport();remote.getUid=async()=>new Promise(()=>{});
+ const service=new HallOfFameService({store:db,transport:remote});const ended=run(50);
+ await service.capture(ended,profile);assert.equal(db.archives.length,1);assert.equal(db.archives[0].completedRun.runId,ended.runId);assert.equal(Object.keys((await db.getHallState()).pending).length,1);assert.deepEqual(remote.calls,{auth:0,cut:0,submit:0,list:0});
+});
+
+test('a combat/new-run guard stops before auth and stops stale auth/cut callbacks before the next request',async()=>{
+ for(const blockedAt of ['before-auth','after-auth','after-cut']){
+  const db=store(),remote=transport(),service=new HallOfFameService({store:db,transport:remote});await service.capture(run(),profile);
+  let allowed=blockedAt!=='before-auth',release;
+  if(blockedAt==='after-auth')remote.getUid=()=>{remote.calls.auth++;return new Promise(resolve=>{release=()=>resolve('owner');});};
+  if(blockedAt==='after-cut')remote.readCut=()=>{remote.calls.cut++;return new Promise(resolve=>{release=()=>resolve(null);});};
+  const pending=service.flush({shouldContinue:()=>allowed});
+  if(blockedAt!=='before-auth'){while(!release)await yieldToCallbacks();allowed=false;release();}
+  assert.equal((await pending).status,'PENDING');assert.equal(remote.calls.submit,0);assert.equal(remote.calls.cut,blockedAt==='after-cut'?1:0);assert.equal(Object.keys((await db.getHallState()).pending).length,1);
+ }
+});
+
+test('late ranking-auth completion cannot issue a public board read after the lobby closes',async()=>{
+ const remote=transport();let allowed=true,release;remote.getUid=()=>new Promise(resolve=>{release=()=>resolve('owner');});
+ const service=new HallOfFameService({store:store(),transport:remote}),read=service.listTop({shouldContinue:()=>allowed});
+ allowed=false;release();await assert.rejects(read,{code:'cancelled'});assert.equal(remote.calls.list,0);
+});
+
+test('Firestore setup/auth/quota/network failures keep durable candidates without an automatic retry loop',async()=>{
+ for(const code of ['permission-denied','unauthenticated','unavailable','deadline-exceeded','resource-exhausted','aborted','cancelled','hall/cancelled','invalid-response']){
+  const db=store(),remote=transport();remote.readCut=async()=>{remote.calls.cut++;throw Object.assign(Error('temporary'),{code});};
+  const service=new HallOfFameService({store:db,transport:remote});await service.capture(run(),profile);assert.equal((await service.flush()).status,'PENDING',code);await yieldToCallbacks();assert.equal(remote.calls.cut,1,code);assert.equal(remote.calls.submit,0);assert.equal(Object.keys((await db.getHallState()).pending).length,1);
+ }
+});

@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function anonymous() {
+   return request.auth != null && request.auth.uid.size() > 0 && request.auth.uid.size() <= 128
+    && request.auth.token.firebase.sign_in_provider == 'anonymous';
+  }
+  function better(a, b) {
+   return a.clearedBattles > b.clearedBattles
+    || (a.clearedBattles == 50 && b.clearedBattles == 50 && a.bestDamage > b.bestDamage);
+  }
+  function before(a, b) {
+   return better(a,b) || (!better(b,a) && a.acceptedOrder < b.acceptedOrder);
+  }
+  function validRow(row, uid, revision) {
+   return row.keys().hasOnly(['uid','displayName','clearedBattles','bestDamage','acceptedOrder'])
+    && row.uid == uid && row.displayName is string && row.displayName.size() > 0 && row.displayName.size() <= 30
+    // Match ECMAScript trim whitespace exactly; RE2 \\s alone misses NBSP and full-width space.
+    && row.displayName.matches('[\\s\\S]*[^\\x{0009}-\\x{000D}\\x{0020}\\x{00A0}\\x{1680}\\x{2000}-\\x{200A}\\x{2028}\\x{2029}\\x{202F}\\x{205F}\\x{3000}\\x{FEFF}][\\s\\S]*')
+    && row.clearedBattles is int && row.clearedBattles >= 0 && row.clearedBattles <= 50
+    && row.bestDamage is int && row.bestDamage >= 0 && row.bestDamage <= 9007199254740991
+    && row.acceptedOrder == revision;
+  }
+  function validBoardShape(board) {
+   return board.keys().hasOnly(['schemaVersion','revision','rows','order','insertedIndex'])
+    && board.schemaVersion == 1 && board.revision is int && board.revision >= 1 && board.revision <= 9007199254740991
+    && board.rows is map && board.rows.size() >= 1 && board.rows.size() <= 50
+    && board.order is list && board.order.size() == board.rows.size()
+    && board.order.toSet() == board.rows.keys().toSet()
+    && board.insertedIndex is int && board.insertedIndex >= 0 && board.insertedIndex < board.order.size();
+  }
+  function matchingCut(board, cut) {
+   let last = board.rows[board.order[board.order.size()-1]];
+   return cut.keys().hasOnly(['schemaVersion','revision','count','uid','clearedBattles','bestDamage','acceptedOrder'])
+    && cut.schemaVersion == 1 && cut.revision == board.revision && cut.count == board.rows.size()
+    && cut.uid == last.uid && cut.clearedBattles == last.clearedBattles
+    && cut.bestDamage == last.bestDamage && cut.acceptedOrder == last.acceptedOrder;
+  }
+  function matchingAfterCut(board) {
+   return matchingCut(board, getAfter(/databases/$(database)/documents/syntaxAtlasHall/cut).data);
+  }
+  function adjacentOrder(board, uid) {
+   let i = board.insertedIndex;
+   return board.order[i] == uid
+    && (i == 0 || before(board.rows[board.order[i-1]], board.rows[uid]))
+    && (i == board.order.size()-1 || before(board.rows[uid], board.rows[board.order[i+1]]));
+  }
+  function initialBoard(board) {
+   return validBoardShape(board) && board.revision == 1 && board.rows.size() == 1
+    && board.order == [request.auth.uid] && board.insertedIndex == 0
+    && validRow(board.rows[request.auth.uid], request.auth.uid, 1) && matchingAfterCut(board);
+  }
+  function updateBoard(old, next) {
+   let uid = request.auth.uid;
+   let fresh = !(uid in old.rows);
+   let removed = fresh && old.rows.size() == 50 ? old.order[49] : '';
+   let diff = next.rows.diff(old.rows);
+   return validBoardShape(next) && next.revision == old.revision + 1
+    && validRow(next.rows[uid], uid, next.revision)
+    && (fresh || better(next.rows[uid], old.rows[uid]))
+    && (removed == '' || better(next.rows[uid], old.rows[removed]))
+    && diff.addedKeys().hasOnly([uid]) && diff.changedKeys().hasOnly([uid])
+    && diff.removedKeys() == (removed == '' ? [].toSet() : [removed].toSet())
+    && next.rows.size() == old.rows.size() + (fresh ? 1 : 0) - (removed == '' ? 0 : 1)
+    && next.order.removeAll([uid, removed]) == old.order.removeAll([uid, removed])
+    && adjacentOrder(next, uid) && matchingAfterCut(next);
+  }
+  match /syntaxAtlasHall/board {
+   allow get: if anonymous();
+   allow create: if anonymous() && initialBoard(request.resource.data);
+   allow update: if anonymous() && updateBoard(resource.data, request.resource.data);
+   allow delete: if false;
+  }
+  match /syntaxAtlasHall/cut {
+   allow get: if anonymous();
+   allow create: if anonymous() && request.resource.data.revision == 1
+    && matchingCut(getAfter(/databases/$(database)/documents/syntaxAtlasHall/board).data, request.resource.data);
+   allow update: if anonymous() && request.resource.data.revision == resource.data.revision + 1
+    && matchingCut(getAfter(/databases/$(database)/documents/syntaxAtlasHall/board).data, request.resource.data);
+   allow delete: if false;
+  }
+  // No collection listing, per-user history, alternate boards, arbitrary creation or deletion.
+  match /{document=**} { allow read, write: if false; }
+ }
+}

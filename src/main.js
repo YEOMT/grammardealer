@@ -3,8 +3,8 @@ import {showTransactionFeedback} from './ui/transactionFeedback.js';
 import './ui/playFeedback.css';
 import {openClearLeaderboard,renderFinalClear} from './ui/finale.js';
 import {LocalLeaderboardRepository,MemoryLeaderboardRepository,rulesetForRun} from './services/clearLeaderboard.js';
-import {HallOfFameService,HALL_CURRENT_RULESET} from './services/hallOfFame.js';
-import {createFirebaseHallTransport} from './services/firebaseHallTransport.js';
+import {HallOfFameService,HALL_CURRENT_RULESET,isEndedHallRun,shouldCaptureHallResult} from './services/hallOfFame.js';
+import {createFirestoreHallTransport} from './services/firestoreHallTransport.js';
 import {openHallOfFame,hallStatusText} from './ui/hallOfFame.js';
 import {renderEnding} from './ui/ending.js';
 import {installOrientationGate} from './ui/orientation.js';
@@ -46,7 +46,7 @@ const musicDirector=createMusicDirector(audio);
 const root=document.querySelector('#app');
 const firstPreparation=createFirstPreparationGate();
 const store=new LocalStore({registry});
-const hall=new HallOfFameService({store,transport:createFirebaseHallTransport()});
+const hall=new HallOfFameService({store,transport:createFirestoreHallTransport()});
 const debugSession=new URLSearchParams(location.search).has('debug');
 const sessionLeaderboard=new MemoryLeaderboardRepository();
 let rankingSessionFallback=false;
@@ -55,6 +55,7 @@ let profiles=[],profile=null,controller=null,cleanup=()=>{},combatView=null,pres
 const defaultSettings={speed:1,sfxVolume:45,bgmVolume:100,muted:false,effectsOff:false};
 let presentationAbort=null,presentationEpoch=0,combatOwner=null,cleanupGuide=()=>{};
 let endingOwner=null,persistedEndingRunId=null;
+let hallNetworkEpoch=0;
 let sessionSettings={...defaultSettings};
 const settings=()=>profile?.settings||sessionSettings;
 function applySettings(){const s=settings();audio.configure({muted:s.muted,volume:s.sfxVolume/100,bgmVolume:(s.bgmVolume??100)/100});document.body.classList.toggle('effects-off',s.effectsOff);}
@@ -70,16 +71,23 @@ function persistFinalClear(next,record){
  const frozen=structuredClone(next),snapshot=structuredClone(record);
  saveQueue=saveQueue.catch(()=>{}).then(()=>leaderboard().upsertClear(snapshot,{profile:frozen})).catch(async error=>{rankingSessionFallback=true;await sessionLeaderboard.upsertClear(snapshot);toast(`클리어는 완료했습니다. 기록은 이번 세션에 보존합니다: ${error.message}`);});return saveQueue;
 }
-function newController(){firstPreparation.clear();controller=new RunController({profile,onProfileEvent:(event,next)=>{if(event.type==='FINAL50_CLEAR')void persistFinalClear(next,event.clearRecord);else void persistProfile(next);}});}
+function newController(){hallNetworkEpoch++;firstPreparation.clear();controller=new RunController({profile,onProfileEvent:(event,next)=>{if(event.type==='FINAL50_CLEAR')void persistFinalClear(next,event.clearRecord);else void persistProfile(next);}});}
 function showClearLeaderboard(){void saveQueue.finally(()=>openClearLeaderboard(leaderboard(),{profile,version:controller?.getState()?.playFeedbackPolicy?'0.15.0':controller?.getState()?.version??'0.15.0',memory:!store.available||rankingSessionFallback}));}
-function showHallOfFame(){void saveQueue.finally(()=>openHallOfFame(hall,{profile,rulesetId:HALL_CURRENT_RULESET,onLocalLeaderboard:showClearLeaderboard,onRetrySubmission:()=>hall.flush()}));}
+function hallRequestGuard({lobbyOnly=false}={}){
+ const epoch=hallNetworkEpoch,owner=controller,playerId=profile?.playerId;
+ return()=>epoch===hallNetworkEpoch&&owner===controller&&playerId===profile?.playerId&&!starting&&location.hash!=='#sandbox'&&(location.hash!=='#game'||!lobbyOnly&&isEndedHallRun(controller?.getState()));
+}
+function showHallOfFame(){
+ if(starting||presenting)return;
+ if(location.hash==='#game'){if(!isEndedHallRun(controller?.getState()))return;changeRoute('lobby');}
+ const shouldContinue=hallRequestGuard({lobbyOnly:true});
+ void saveQueue.finally(()=>{if(shouldContinue())openHallOfFame(hall,{profile,rulesetId:HALL_CURRENT_RULESET,shouldContinue,onLocalLeaderboard:showClearLeaderboard,onRetrySubmission:()=>hall.flush({shouldContinue})});});
+}
 const finalClear=state=>state?.status==='CONTENT_COMPLETE'&&state.clearKind==='FINAL_CLEAR'&&state.progress?.contentBoundary==='FINAL50_CLEAR';
-const flushHall=()=>{void hall.flush().catch(error=>console.warn('Hall transmission pending',error));};
+const flushHall=()=>{const shouldContinue=hallRequestGuard();if(shouldContinue())void hall.flush({shouldContinue}).catch(error=>console.warn('Hall transmission pending',error));};
 function clearCompletionReturn(){if(!store.available)return;saveQueue=saveQueue.catch(()=>{}).then(()=>store.clearCompletedReturn()).catch(error=>console.warn('Completion return pointer',error));return saveQueue;}
 function persistRunResult(before,after,{restored=false}={}){
- const newVictory=(after?.settlementIds?.length??0)>(before?.settlementIds?.length??0);
- const ended=after?.status!==before?.status&&['DEFEAT','CONTENT_COMPLETE'].includes(after?.status);
- if(!profile||(!restored&&!newVictory&&!ended))return Promise.resolve();
+ if(!profile||!shouldCaptureHallResult(before,after,{restored}))return Promise.resolve();
  const frozen=structuredClone(after),owner=structuredClone(profile);
  saveQueue=saveQueue.catch(()=>{}).then(()=>hall.capture(frozen,owner,{debug:debugSession})).then(()=>{
   if(finalClear(frozen)){
@@ -108,11 +116,9 @@ async function replayEnding(state){
 }
 hall.subscribe(refreshHallStatus);
 window.addEventListener('online',flushHall);
-window.addEventListener('pageshow',flushHall);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)flushHall();});
-function changeRoute(route){if(route==='lobby')void clearCompletionReturn();if(location.hash===`#${route}`)render();else location.hash=route;}
+function changeRoute(route){hallNetworkEpoch++;if(route==='lobby')void clearCompletionReturn();if(location.hash===`#${route}`)render();else location.hash=route;}
 async function startRun(config,{sameSeed=false}={}){
-  if(starting||presenting)return;starting=true;void audio.unlock();
+  if(starting||presenting)return;starting=true;hallNetworkEpoch++;void audio.unlock();
   try{
     await clearCompletionReturn();
     if(!profile||config.profileId!==profile.playerId){const p=newProfile(config.displayName||'여행자');p.settings={...sessionSettings,vocabularyMode:config.vocabularyMode||'BEGINNER'};await persistProfile(p);}
@@ -257,5 +263,4 @@ root.replaceChildren(el('main',{class:'intro-page'},el('h1',{text:'신택스 아
 try{await store.init();profiles=await store.listProfiles();profile=profiles[0]||null;
  if(location.hash==='#game'){const saved=await store.getCompletedReturn();if(saved){const p=profiles.find(p=>p.playerId===saved.playerId);if(p){profile=p;newController();const restored=controller.dispatch({type:'RESUME_RUN',state:saved.run});if(!restored.ok)controller=null;else persistedEndingRunId=saved.run.runId;}}}
 }catch(error){memoryWarning=true;console.warn('Local persistence unavailable',error);}
-flushHall();
 render();if(memoryWarning)toast('로컬 저장소를 사용할 수 없습니다. 현재 탭에서 플레이는 계속할 수 있습니다.');
