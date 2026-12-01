@@ -1,3 +1,14 @@
+# 0.16.0 표시 자산과 기록 경계
+
+- `sceneAssets`/`monsterAssetsLater`는 원본 경로·공통 기하·확정 골렘 상태만 매핑한다. `monsterArt`는 IMPACT에 피격하고 기존 view의 취소/늦은 로딩을 정리한다. 게임 계산과 원정 상태에 에셋 필드를 추가하지 않는다.
+- `main`은 기존 `FINISH_PRESENTATION` 뒤 `hallOfFame.capture`를 저장 큐에 넣는다. 완료 시 기존 IDB stores 한 트랜잭션이 후보/outbox/완료 원정/프로필/복귀 포인터를 보존한다. 이후에만 자동 엔딩을 시작하고 네트워크 `flush`는 기다리지 않는다.
+- `endingSequence`와 `ending`는 중단 가능한 표시 타이머/다이얼로그다. 게임 명령·보상·원정 정산을 호출하지 않는다. reload는 결과 화면, 재생은 표시만 반복한다.
+- `hallOfFame`는 같은 원정의 진행도·최고 공격을 통째로 선택하고 인증 전에도 영속 대기한다. UID를 고정한 후보와 requestKey가 늦은 응답의 새 후보 삭제를 막는다. `firebaseHallTransport`는 연결된 경우에만 Firebase 모듈/익명 인증을 사용한다.
+- `firebase/functions/hallContract`는 클라이언트/함수의 공유 검증·정렬 계약이다. Callable은 인증 컨텍스트 UID와 서버 시각으로 RTDB Top50 자체를 트랜잭션 갱신한다. 직접 클라이언트 쓰기는 금지한다. 전체 점수 엔진 재실행/완전한 부정행위 검증은 제공하지 않는다.
+- `ui/hallOfFame`는 열기/새로고침 시에만 공용 순위를 조회한다. 기존 `clearLeaderboard`의 엄격한 FINAL50 완료 검증은 그대로다. 공개 연결이 없는 빌드는 미연결을 명확히 표시한다.
+
+[실행 결과](MONSTER_ENDING_HALL_0.16_REPORT.md), [Firebase 운영 경계](HALL_FIREBASE_SETUP.md).
+
 # 0.15.1 R2 표시와 준비 경계
 
 - `services/presentationRegion.js`: 현행 보스 뒤 상점/4·8지역 선택의 장소를 도출한다. `theme`, `shop`, `progression`, `musicContext`가 공유한다. legacy 지역 시작 상점은 대상 지역 그대로다. 오디오 엔진·fade-out → BGM 1초 무음 → fade-in은 변경하지 않는다.

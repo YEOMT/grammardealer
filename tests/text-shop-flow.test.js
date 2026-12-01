@@ -30,8 +30,8 @@ for(const [stage,destination,battle]of [[1,'stage.02',4],[3,'stage.04',13],[5,'s
 test('ordinary non-shop boundaries retain stage clear and battle entry',()=>{
  for(const stage of [2,4,6,8]){const c=bossReward(stage),s=c.getState();s.config.shopFlowPolicy=SHOP_FLOW_POLICY;c._state=s;checked(c,{type:'SKIP_REWARD',offerId:s.reward.offerId});assert.equal(c.getState().status,'STAGE_CLEAR');checked(c,{type:'NEXT_STAGE'});checked(c,{type:'ENTER_STAGE'});assert.equal(c.getState().status,'BATTLE');}
 });
-test('display aliases change sixteen monsters plus final names, preserving encounters',()=>{
- const expected={2:'꽃 달팽이',4:'선원 갈매기',6:'항해사 상어',9:'질주 중인 토끼',16:'메아리 하피',18:'황금 낙타',22:'소원의 황금 석상',23:'얼음 족제비',24:'펭귄 형제',26:'콜라곰',30:'흑요석 박쥐',31:'용암 대장장이',33:'청동 항아리',36:'안개 수호령',37:'고대 수호대장',42:'꿈의 도서관장',48:'서피스 스트럭처',49:'딥 스트럭처',50:'유니버셜 그래머'};
+test('display aliases include supplied monster names and final names, preserving encounters',()=>{
+ const expected={2:'꽃 달팽이',4:'선원 갈매기',6:'항해사 상어',9:'질주 중인 토끼',16:'메아리 하피',18:'황금 낙타',22:'소원의 황금 석상',23:'얼음 족제비',24:'펭귄 형제',26:'콜라곰',30:'흑요석 박쥐',31:'용암 대장장이',33:'청동 항아리',34:'청동 투구 원숭이',36:'안개 수호령',37:'고대 수호대장',42:'꿈의 도서관장',48:'서피스 스트럭처',49:'딥 스트럭처',50:'유니버셜 그래머'};
  for(const stage of Object.values(STAGE_BY_ID))for(const [i,round]of stage.rounds.entries()){const enemy=getEncounter(stage.id,i,'0.11.0'),before=structuredClone(enemy);assert.equal(enemyDisplayName(enemy),expected[round.battleNumber]??round.nameKo);assert.deepEqual(enemy,before);}
  assert.equal(stageDisplayName(STAGE_BY_ID['stage.final']),'통사의 근원');
 });

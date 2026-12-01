@@ -1,0 +1,25 @@
+.hall-dialog{width:min(860px,calc(var(--visual-width,100vw) - 28px))!important}
+.hall-of-fame{color:#e9ebdf;min-width:0}
+.hall-of-fame>.helper{line-height:1.5}
+.hall-connection{color:#e6cf8c;font-size:14px;margin:10px 0}
+.hall-columns,.hall-entry>summary{display:grid;grid-template-columns:42px minmax(100px,1fr) 110px 130px;gap:12px;align-items:center}
+.hall-columns{font-size:12px;color:#b9c9c6;padding:10px 12px;border-bottom:1px solid #b6c6be55}
+.hall-entry{border-bottom:1px solid #b6c6be30;padding:0 12px}
+.hall-entry>summary{cursor:pointer;min-height:48px;list-style:none;font-size:14px;padding:8px 0}
+.hall-entry>summary::-webkit-details-marker{display:none}
+.hall-name{overflow-wrap:anywhere}
+.hall-damage{text-align:right;font-variant-numeric:tabular-nums;color:#e7d49c}
+.hall-columns>span:last-child{text-align:right}
+.hall-entry.hall-own{background:#bba3621a;box-shadow:inset 3px 0 #d5ba75}
+.hall-sentence{line-height:1.7;overflow-wrap:anywhere;margin:8px 0 12px;font-size:15px}
+.hall-local-best{margin:16px 0;padding:12px;border:1px solid #9cb7ad55;border-radius:8px;background:#102d3680}
+.hall-local-best h3{margin:0 0 8px;font-size:14px;color:#ddca98}
+.hall-local-best p{margin:6px 0}
+.hall-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
+.hall-actions button{min-height:34px;font-size:13px}
+.finale-clear .reward-footer{flex-wrap:wrap}
+.finale-clear .finale-registration{color:#d8c286;margin:12px 0}
+.lobby .hall-open-button{margin-top:8px}
+/* Two old sticky buttons cannot share their bottom edge with a third action. */
+html[data-handheld=true] .lobby .setup-card.has-hall :is(.start-button,.full-width.secondary){position:static}
+@media(max-width:700px){.hall-columns,.hall-entry>summary{grid-template-columns:30px minmax(60px,1fr) 90px 94px;gap:8px}.hall-entry>summary{font-size:12px}.hall-columns{font-size:11px}.hall-entry,.hall-columns{padding-left:6px;padding-right:6px}.hall-sentence{font-size:14px}}

@@ -6,9 +6,9 @@ import {MONSTER_ASSETS,SCENE_ASSETS,sceneAssetUrl} from '../src/services/sceneAs
 import {SHOP_FLOW_POLICY} from '../src/game/shopFlow.js';
 import fs from 'node:fs';
 
-test('scene assets: seven explicit pairs and 22 original files, no stage 3 guessed paths',()=>{
-  const files=[...Object.values(SCENE_ASSETS).flatMap(v=>[v.background,v.entry,v.combat,v.bgm].filter(Boolean)),...Object.values(MONSTER_ASSETS).flatMap(v=>[v.idle,v.hit])];
-  assert.equal(files.length,22);assert.equal(new Set(files).size,22);for(const path of files)assert.ok(fs.statSync('public/'+path).size>0);
+test('scene assets: fifty explicit monsters, current-state variants, final backgrounds and unchanged music registration',()=>{
+  const files=[...new Set([...Object.values(SCENE_ASSETS).flatMap(v=>[v.background,v.entry,v.combat,v.bgm,...Object.values(v.combatByEnemy??{})].filter(Boolean)),...Object.values(MONSTER_ASSETS).flatMap(v=>[v.idle,v.hit,...Object.values(v.states??{}).flatMap(p=>[p.idle,p.hit])].filter(Boolean))])];
+  assert.equal(Object.keys(MONSTER_ASSETS).length,50);assert.equal(files.length,115);for(const path of files)assert.ok(fs.statSync('public/'+path).size>0);
   assert.equal(SCENE_ASSETS['stage.03'],undefined);assert.equal(sceneAssetUrl(undefined),null);
   assert.ok(MONSTER_ASSETS['enemy.stage2.03'].idle.endsWith('06_idle.png'));
 });

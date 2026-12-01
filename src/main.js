@@ -2,7 +2,11 @@ import {captureCardMovement,presentCardMovement} from './ui/cardMovement.js';
 import {showTransactionFeedback} from './ui/transactionFeedback.js';
 import './ui/playFeedback.css';
 import {openClearLeaderboard,renderFinalClear} from './ui/finale.js';
-import {LocalLeaderboardRepository,MemoryLeaderboardRepository} from './services/clearLeaderboard.js';
+import {LocalLeaderboardRepository,MemoryLeaderboardRepository,rulesetForRun} from './services/clearLeaderboard.js';
+import {HallOfFameService,HALL_CURRENT_RULESET} from './services/hallOfFame.js';
+import {createFirebaseHallTransport} from './services/firebaseHallTransport.js';
+import {openHallOfFame,hallStatusText} from './ui/hallOfFame.js';
+import {renderEnding} from './ui/ending.js';
 import {installOrientationGate} from './ui/orientation.js';
 import {installViewport,syncFullscreenButtons} from './ui/viewport.js';
 import {presentOperation} from './ui/operationPresentation.js';
@@ -42,12 +46,15 @@ const musicDirector=createMusicDirector(audio);
 const root=document.querySelector('#app');
 const firstPreparation=createFirstPreparationGate();
 const store=new LocalStore({registry});
+const hall=new HallOfFameService({store,transport:createFirebaseHallTransport()});
+const debugSession=new URLSearchParams(location.search).has('debug');
 const sessionLeaderboard=new MemoryLeaderboardRepository();
 let rankingSessionFallback=false;
 const leaderboard=()=>store.available&&!rankingSessionFallback?new LocalLeaderboardRepository(store,{profile}):sessionLeaderboard;
 let profiles=[],profile=null,controller=null,cleanup=()=>{},combatView=null,presenting=false,selected=new Set(),saveQueue=Promise.resolve(),memoryWarning=false,starting=false;
 const defaultSettings={speed:1,sfxVolume:45,bgmVolume:100,muted:false,effectsOff:false};
 let presentationAbort=null,presentationEpoch=0,combatOwner=null,cleanupGuide=()=>{};
+let endingOwner=null,persistedEndingRunId=null;
 let sessionSettings={...defaultSettings};
 const settings=()=>profile?.settings||sessionSettings;
 function applySettings(){const s=settings();audio.configure({muted:s.muted,volume:s.sfxVolume/100,bgmVolume:(s.bgmVolume??100)/100});document.body.classList.toggle('effects-off',s.effectsOff);}
@@ -65,13 +72,52 @@ function persistFinalClear(next,record){
 }
 function newController(){firstPreparation.clear();controller=new RunController({profile,onProfileEvent:(event,next)=>{if(event.type==='FINAL50_CLEAR')void persistFinalClear(next,event.clearRecord);else void persistProfile(next);}});}
 function showClearLeaderboard(){void saveQueue.finally(()=>openClearLeaderboard(leaderboard(),{profile,version:controller?.getState()?.playFeedbackPolicy?'0.15.0':controller?.getState()?.version??'0.15.0',memory:!store.available||rankingSessionFallback}));}
-function changeRoute(route){if(location.hash===`#${route}`)render();else location.hash=route;}
+function showHallOfFame(){void saveQueue.finally(()=>openHallOfFame(hall,{profile,rulesetId:HALL_CURRENT_RULESET,onLocalLeaderboard:showClearLeaderboard,onRetrySubmission:()=>hall.flush()}));}
+const finalClear=state=>state?.status==='CONTENT_COMPLETE'&&state.clearKind==='FINAL_CLEAR'&&state.progress?.contentBoundary==='FINAL50_CLEAR';
+const flushHall=()=>{void hall.flush().catch(error=>console.warn('Hall transmission pending',error));};
+function clearCompletionReturn(){if(!store.available)return;saveQueue=saveQueue.catch(()=>{}).then(()=>store.clearCompletedReturn()).catch(error=>console.warn('Completion return pointer',error));return saveQueue;}
+function persistRunResult(before,after,{restored=false}={}){
+ const newVictory=(after?.settlementIds?.length??0)>(before?.settlementIds?.length??0);
+ const ended=after?.status!==before?.status&&['DEFEAT','CONTENT_COMPLETE'].includes(after?.status);
+ if(!profile||(!restored&&!newVictory&&!ended))return Promise.resolve();
+ const frozen=structuredClone(after),owner=structuredClone(profile);
+ saveQueue=saveQueue.catch(()=>{}).then(()=>hall.capture(frozen,owner,{debug:debugSession})).then(()=>{
+  if(finalClear(frozen)){
+   if(!hall.persistent)throw Error('현재 기록은 이 탭에만 보관됩니다.');
+   persistedEndingRunId=frozen.runId;
+  }
+  flushHall();return true;
+ }).catch(error=>{toast(`원정 결과의 기기 저장을 완료하지 못했습니다. 현재 결과를 수동 저장해 주세요. ${error.message}`);return false;});
+ return saveQueue;
+}
+function refreshHallStatus(){
+ const node=root.querySelector('.finale-registration-status'),owner=controller,p=profile;if(!node||!p)return;
+ const run=owner?.getState();if(debugSession||run?.config?.debug||run?.config?.qaFixture||run?.config?.practice||run?.config?.sandbox){node.textContent='QA·디버그·연습 기록은 공용 랭킹에 등록하지 않습니다.';return;}
+ void hall.getStatus({playerId:p.playerId,rulesetId:rulesetForRun(run)}).then(status=>{if(node.isConnected&&controller===owner)node.textContent=hallStatusText(status);}).catch(()=>{if(node.isConnected)node.textContent='등록 상태를 읽지 못했습니다. 명예의 전당에서 다시 확인하세요.';});
+}
+function showEnding(state){
+ if(!finalClear(state)||endingOwner||persistedEndingRunId!==state.runId)return false;
+ const owner=controller,prior=cleanup;endingOwner=owner;
+ const dispose=renderEnding(root,{effectsOff:settings().effectsOff,onDone:()=>{if(controller!==owner)return;endingOwner=null;render();}});
+ cleanup=()=>{dispose();prior();if(endingOwner===owner)endingOwner=null;};return true;
+}
+async function replayEnding(state){
+ const owner=controller;
+ if(persistedEndingRunId!==state.runId)await persistRunResult(null,state,{restored:true});
+ if(controller===owner)showEnding(state);
+}
+hall.subscribe(refreshHallStatus);
+window.addEventListener('online',flushHall);
+window.addEventListener('pageshow',flushHall);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)flushHall();});
+function changeRoute(route){if(route==='lobby')void clearCompletionReturn();if(location.hash===`#${route}`)render();else location.hash=route;}
 async function startRun(config,{sameSeed=false}={}){
   if(starting||presenting)return;starting=true;void audio.unlock();
   try{
+    await clearCompletionReturn();
     if(!profile||config.profileId!==profile.playerId){const p=newProfile(config.displayName||'여행자');p.settings={...sessionSettings,vocabularyMode:config.vocabularyMode||'BEGINNER'};await persistProfile(p);}
     else {profile={...profile,displayName:profile.displayName?.trim()?profile.displayName:(config.displayName||'여행자'),settings:{...profile.settings,vocabularyMode:config.vocabularyMode||profile.settings.vocabularyMode}};await persistProfile(profile);}
-    newController();const result=controller.dispatch({type:'NEW_RUN',config:{character:'traveler',difficulty:1,vocabularyMode:config.vocabularyMode||'BEGINNER',...(config.seed?{seed:config.seed}:{})},profile});
+    newController();const result=controller.dispatch({type:'NEW_RUN',config:{character:'traveler',difficulty:1,vocabularyMode:config.vocabularyMode||'BEGINNER',...(debugSession?{debug:true}:{}),...(config.seed?{seed:config.seed}:{})},profile});
     if(!result.ok){toast(result.message);return;}selected.clear();changeRoute('game');
   }finally{starting=false;}
 }
@@ -86,6 +132,7 @@ async function runCommand(command){
   }
   if(result.noRender)return result;
   const after=controller.getState();
+  void persistRunResult(before,after);
   if(result.commaUnlockedNow)toast('쉼표로 앞 절과 뒤 문장을 구분해 보세요. 반복해서 사용할 수 있어요.');
   for(const stageId of ['stage.03','stage.05'])if(!before.entryGrants?.[stageId]&&after.entryGrants?.[stageId]){
     const words=after.entryGrants[stageId].cardDefIds.map(id=>registry.lexemeById[registry.cardById[id]?.lexemeId]?.lemma??id);
@@ -138,12 +185,16 @@ async function presentResolution(before,resolution){
  }:undefined;
  const outcome=await playAttack(resolution,createDOMPresentation(combatView.element,{audio,hpMax:before.combat.enemyState.maxHp}),{guided,waitForGate,signal,speed:guided?1:settings().speed,effectsOff:settings().effectsOff,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});
  if(epoch!==presentationEpoch||owner!==controller)return;
- presentationAbort=null;presenting=false;
+ presentationAbort=null;
  if(!guided||outcome.status==='FINISHED')controller.dispatch({type:'FINISH_PRESENTATION',attackId:resolution.attackId});
  const stillPending=controller.getState()?.combat?.pendingAttackId===resolution.attackId;
  if(guided&&outcome.status==='INTERRUPTED'&&stillPending){
+  presenting=false;
   let recovery;recovery=modal('튜토리얼 연출을 중단했습니다',[el('p',{text:'같은 공격 결과를 다시 보여드립니다. 피해와 골드는 다시 계산하지 않습니다.'}),button('같은 결과 다시 보기',()=>{recovery.close();presentResolution(before,resolution);},'primary'),button('튜토리얼 다시 시작',()=>{recovery.close();interruptTutorial('restart');},'secondary'),button('튜토리얼 나가기',()=>{recovery.close();interruptTutorial('exit');},'quiet')],{closeable:false});return;
  }
+ const settled=controller.getState(),persisted=await persistRunResult(before,settled);
+ if(epoch!==presentationEpoch||owner!==controller)return;
+ presenting=false;if(persisted&&finalClear(settled)&&showEnding(settled))return;
  render();
 }
 function leaveToLobby(){if(presenting)return;const state=controller?.getState();if(isGuided(state)){confirmDialog('튜토리얼 나가기','완료나 보상 없이 로비로 돌아갑니다.','튜토리얼 나가기',()=>interruptTutorial('exit'));return;}if(state?.status==='BATTLE')confirmDialog('로비로 돌아가기','진행 중인 원정은 수동 저장한 지점까지만 다시 불러올 수 있습니다. 로비로 돌아가시겠습니까?','로비로',()=>changeRoute('lobby'));else changeRoute('lobby');}
@@ -163,12 +214,13 @@ function openOverlay(kind){
   if(kind==='settings')return openSettings(settings(),next=>updateSettings(next),()=>openTutorialPractice(root));
   if(kind==='saves'){
     if(!profile){toast('프로필을 선택하거나 원정을 먼저 시작하세요.');return;}
-    return openSaves({store,profile,state,onLoad:async loaded=>{newController();const result=controller.dispatch({type:'RESUME_RUN',state:loaded});if(!result.ok)throw Error(result.message);if(loaded.finale?.clearRecord&&loaded.finale.clearRecord.playerId===profile.playerId){const restored=applyProfileEvent(profile,{type:'FINAL50_CLEAR',clearRecord:loaded.finale.clearRecord});controller.setProfile(restored);void persistFinalClear(restored,loaded.finale.clearRecord);}selected.clear();changeRoute('game');}});
+    return openSaves({store,profile,state,onLoad:async loaded=>{if(!finalClear(loaded))await clearCompletionReturn();newController();const result=controller.dispatch({type:'RESUME_RUN',state:loaded});if(!result.ok)throw Error(result.message);if(loaded.finale?.clearRecord&&loaded.finale.clearRecord.playerId===profile.playerId){const restored=applyProfileEvent(profile,{type:'FINAL50_CLEAR',clearRecord:loaded.finale.clearRecord});controller.setProfile(restored);void persistFinalClear(restored,loaded.finale.clearRecord);}await persistRunResult(null,controller.getState(),{restored:true});selected.clear();changeRoute('game');}});
   }
   if(kind==='lobby')return leaveToLobby();
 }
 function render(){
   if(presenting){if(location.hash!=='#game')location.hash='game';return;}
+  if(endingOwner&&endingOwner===controller&&location.hash==='#game')return;
   if(controller?.operationRequest)controller.dispatch({type:'CANCEL_OPERATION'});
   const state=controller?.getState();
   if(location.hash!=='#game')firstPreparation.clear();
@@ -191,10 +243,10 @@ function render(){
     if(state.status==='BATTLE'){showCombat(state);return;}
     if(state.status==='REWARD'){cleanup=renderReward(root,state,{command:runCommand,onSaves:()=>openOverlay('saves'),onDictionary:()=>openOverlay('dictionary'),onLobby:leaveToLobby});return;}
     if(state.status==='BETWEEN_BATTLES'){cleanup=renderBetween(root,state,{onNext:()=>runCommand({type:'NEXT_BATTLE'}),onSaves:()=>openOverlay('saves'),onDictionary:()=>openOverlay('dictionary'),onLobby:leaveToLobby});return;}
-    if(state.clearKind==='FINAL_CLEAR'&&state.status==='CONTENT_COMPLETE'){renderFinalClear(root,state,{onLobby:leaveToLobby,onSaves:()=>openOverlay('saves'),onLeaderboard:showClearLeaderboard});return;}
+    if(state.clearKind==='FINAL_CLEAR'&&state.status==='CONTENT_COMPLETE'){renderFinalClear(root,state,{onLobby:leaveToLobby,onSaves:()=>openOverlay('saves'),onLeaderboard:showClearLeaderboard,onHallOfFame:showHallOfFame,onReplayEnding:()=>replayEnding(state),registrationStatus:'등록 상태 확인 중…'});refreshHallStatus();return;}
     if(state.status==='CONTENT_COMPLETE'||state.status==='DEFEAT'){renderResult(root,state,{onNew:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,vocabularyMode:state.config.vocabularyMode}),onRetrySeed:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,...state.config}),onLoad:()=>openOverlay('saves'),onSaves:()=>openOverlay('saves'),onLobby:leaveToLobby,onRecords:()=>openOverlay('records')});return;}
   }
-  renderLobby(root,{profiles,activeProfile:profile,onStart:startRun,onLoad:()=>openOverlay('saves'),onSettings:()=>openOverlay('settings'),onRecords:()=>openOverlay('records'),onSandbox:import.meta.env.DEV?()=>changeRoute('sandbox'):null,onProfile:id=>{profile=profiles.find(p=>p.playerId===id)||null;controller=null;render();},onCreateProfile:()=>{profile=null;controller=null;render();}});
+  renderLobby(root,{profiles,activeProfile:profile,onStart:startRun,onLoad:()=>openOverlay('saves'),onHallOfFame:showHallOfFame,onSettings:()=>openOverlay('settings'),onRecords:()=>openOverlay('records'),onSandbox:import.meta.env.DEV?()=>changeRoute('sandbox'):null,onProfile:id=>{profile=profiles.find(p=>p.playerId===id)||null;controller=null;render();},onCreateProfile:()=>{profile=null;controller=null;render();}});
 }
 window.addEventListener('hashchange',render);
 audio.installLifecycle();
@@ -202,5 +254,8 @@ installInputGuard();
 window.addEventListener('error',event=>{console.error('Application error',event.error);toast('화면 처리에 문제가 생겼습니다. 로비로 돌아가 다시 시도할 수 있습니다.');});
 if(import.meta.env.DEV&&new URLSearchParams(location.search).get('debug')==='1')Object.defineProperty(window,'__SB_DEV__',{value:{getState:()=>controller?.getState(),getProfile:()=>profile},writable:false});
 root.replaceChildren(el('main',{class:'intro-page'},el('h1',{text:'신택스 아틀라스'}),el('p',{text:'원정 기록을 불러오고 있습니다…'})));
-try{await store.init();profiles=await store.listProfiles();profile=profiles[0]||null;}catch(error){memoryWarning=true;console.warn('Local persistence unavailable',error);}
+try{await store.init();profiles=await store.listProfiles();profile=profiles[0]||null;
+ if(location.hash==='#game'){const saved=await store.getCompletedReturn();if(saved){const p=profiles.find(p=>p.playerId===saved.playerId);if(p){profile=p;newController();const restored=controller.dispatch({type:'RESUME_RUN',state:saved.run});if(!restored.ok)controller=null;else persistedEndingRunId=saved.run.runId;}}}
+}catch(error){memoryWarning=true;console.warn('Local persistence unavailable',error);}
+flushHall();
 render();if(memoryWarning)toast('로컬 저장소를 사용할 수 없습니다. 현재 탭에서 플레이는 계속할 수 있습니다.');

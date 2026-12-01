@@ -1,0 +1,11 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "hallOfFame": {
+      "v1": {
+        "syntax-atlas_0_15_0": { ".read": "auth != null", ".write": false }
+      }
+    }
+  }
+}
