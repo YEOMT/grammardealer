@@ -1,0 +1,25 @@
+{
+  "source": "SyntaxAtlas_Assets.zip",
+  "files": [
+    {
+      "path": "stage-11/entry.png",
+      "bytes": 3023552,
+      "sha256": "ecd55b9faaef95e3a1d88c384268c6f9597b1758781f24b98e272acdc276de6f"
+    },
+    {
+      "path": "stage-11/48_combat.png",
+      "bytes": 3207176,
+      "sha256": "d82268891d477881897ba80a334ddf797eb772fb4bb854cb8dbf61f010bab36a"
+    },
+    {
+      "path": "stage-11/49_combat.png",
+      "bytes": 3507300,
+      "sha256": "459ec9707d0faf17a945ddb807c72c78b8ddc11f38e3884b3ac70a4c7a3fa497"
+    },
+    {
+      "path": "stage-11/50_combat.png",
+      "bytes": 2689703,
+      "sha256": "17b8949d72f805b06ae35271931087ca539d0770b050c5f7adb285febbdc31ff"
+    }
+  ]
+}

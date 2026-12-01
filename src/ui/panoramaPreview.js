@@ -1,4 +1,4 @@
-import {SCENE_ASSETS,MONSTER_ASSETS,sceneAssetUrl,warnAsset,prepareSceneImages} from '../services/sceneAssets.js';
+import {sceneBackgroundPath,monsterAssetFor,sceneAssetUrl,warnAsset,prepareSceneImages} from '../services/sceneAssets.js';
 import {bindPreparedImage} from '../services/imagePreparation.js';
 import {el} from './dom.js';
 
@@ -13,10 +13,10 @@ export function previewMonsterGeometry(bounds,width,height,boss=false){
 
 /** Existing originals, one mounted instance through viewport changes. */
 export function panoramaPreview(stageId,enemy,name){
- const stage=el('div',{class:'preparation-panorama',dataset:{scene:stageId}}),art=MONSTER_ASSETS[enemy.enemyId];
- const url=sceneAssetUrl(SCENE_ASSETS[stageId]?.combat),boss=['REGIONAL_BOSS','FINAL_BOSS'].includes(enemy.kind);
+ const stage=el('div',{class:'preparation-panorama',dataset:{scene:stageId}}),art=monsterAssetFor(enemy.enemyId,enemy.bossMechanic);
+ const url=sceneAssetUrl(sceneBackgroundPath(stageId,'combat',enemy.enemyId)),boss=['REGIONAL_BOSS','FINAL_BOSS'].includes(enemy.kind);
  let alive=true,scene=null,img=null,fitted=false,revealed=false;
- const prepared=prepareSceneImages(stageId,enemy.enemyId),unbind=[];
+ const prepared=prepareSceneImages(stageId,enemy.enemyId,'combat',enemy.bossMechanic),unbind=[];
  const reveal=()=>{
   if(!alive)return;
   if(scene)scene.style.visibility=revealed&&scene.dataset.ready==='true'?'visible':'hidden';
@@ -33,7 +33,8 @@ export function panoramaPreview(stageId,enemy,name){
  const fit=()=>{
   if(!alive||!art||!stage.isConnected)return;const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
   const box=previewMonsterGeometry(art.bounds,r.width,r.height,boss);
-  Object.assign(img.style,{left:box.imageLeft+'px',top:box.imageTop+'px',width:box.imageWidth+'px',height:box.imageHeight+'px'});
+  const size=art.sizes?.[art.idle.split('/').at(-1)],unit=box.imageWidth/art.bounds[0];
+  Object.assign(img.style,size?{left:box.imageLeft+(art.bounds[0]-size[0])*unit/2+'px',top:box.imageTop+(art.bounds[1]-size[1])*unit+'px',width:size[0]*unit+'px',height:size[1]*unit+'px'}:{left:box.imageLeft+'px',top:box.imageTop+'px',width:box.imageWidth+'px',height:box.imageHeight+'px'});
   for(const key of ['bodyLeft','bodyTop','bodyWidth','bodyHeight','normalTargetHeight','targetHeight','safetyCapped'])monster.dataset[key]=String(box[key]);
   fitted=true;reveal();
  };

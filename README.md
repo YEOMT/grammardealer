@@ -1,3 +1,7 @@
+## 0.16.0 · 몬스터·엔딩·명예의 전당 준비
+
+Stage 3–11 몬스터 원본과 골렘 코어별 표시, 최종 지역 입장/페이즈별 전투 배경을 연결합니다. 최종 클리어를 기기에 저장한 뒤 엔딩과 `기획 · 제작 YeomT`를 표시하며, 별도의 진행도 Top50 전송 대기열을 보존합니다. **Firebase 프로젝트는 추후 연결 예정이므로 공용 랭킹은 현재 미연결입니다.** 최종전 BGM과 엔딩 이미지/BGM도 추후 적용합니다. 앱 버전만 0.16.0이며 기존 게임·저장 정책은 유지합니다. [실행 결과와 한계](docs/MONSTER_ENDING_HALL_0.16_REPORT.md), [원본 매핑](docs/MONSTER_ASSET_MAPPING.md), [Firebase 연결 절차](docs/HALL_FIREBASE_SETUP.md).
+
 ## PC 전투 UI 폴리싱
 
 PC의 패널 정렬·여백·대비를 정돈했습니다. 카드와 몬스터 크기 정책, 모바일/태블릿 배치는 유지합니다. [전후 화면·실제 검사](docs/PC_BATTLE_POLISH_REPORT.md)

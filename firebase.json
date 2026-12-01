@@ -1,0 +1,5 @@
+{
+  "functions": [{ "source": "firebase/functions", "codebase": "hall", "ignore": ["node_modules", "*.log"] }],
+  "database": { "rules": "firebase/database.rules.json" },
+  "emulators": { "auth": { "port": 9099 }, "database": { "port": 9000 }, "functions": { "port": 5001 }, "ui": { "enabled": false } }
+}

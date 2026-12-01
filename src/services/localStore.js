@@ -362,6 +362,37 @@ export class LocalStore {
   async listProfiles(){return ((await this._transaction('profiles','readonly',s=>s.getAll()))??[]).map(reviewProfileLearning);}
   async createProfile(name){const p=newProfile(name);await this.saveProfile(p);return p;}
   async saveProfile(profile){assertSerializable(profile);if(!profile.playerId)throw Error('프로필 ID가 없습니다.');await this._transaction('profiles','readwrite',s=>s.put(clone(profile)));return clone(profile);}
+  async getHallState(){const row=await this._transaction('slots','readonly',s=>s.get('hall:state:v1'));return row?.state??{schemaVersion:1,best:{},pending:{},statuses:{}};}
+  async updateHallState(reducer,{profile,completedRun}={}){
+    if(completedRun){
+      if(!profile?.playerId||completedRun.status!=='CONTENT_COMPLETE'||completedRun.clearKind!=='FINAL_CLEAR'||completedRun.progress?.contentBoundary!=='FINAL50_CLEAR')throw Error('완료 상태를 확인할 수 없습니다.');
+      if(completedRun.finale?.clearRecord&&completedRun.finale.clearRecord.playerId!==profile.playerId)throw Error('완료 원정 소유자가 다릅니다.');
+      validateRunState(completedRun,this.registry);assertSerializable(profile);
+    }
+    if(!this.db)throw Error('영속 저장소를 사용할 수 없습니다.');
+    // Existing IDB stores: one serialized transaction owns candidate, outbox and final archive.
+    return new Promise((resolve,reject)=>{
+      const tx=this.db.transaction(completedRun?['slots','profiles']:['slots'],'readwrite'),slots=tx.objectStore('slots');let result,failure;
+      const req=slots.get('hall:state:v1');req.onsuccess=()=>{try{
+        result=reducer(clone(req.result?.state??{schemaVersion:1,best:{},pending:{},statuses:{}}));assertSerializable(result);
+        if(result.schemaVersion!==1)throw Error('명예의 전당 로컬 형식이 다릅니다.');
+        slots.put({key:'hall:state:v1',kind:'HALL_STATE',state:result});
+        if(completedRun){slots.put({key:`hall:completed:${profile.playerId}`,kind:'HALL_COMPLETED_RUN',playerId:profile.playerId,run:clone(completedRun)});slots.put({key:'hall:completed-return',playerId:profile.playerId});tx.objectStore('profiles').put(clone(profile));}
+      }catch(error){failure=error;tx.abort();}};
+      tx.oncomplete=()=>resolve(clone(result));tx.onerror=()=>reject(failure??tx.error??Error('명예의 전당 기록을 저장하지 못했습니다.'));tx.onabort=()=>reject(failure??tx.error??Error('명예의 전당 기록을 저장하지 못했습니다.'));
+    });
+  }
+  async saveCompletedRun(profile,run){await this.updateHallState(s=>s,{profile,completedRun:run});return clone(run);}
+  _validateCompletedRow(row,playerId){if(row.playerId!==playerId||row.run.finale?.clearRecord&&row.run.finale.clearRecord.playerId!==playerId)throw Error('완료 원정 프로필이 다릅니다.');validateRunState(row.run,this.registry);if(row.run.progress?.contentBoundary!=='FINAL50_CLEAR'||row.run.status!=='CONTENT_COMPLETE'||row.run.clearKind!=='FINAL_CLEAR')throw Error('완료 원정이 아닙니다.');return clone(row.run);}
+  async getLatestCompletedRun(playerId){const row=await this._transaction('slots','readonly',s=>s.get(`hall:completed:${playerId}`));return row?this._validateCompletedRow(row,playerId):null;}
+  async getCompletedReturn(){
+    if(!this.db)throw Error('영속 저장소를 사용할 수 없습니다.');
+    return new Promise((resolve,reject)=>{let result=null,failure;const tx=this.db.transaction('slots','readonly'),slots=tx.objectStore('slots'),request=slots.get('hall:completed-return');
+      request.onsuccess=()=>{const playerId=request.result?.playerId;if(!playerId)return;const saved=slots.get(`hall:completed:${playerId}`);saved.onsuccess=()=>{try{if(saved.result)result={playerId,run:this._validateCompletedRow(saved.result,playerId)};}catch(error){failure=error;tx.abort();}};};
+      tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(failure??tx.error);tx.onabort=()=>reject(failure??tx.error);
+    });
+  }
+  async clearCompletedReturn(){await this._transaction('slots','readwrite',s=>s.delete('hall:completed-return'));}
   async saveFinaleClear(profile,record){
     validateClearRecord(record);assertSerializable(profile);if(profile?.playerId!==record.playerId)throw Error('클리어 기록의 프로필이 다릅니다.');
     if(!this.db)throw Error('저장소를 사용할 수 없습니다. 이번 세션의 클리어 기록은 유지됩니다.');
