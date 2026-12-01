@@ -1,3 +1,7 @@
+# 이전 0.16.0 운영안
+
+이 문서는 역사적 Firebase Functions/RTDB 준비안이다. 0.16.1은 이를 사용하지 않고 **Spark 익명 인증 + Firestore**만 사용한다. 아래 Functions 배포/플랜 관련 절차를 실행하지 않는다. 현재 절차는 [HALL_FIRESTORE_SETUP.md](HALL_FIRESTORE_SETUP.md)를 따른다.
+
 # 명예의 전당 연결과 운영 경계
 
 이번 코드는 Firebase 익명 인증 + Realtime Database + Callable `submitHallRecord`를 준비한다. 프로젝트 연결값·플랜·배포가 확인되지 않은 상태에서는 **공용 랭킹 미연결**이며 로컬 저장·전송 대기·게임/엔딩은 계속 동작한다. 기존 기기 내 완주 Top20 계약을 완화하거나 대체하지 않는다.

@@ -7,9 +7,10 @@ import {HALL_CURRENT_RULESET,validateHallCandidate,reduceHallTop,compareHallRows
 import {createFirebaseHallTransport} from '../src/services/firebaseHallTransport.js';
 import {LocalStore} from '../src/services/localStore.js';
 import {createHallSubmissionHandler} from '../firebase/functions/hallHandler.js';
+// Firestore end-only policy: service fixtures now represent ended expeditions; legacy wire tests remain unchanged.
 const profile={playerId:'player.hall',displayName:'여행자'};
 function run(n=49,power=1000,id='run.hall'){
- const r={version:'0.14.0',playFeedbackPolicy:PLAY_FEEDBACK_POLICY,runId:id,config:{},revision:20,status:n===50?'CONTENT_COMPLETE':'BATTLE',progress:{battleNumber:Math.min(n+1,50),stageId:'stage.final',contentBoundary:n===50?'FINAL50_CLEAR':null},settlementIds:Array.from({length:n},(_,i)=>`${id}:${i+1}:VICTORY`),finale:{}};
+ const r={version:'0.14.0',playFeedbackPolicy:PLAY_FEEDBACK_POLICY,runId:id,config:{},revision:20,status:n===50?'CONTENT_COMPLETE':'DEFEAT',progress:{battleNumber:Math.min(n+1,50),stageId:'stage.final',contentBoundary:n===50?'FINAL50_CLEAR':null},settlementIds:Array.from({length:n},(_,i)=>`${id}:${i+1}:VICTORY`),finale:{}};
  if(power){r.finale.bestAttackSnapshot=buildBestAttackSnapshot({run:r,resolution:{attackId:'attack.hall',accepted:true,status:'VALID',finalPower:power,actualHpLoss:Math.min(power,30),overkill:Math.max(0,power-30),versions:{language:'0.14.0',balance:'0.10.2'},sentenceSnapshot:{orderedTokens:[{cardDefId:'card.i',lexemeId:'lex.i',selectionId:'form.i',surface:'I'},{cardDefId:'card.run',lexemeId:'lex.run',selectionId:'form.run.past',surface:'ran'}],punctuation:[]}}});}
  if(n===50){r.clearKind='FINAL_CLEAR';r.finale.clearRecord=buildClearRecord({runId:id,playerId:profile.playerId,displayName:profile.displayName,campaignVersion:r.version,rulesetId:HALL_CURRENT_RULESET,bestAttackSnapshot:r.finale.bestAttackSnapshot,completionEvidence:{boundary:'FINAL50_CLEAR',phaseClearReceipts:[48,49,50].map(battleNumber=>({battleNumber,runId:id,settlementId:`${id}:${battleNumber}:VICTORY`}))},eligible:true});}
  return r;
@@ -57,7 +58,7 @@ test('callable auth boundary and concurrent retried transactions keep 50 rows an
  assert.equal(Object.keys(board).length,50);assert.equal(Object.values(board).find(r=>r.uid==='uid.59').acceptedAt,own.acceptedAt);
 });
 test('durable outbox survives service restart; better whole run replaces older; stale ack cannot delete newer candidate',async()=>{
- const db=store(),requests=[],finishes=[];const transport={configured:true,getUid:async()=> 'uid.one',submit:(candidate,{expectedUid})=>{assert.equal(expectedUid,'uid.one');requests.push(candidate);return new Promise(r=>finishes.push(r));}};
+ const db=store(),requests=[],finishes=[];const transport={configured:true,readCut:async()=>null,getUid:async()=> 'uid.one',submit:(candidate,{expectedUid})=>{assert.equal(expectedUid,'uid.one');requests.push(candidate);return new Promise(r=>finishes.push(r));}};
  let service=new HallOfFameService({store:db,transport});await service.capture(run(47,900,'a'),profile);service=new HallOfFameService({store:db,transport});
  const sending=service.flush();while(!finishes.length)await new Promise(r=>setImmediate(r));
  await service.capture(run(48,700,'b'),profile);finishes[0]({status:'REGISTERED'});while(finishes.length<2)await new Promise(r=>setImmediate(r));
@@ -66,7 +67,7 @@ test('durable outbox survives service restart; better whole run replaces older; 
  assert.deepEqual(requests.map(r=>r.runId),['a','b']);finishes[1]({status:'REGISTERED'});await sending;assert.equal(Object.keys((await db.getHallState()).pending).length,0);
 });
 test('transient submission failure returns once without an automatic retry loop',async()=>{
- const db=store();let calls=0;const service=new HallOfFameService({store:db,transport:{configured:true,getUid:async()=> 'uid',submit:async()=>{calls++;throw Object.assign(Error('offline'),{code:'functions/unavailable'});}}});
+ const db=store();let calls=0;const service=new HallOfFameService({store:db,transport:{configured:true,readCut:async()=>null,getUid:async()=> 'uid',submit:async()=>{calls++;throw Object.assign(Error('offline'),{code:'functions/unavailable'});}}});
  await service.capture(run(49),profile);assert.equal((await service.flush()).status,'PENDING');await new Promise(r=>setImmediate(r));assert.equal(calls,1);assert.equal(Object.keys((await db.getHallState()).pending).length,1);
 });
 test('Firebase transport refuses an outbox submission if auth UID changes before the call',async()=>{
@@ -77,14 +78,14 @@ test('Firebase transport refuses an outbox submission if auth UID changes before
  assert.equal(await transport.getUid(),'original');auth.currentUser={uid:'new'};await assert.rejects(transport.submit(candidate(),{expectedUid:'original'}),{code:'AUTH_CHANGED'});assert.equal(calls,0);
 });
 test('UID-bound pending records never migrate after auth reset; profiles coalesce per UID with no mixed fields',async()=>{
- const db=store();let uid='original',submits=[];const transport={configured:true,getUid:async()=>uid,submit:async c=>{submits.push(c);throw Object.assign(Error('offline'),{code:'functions/unavailable'});}};
+ const db=store();let uid='original',submits=[];const transport={configured:true,readCut:async()=>null,getUid:async()=>uid,submit:async c=>{submits.push(c);throw Object.assign(Error('offline'),{code:'functions/unavailable'});}};
  let service=new HallOfFameService({store:db,transport});await service.capture(run(49,900,'a'),profile);await service.flush();assert.equal(submits.length,1);
  uid='different';service=new HallOfFameService({store:db,transport});await service.flush();assert.equal(submits.length,1);
  await service.capture(run(50,500,'b'),profile);await service.capture(run(49,90000,'c'),{...profile,playerId:'second'});await service.flush();assert.equal(submits.at(-1).runId,'b');assert.equal(submits.at(-1).bestDamage,500);
  assert.ok(Object.values((await db.getHallState()).pending).some(r=>r.uid==='original'));
 });
 test('offline/auth failures do not erase queue; format rejection is terminal; unconfigured status is explicit',async()=>{
- const db=store();let submissions=0;const transport={configured:true,getUid:async()=> 'u',submit:async()=>{submissions++;throw Object.assign(Error('invalid'),{code:'functions/invalid-argument'});}};
+ const db=store();let submissions=0;const transport={configured:true,readCut:async()=>null,getUid:async()=> 'u',submit:async()=>{submissions++;throw Object.assign(Error('invalid'),{code:'functions/invalid-argument'});}};
  const service=new HallOfFameService({store:db,transport});await service.capture(run(49),profile);await service.flush();await service.flush();assert.equal(submissions,1);assert.equal((await service.getStatus({playerId:profile.playerId})).state,'REJECTED');
  await service.capture(run(49),profile);await service.flush();assert.equal(submissions,1);
  const off=new HallOfFameService({store:db,transport:{configured:false}});assert.equal((await off.getStatus()).state,'UNCONFIGURED');assert.equal((await off.flush()).status,'UNCONFIGURED');await assert.rejects(off.listTop(),/미연결/);

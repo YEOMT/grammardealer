@@ -2,11 +2,10 @@
 .hall-of-fame{color:#e9ebdf;min-width:0}
 .hall-of-fame>.helper{line-height:1.5}
 .hall-connection{color:#e6cf8c;font-size:14px;margin:10px 0}
-.hall-columns,.hall-entry>summary{display:grid;grid-template-columns:42px minmax(100px,1fr) 110px 130px;gap:12px;align-items:center}
+.hall-columns,.hall-entry>.hall-row{display:grid;grid-template-columns:42px minmax(100px,1fr) 110px 130px;gap:12px;align-items:center}
 .hall-columns{font-size:12px;color:#b9c9c6;padding:10px 12px;border-bottom:1px solid #b6c6be55}
 .hall-entry{border-bottom:1px solid #b6c6be30;padding:0 12px}
-.hall-entry>summary{cursor:pointer;min-height:48px;list-style:none;font-size:14px;padding:8px 0}
-.hall-entry>summary::-webkit-details-marker{display:none}
+.hall-entry>.hall-row{min-height:48px;font-size:14px;padding:8px 0}
 .hall-name{overflow-wrap:anywhere}
 .hall-damage{text-align:right;font-variant-numeric:tabular-nums;color:#e7d49c}
 .hall-columns>span:last-child{text-align:right}
@@ -22,4 +21,4 @@
 .lobby .hall-open-button{margin-top:8px}
 /* Two old sticky buttons cannot share their bottom edge with a third action. */
 html[data-handheld=true] .lobby .setup-card.has-hall :is(.start-button,.full-width.secondary){position:static}
-@media(max-width:700px){.hall-columns,.hall-entry>summary{grid-template-columns:30px minmax(60px,1fr) 90px 94px;gap:8px}.hall-entry>summary{font-size:12px}.hall-columns{font-size:11px}.hall-entry,.hall-columns{padding-left:6px;padding-right:6px}.hall-sentence{font-size:14px}}
+@media(max-width:700px){.hall-columns,.hall-entry>.hall-row{grid-template-columns:30px minmax(60px,1fr) 90px 94px;gap:8px}.hall-entry>.hall-row{font-size:12px}.hall-columns{font-size:11px}.hall-entry,.hall-columns{padding-left:6px;padding-right:6px}.hall-sentence{font-size:14px}}
