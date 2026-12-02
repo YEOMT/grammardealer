@@ -26,7 +26,7 @@ test('music sequence request survives fast entry, cancels on lobby/load, no stal
  run.status='STAGE_INTRO';run.shop={stageId:'stage.02',closed:true};director.sync('#game',run,owner);assert.deepEqual(calls.at(-1),{key:'stage.02',options:{sequential:true}});
  run.status='BATTLE';director.sync('#game',run,owner);assert.equal(calls.length,2);
  run.progress.stageId='stage.03';director.sync('#game',run,owner);director.sync('#lobby',run,owner);assert.deepEqual(calls.at(-1),{key:'lobby',options:{sequential:false}});
- director.sync('#game',run,{});assert.equal(calls.at(-1).key,'stage.03');assert.equal(musicManifest['stage.03'],undefined);
+ director.sync('#game',run,{});assert.equal(calls.at(-1).key,'stage.03');assert.equal(musicManifest['stage.03'],'assets/stages/stage-03/bgm.mp3');
 });
 
 test('negative display uses real delta, separates defense and grammar, HP protection is neutral',()=>{
