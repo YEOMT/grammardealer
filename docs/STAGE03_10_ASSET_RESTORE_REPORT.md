@@ -35,13 +35,17 @@ production JS 변경은 `src/services/sceneAssets.js`에 8개 지역 매핑을 �
 | 지역 이동 | PASS | 실제 AudioContext에서 fade-out→source 종료→최소1초 BGM 무음→fade-in, 중복 source 없음 |
 | 기존 6개 상점 | PASS | 지정 상점 상태. 배경·BGM이 이전 지역, 상품 대상은 다음 지역. 신규 방문을 게임에 추가하지 않음 |
 | 최종 지역 | PASS | 입장 배경과 48/49/50 각각 준비·전투 배경, 기존 무음 유지 |
-| 로컬 `npm run build` | NOT RUN | 작업 시작 C: 여유 약96MB. 기존 생성 `dist`만 정리했으나 새 public 전체 약248MB를 복사할 공간이 부족. 사용자에게 공간 확보 요청. PR의 기존 CI 빌드 결과는 PR checks에서 별도 확인 |
+| 로컬 `npm.cmd run build` | PASS, exit 0 | 사용자 공간 확보 후 정상 기본 production 빌드. 204 modules, 기존 500kB 청크 경고 유지 |
+| production `/grammardealer/` | PASS, exit 0 | 실제 빌드 번들의 로비→입장, 전체 등록 139개 파일 HTTP/해시 일치 |
+| 기존 GitHub CI | PASS | 코드 커밋 `115465f`의 `npm ci`, `npm test`, `npm run validate:data`, `npm run build` 전부 성공. [실행 기록](https://github.com/YEOMT/grammardealer/actions/runs/46872086883). Pages artifact/deploy는 skipped |
 | 실기기/실제 스피커 청취·자연50전투·공개 사이트 | NOT RUN | 지정 상태/자동화 재생을 사람의 청취나 자연 완주로 해석하지 않음 |
 
-원본 실행 증거는 `.local-validation/scene-restore/`에 보존했다. `unit/result.json`, `unit/command.log`, `preservation.json`, `originals.json`, 최종 `browser-complete/report.json`. 대표 캡처는 `browser-complete/stage03-preparation.png`, `stage06-combat.png`, `stage10-combat.png`다. 로컬 증거/개인 절대 경로는 commit하지 않는다.
+원본 실행 증거는 `.local-validation/scene-restore/`에 보존했다. `unit/result.json`, `unit/command.log`, `build/result.json`, `build/command.log`, `production.json`, `preservation.json`, `originals.json`, 최종 `browser-complete/report.json`. 대표 캡처는 `browser-complete/stage03-preparation.png`, `stage06-combat.png`, `stage10-combat.png`이며 모두 직접 열어 확인했다. 로컬 증거/개인 절대 경로는 commit하지 않는다.
+
+초기 C: 여유 약96MB로 빌드를 보류했으나 사용자가 공간을 확보한 뒤 완료했다. 재생성 가능한 기존 `dist` 외에 사용자 파일/ZIP/이전 증거를 삭제하지 않았다. 빌드의 실제 종료 코드는0이며, 검사 래퍼가 성공 로그의 체크 기호를 CP949 콘솔로 출력하다 종료1이 된 별도 표시 오류가 있었다. 저장된 원본 로그와 subprocess 종료 코드를 확인했고 빌드를 불필요하게 반복하지 않았다.
 
 검사 준비 중 초기 브라우저 대기 및 fetch 실패, 불완전한 상점 fixture, Stage 10 시작 후 테스트 카드 추가로 인한 `Corridor frost: changed supply` 실패를 별도 폴더에 보존했다. 지정 덱을 전투 시작 전에 준비하고 필수 상점 필드를 갖춘 뒤 최종 검사를 통과했다. 상태 보존 assertion을 없애거나 게임 코드를 바꾸지 않았다. 이전 공격 결과가 다음 지역의 결과로 재사용되지 않도록 검사 상태도 매번 초기화한다.
 
 기존 테스트 기대값 변경은 115→139 파일과 Stage 3 등록에 한정한다. 미등록 음악 fallback 검사는 여전히 BGM이 없는 `stage.final`로 옮겨 유지했다. 전체 단위 검사의 원래 timing/reward 증거는 실행 후 복원하고 이번 결과는 별도 보관했다.
 
-main 병합·Pages 설정 변경·공개 배포는 수행하지 않는다.
+[PR #45](https://github.com/YEOMT/grammardealer/pull/45)로 인계한다. main 병합·Pages 설정 변경·공개 배포는 수행하지 않는다.
