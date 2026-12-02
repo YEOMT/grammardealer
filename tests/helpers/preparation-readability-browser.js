@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {mountCombatQA} from './combat-ui-browser.js';
+import {visibleArea} from './link-viewport-browser.js';
 
 const frames = page => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
 
-async function prepare(page) {
-  await page.goto('http://127.0.0.1:5173/?debug=1#lobby');
+async function prepare(page, base, visibleHeight) {
+  await page.goto(base+'?debug=1#lobby');
   await page.locator('#start-run').waitFor();
   await page.evaluate(mountCombatQA);
   await page.evaluate(async () => {
@@ -16,6 +17,7 @@ async function prepare(page) {
     state.progress.stageId = 'stage.02';
     state.progress.roundIndex = 2;
     q.c._state = state;
+    q.previewState = JSON.stringify(state);
     q.actions = {save: 0, next: 0};
     q.mountPreview = () => renderBetween(q.root, state, {
       onSaves: () => q.actions.save++,
@@ -23,6 +25,7 @@ async function prepare(page) {
     });
     q.mountPreview();
   });
+  if (visibleHeight) await visibleArea(page,visibleHeight);
   await page.waitForFunction(() => ['.preparation-scene', '.monster-preview-image'].every(s => document.querySelector(s)?.dataset.ready === 'true'));
   await page.evaluate(() => Promise.all([...document.querySelectorAll('.preparation-scene,.monster-preview-image')].map(n => n.decode())));
   await frames(page);
@@ -74,19 +77,20 @@ async function swipe(page, cdp, x, y) {
 }
 
 /** Exercise one real preparation view per viewport in isolated Chromium contexts. */
-export async function checkPreparationReadability(browser, out, captures) {
+export async function checkPreparationReadability(browser, out, captures, {base='http://127.0.0.1:5173/'}={}) {
   const results = [];
   const errors = [];
-  for (const [width, height, device] of [[844,390,'phone'], [667,375,'phone'], [932,430,'phone'], [1366,768,'pc'], [1024,768,'tablet']]) {
+  for (const [width, height, device,visibleHeight] of [[844,390,'phone'], [844,390,'phone',310], [667,375,'phone'], [932,430,'phone'], [1366,768,'pc'], [1024,768,'tablet']]) {
     const context = await browser.newContext({viewport: {width,height}, hasTouch: device !== 'pc', isMobile: device === 'phone'});
     const page = await context.newPage();
     page.on('pageerror', e => errors.push(e.message));
     try {
-      await prepare(page);
+      await prepare(page,base,visibleHeight);
       const layout = await page.evaluate(geometry);
-      const row = {width, height, device, layout, swipes: []};
+      assert.equal(await page.evaluate(()=>JSON.stringify(q.c.getState())===q.previewState),true,'preview never mutates state or RNG');
+      const row = {width, height:visibleHeight??height, layoutHeight:height, device, layout, swipes: []};
       results.push(row);
-      if (captures && (width === 844 || device === 'pc')) await page.screenshot({path: `${out}/prep-${width}.png`});
+      if (captures && (width === 844 || device === 'pc')) await page.screenshot({path: `${out}/prep-${width}-${visibleHeight??height}.png`,clip:{x:0,y:0,width,height:visibleHeight??height}});
       if (device === 'phone') {
         const cdp = await context.newCDPSession(page);
         // Exercise the same area near the footer at both action-button x coordinates.
@@ -95,7 +99,8 @@ export async function checkPreparationReadability(browser, out, captures) {
           ['above-save', layout.save.x + layout.save.width / 2, layout.info.bottom - 3],
           ['above-next', layout.next.x + layout.next.width / 2, layout.info.bottom - 3]
         ]) row.swipes.push({label, x, y, ...await swipe(page, cdp, x, y)});
-        await page.getByRole('button', {name:'여기서 저장', exact:true}).tap();
+        assert.equal(await page.evaluate(()=>JSON.stringify(q.c.getState())===q.previewState),true,'scrolling never mutates state or RNG');
+        await page.locator('.preparation-actions').getByRole('button', {name:'저장', exact:true}).tap();
         await page.locator('#next-battle').tap();
         row.actions = await page.evaluate(() => ({...q.actions, enemy: q.c.getState().combat.enemyState.enemyId}));
       }
@@ -103,18 +108,23 @@ export async function checkPreparationReadability(browser, out, captures) {
   }
   // Persist measurements before assertions so the original layout's failures can be compared.
   await fs.writeFile(`${out}/geometry.json`, JSON.stringify({results, errors}, null, 2));
-  for (const {width, height, device, layout, swipes, actions} of results) {
-    assert.deepEqual(layout.natural, [2172, 724]);
-    assert.equal(layout.fit, 'contain');
-    assert.ok(Math.abs(layout.image.width / layout.image.height - 3) < .01);
+  for (const {width, height, layoutHeight, device, layout, swipes, actions} of results) {
+    assert.ok(layout.natural.every(n=>n>0),'registered source image decoded');
+    // v0.17 explicitly allows proportional cover cropping to use the entire
+    // available width. The former 3:1 contain box created empty side columns.
+    assert.equal(layout.fit, 'cover');
+    assert.ok(Math.abs(layout.stage.width-width)<=1,'panorama fills available width');
+    assert.equal(layout.image.width,layout.stage.width);
+    assert.equal(layout.image.height,layout.stage.height);
     assert.ok(Math.abs(layout.stage.x + layout.stage.width / 2 - width / 2) < 1);
     const body = layout.monster;
     assert.ok(+body.bodyLeft >= 0 && +body.bodyTop >= 0);
     assert.ok(+body.bodyLeft + +body.bodyWidth <= layout.stage.width + 1);
     assert.ok(+body.bodyTop + +body.bodyHeight <= layout.stage.height + 1);
-    assert.ok(layout.docWidth <= width + 1 && layout.docHeight <= height + 1);
+    assert.ok(layout.docWidth <= width + 1 && layout.docHeight <= layoutHeight + 1);
     assert.ok(layout.save.bottom <= height && layout.next.bottom <= height);
     if (device === 'phone') {
+      assert.ok(layout.info.height>=96,`${width}×${height}: usable guide height`);
       assert.ok(layout.pattern.bottom <= layout.info.bottom + 1, `${width}: initial guide must show target and form`);
       for (const gesture of swipes) {
         assert.equal(gesture.domGuide, true, `${width} ${gesture.label}: swipe starts inside guide`);

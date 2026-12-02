@@ -1,0 +1,38 @@
+/* Presentation only: the lesson's actual command and reward gates remain unchanged. */
+.guided-coach.guided-compact {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  max-height: none;
+  overflow: visible;
+  border: 1px solid #dec891a6;
+  border-radius: 9px;
+  background: rgb(17 39 37 / 73%);
+  box-shadow: 0 3px 12px #0005;
+  color: #fff8e6;
+  pointer-events: none;
+}
+.guided-compact .guided-copy {flex: 1; min-width: 0; pointer-events: none;}
+.guided-coach.guided-compact strong {display: block; font-size: 12px; line-height: 1.25; color: #f1d891;}
+.guided-coach.guided-compact p {margin: 2px 0 0; font-size: 15px; line-height: 1.35; word-break: keep-all;}
+.guided-compact .guided-actions {flex: 0 0 auto; gap: 6px; flex-wrap: nowrap; pointer-events: none;}
+.guided-compact .guided-actions button {min-height: 36px; padding: 6px 10px; font-size: 13px; white-space: nowrap; pointer-events: auto; touch-action: manipulation;}
+.guided-compact .guided-actions .guided-menu {min-width: 36px; font-size: 20px; line-height: 1; padding: 3px 8px;}
+.guided-menu-actions {flex-wrap: wrap;}
+.guided-compact ~ .guided-spotlight {box-shadow: 0 0 14px #efd38466; animation: guided-focus 1.2s ease-in-out 2;}
+.guided-compact ~ .guided-arrow {font-size: 23px; line-height: 1;}
+.guided-compact ~ .guided-destination {width: 0; padding: 0; border-left-width: 2px;}
+.guided-coach.guided-compact[data-target-missing]:before {display: none;}
+@keyframes guided-focus {50% {border-color: #fff5cc; box-shadow: 0 0 19px #efd38499;}}
+@media (max-height: 600px), (max-width: 1023px) {
+  .guided-coach.guided-compact {gap: 8px; padding: 5px 8px; border-radius: 7px;}
+  .guided-coach.guided-compact strong {display: none;}
+  .guided-coach.guided-compact p {margin: 0; font-size: 14px; line-height: 1.3;}
+  .guided-compact .guided-actions {gap: 4px;}
+  .guided-compact .guided-actions button {min-height: 32px; padding: 5px 8px; font-size: 12px;}
+  .guided-compact .guided-actions .guided-menu {min-width: 32px; font-size: 20px; padding: 2px 6px;}
+}
+@media (prefers-reduced-motion: reduce) {.guided-compact ~ .guided-spotlight {animation: none;}}
+.effects-off .guided-compact ~ .guided-spotlight {animation: none;}

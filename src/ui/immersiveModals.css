@@ -1,0 +1,42 @@
+/* Keep existing purpose-specific widths; only the body owns vertical scrolling. */
+dialog.app-dialog { --modal-width-limit: 620px; }
+dialog.app-dialog.wide { --modal-width-limit: 1030px; }
+dialog.app-dialog.form-dialog { --modal-width-limit: 740px; }
+html dialog.app-dialog[open] {
+  overflow: hidden;
+  max-height: calc(var(--visual-height,100dvh) - var(--safe-top,0px) - var(--safe-bottom,0px) - 16px);
+  max-width: min(var(--dialog-width,var(--modal-width-limit)),calc(var(--visual-width,100vw) - var(--safe-left,0px) - var(--safe-right,0px) - 20px));
+}
+html dialog.app-dialog > .dialog-header { flex: none; }
+html dialog.app-dialog > .dialog-header h2 { min-width: 0; overflow-wrap: anywhere; }
+html dialog.app-dialog > .dialog-header button { flex: none; }
+html dialog.app-dialog > .dialog-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 8px;
+}
+
+/* A short landscape screen uses width instead of stacking tall empty groups.
+   IDs, separate past/p.p. choices and alternative card controls stay unchanged. */
+@media (min-width:600px) and (max-height:550px) {
+  html dialog.app-dialog.form-dialog {
+    width: 920px;
+    max-width: min(920px,calc(var(--visual-width,100vw) - var(--safe-left,0px) - var(--safe-right,0px) - 20px));
+  }
+  html dialog.app-dialog.form-dialog > .dialog-header { padding: 7px 12px; }
+  html dialog.app-dialog.form-dialog > .dialog-header h2 { font-size: 17px; }
+  html dialog.app-dialog.form-dialog > .dialog-header button { min-height: 36px; padding: 5px 10px; }
+  html dialog.app-dialog.form-dialog > .dialog-body { padding: 10px 12px; }
+  html dialog.app-dialog.form-dialog .form-choices { margin-top: 0; gap: 6px; }
+  html dialog.app-dialog.form-dialog .grouped-forms { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+  html dialog.app-dialog.form-dialog .grouped-forms > .form-group { flex: 1 1 max-content; min-width: min-content; padding: 8px; }
+  html dialog.app-dialog.form-dialog .form-group h3 { margin: 0 0 7px; font-size: 13px; line-height: 1.4; }
+  html dialog.app-dialog.form-dialog .form-choice { flex: 1 1 72px; min-width: max-content; min-height: 64px; padding: 7px 8px; }
+  html dialog.app-dialog.form-dialog .form-choice strong { font-size: 24px; line-height: 1.15; }
+  html dialog.app-dialog.form-dialog .form-choice small { font-size: 12px; line-height: 1.35; margin-top: 5px; }
+  html dialog.app-dialog.form-dialog .dialog-actions { gap: 8px; margin-top: 12px; }
+  html dialog.app-dialog.form-dialog .dialog-actions button { min-height: 40px; padding: 7px 12px; }
+}

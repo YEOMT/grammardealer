@@ -1,3 +1,10 @@
+## 0.17.0 — 2026-12-02 · Immersive UI
+
+- 조작을 가리지 않는 짧은 실습 안내와 노치/가시영역 대응.
+- fullscreen capability·거부 안내·선택 설치 경로, 모바일/태블릿 로비 입력과 행동 분리.
+- 카드 크기를 보존한 전투 여백 회수, 원본 몸체 기준 몬스터 확대, 긴 형태 팝업과 full-width 준비 panorama.
+- 엔진·데이터·저장·랭킹·BGM·의존성 변경 없음. [실제 검사와 한계](docs/IMMERSIVE_UI_0.17.0_REPORT.md).
+
 ## 0.16.1 — 2026-12-01 · Spark Firestore Top50
 
 - 기존 익명 인증을 유지하고 공용 랭킹을 Firestore 전용 트랜잭션으로 준비. AWS/Functions/RTDB는 production에서 사용하지 않음.

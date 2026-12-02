@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installViewport} from '../src/ui/visualViewport.js';
-import {enterLandscape, lobbyAddress} from '../src/ui/immersive.js';
+import {enterLandscape, fullscreenCapability, lobbyAddress} from '../src/ui/immersive.js';
 
 function viewportFixture() {
   const win = new EventTarget(), doc = new EventTarget(), visual = new EventTarget();
@@ -116,4 +116,15 @@ test('a prefixed void request waits for the actual host and calls landscape lock
   doc.dispatchEvent(new Event('webkitfullscreenchange'));
   assert.equal(await pending,'active');
   assert.deepEqual(calls,['enter','landscape']);
+});
+
+test('fullscreen capability uses an enabled document API, including a WebKit-only root', async () => {
+  const requestFullscreen=()=>{throw Error('must not request a disabled API');};
+  const unavailable={fullscreenEnabled:false,documentElement:{requestFullscreen}};
+  assert.equal(fullscreenCapability(unavailable),null);
+  assert.equal(await enterLandscape({},unavailable),'unavailable');
+  assert.equal(fullscreenCapability({documentElement:{}}),null);
+  assert.equal(fullscreenCapability({fullscreenEnabled:true,documentElement:{requestFullscreen}}),'standard');
+  assert.equal(fullscreenCapability({fullscreenEnabled:false,webkitFullscreenEnabled:true,documentElement:{requestFullscreen,webkitRequestFullscreen(){}}}),'webkit');
+  assert.equal(fullscreenCapability({webkitFullscreenEnabled:false,documentElement:{webkitRequestFullscreen(){}}}),null);
 });

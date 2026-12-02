@@ -1,0 +1,70 @@
+/* Presentation budgets only: cards, command hit areas and the fixed four rows
+   keep their own metrics. Space recovered from duplicate padding goes to art. */
+html[data-portable=false] body[data-stage-theme] .game-shell.responsive-battle {
+  --score-height: 34px;
+  --hand-height: calc(var(--hand-card-height) + 41px);
+  --board-gap: 6px;
+  --board-pad: 4px;
+}
+html[data-portable=false] body[data-stage-theme] .responsive-battle .hand-section {
+  padding-top: 3px;
+}
+html[data-portable=false] body[data-stage-theme] .responsive-battle .enemy-area {
+  grid-template-columns: 300px clamp(160px, 16vw, 260px) 300px;
+}
+html[data-portable=false] body[data-stage-theme] .responsive-battle .combat-actions #attack-submit:not(:disabled) {
+  background: linear-gradient(#f4dc98, #d8b664);
+  color: #233028;
+  border-color: #f0d78d;
+}
+html[data-portable=false] .responsive-battle .resource-row { padding-block: 5px; }
+html[data-portable=false] .responsive-battle .status-nav { gap: 5px; }
+html[data-portable=false] .responsive-battle .rune-slot.empty { border-color: #c5b67b44; }
+html[data-portable=false] body[data-stage-theme] .responsive-battle .rune-panel:has(> .rune-slot ~ .rune-slot ~ .rune-slot ~ .rune-slot) {
+  padding: 6px;
+  gap: 3px;
+  scrollbar-width: thin;
+}
+html[data-portable=false] body[data-stage-theme] .responsive-battle .rune-panel:has(> .rune-slot ~ .rune-slot ~ .rune-slot ~ .rune-slot) .rune-slot {
+  padding: 2px 4px;
+  gap: 0;
+}
+
+html[data-portable=true][data-handheld=false] body[data-stage-theme] .game-shell.responsive-battle {
+  --score-height: clamp(8px, calc(8px + (var(--viewport-height) - 510px) * .05), 18px);
+}
+html[data-portable=true][data-handheld=false] body[data-stage-theme] .responsive-battle .enemy-area {
+  grid-template-columns: minmax(0, 280px) clamp(160px, 18vw, 246px) minmax(0, 280px);
+  column-gap: clamp(16px, 3vw, 40px);
+}
+/* A single line discard command, with its own column; it cannot cover a card. */
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .hand-section {
+  grid-template-columns: 44px minmax(0, 1fr) 104px;
+}
+html[data-handheld=true] .responsive-battle .exchange-row { width: 104px; }
+html[data-handheld=true] .responsive-battle #discard-selected {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* Keep presentation in the composition surface, away from HP/mechanics and art.
+   The fixed anchor moves with the viewport, never with the score's digit count. */
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .sentence-area .score-stage {
+  top: 50%;
+  bottom: auto;
+  translate: 0 -50%;
+}
+html[data-handheld=false] .responsive-battle .score-number {
+  translate: 0 12px;
+}
+html[data-portable=true] body[data-stage-theme] .responsive-battle :is(.enemy-info,.enemy-tactics) {
+  border-color: color-mix(in srgb, var(--battle-edge) 78%, #d8c88b 22%);
+  box-shadow: inset 0 1px #e8e1ba18, 0 3px 8px #00171e30;
+}
+.responsive-battle :is(.combat-actions,.header-actions) button:not(:disabled):active {
+  transform: scale(.975);
+}
+@media (prefers-reduced-motion: reduce) {
+  .responsive-battle :is(.combat-actions,.header-actions) button:not(:disabled):active { transform: none; }
+}
+.effects-off .responsive-battle :is(.combat-actions,.header-actions) button:not(:disabled):active,
+.responsive-battle.effects-off :is(.combat-actions,.header-actions) button:not(:disabled):active { transform: none; }

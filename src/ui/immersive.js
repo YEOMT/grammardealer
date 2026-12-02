@@ -1,9 +1,12 @@
 import {button, el, toast} from './dom.js';
 
 const pending = new WeakMap();
+const restricted = new WeakSet();
 let closeHelp;
 let startAttempted = false;
 let showedRestriction = false;
+let installPrompt = null;
+let installationPending = false;
 
 export function lobbyAddress(origin='https://yeomt.github.io/grammardealer/', base='./') {
   const url = new URL(base, origin);
@@ -17,9 +20,16 @@ function fullscreenHost(doc) {
 }
 
 function displayMode(win) {
-  if (win.matchMedia('(display-mode: standalone)').matches || win.navigator.standalone) return 'standalone';
-  if (win.matchMedia('(display-mode: fullscreen)').matches) return 'fullscreen';
+  if (win.matchMedia?.('(display-mode: standalone)').matches || win.navigator?.standalone) return 'standalone';
+  if (win.matchMedia?.('(display-mode: fullscreen)').matches) return 'fullscreen';
   return 'browser';
+}
+
+/** Capability is about the document API, never a promise of OS/browser support. */
+export function fullscreenCapability(doc) {
+  if (typeof doc.documentElement?.requestFullscreen === 'function' && doc.fullscreenEnabled !== false) return 'standard';
+  if (typeof doc.documentElement?.webkitRequestFullscreen === 'function' && doc.webkitFullscreenEnabled !== false) return 'webkit';
+  return null;
 }
 
 // Older WebKit can return void and publish its fullscreen element in a later event.
@@ -48,13 +58,11 @@ export function enterLandscape(win=window, doc=document) {
   const request = async () => {
     if (!fullscreenHost(doc)) {
       const root = doc.documentElement;
-      const legacy = !('fullscreenEnabled' in doc) && !root.requestFullscreen;
-      const enabled = legacy ? doc.webkitFullscreenEnabled : doc.fullscreenEnabled;
-      const enter = legacy ? root.webkitRequestFullscreen : root.requestFullscreen;
-      if (enabled === false || typeof enter !== 'function') return 'unavailable';
+      const capability = fullscreenCapability(doc);
+      if (!capability) return 'unavailable';
       try {
-        if (legacy) await requestWebKitFullscreen(doc);
-        else await enter.call(root);
+        if (capability === 'webkit') await requestWebKitFullscreen(doc);
+        else await root.requestFullscreen();
       } catch {
         return 'denied';
       }
@@ -79,6 +87,8 @@ export function startImmersiveFromGesture(event) {
   startAttempted = true;
   void enterLandscape().then(result => {
     if (result !== 'active' && !showedRestriction) {
+      restricted.add(document);
+      document.querySelectorAll('.fullscreen-toggle').forEach(label);
       showedRestriction = true;
       toast('현재 화면에서 플레이할 수 있습니다. 링크와 홈 화면 안내는 설정에서 확인하세요.');
     }
@@ -108,14 +118,15 @@ export function linkSettings() {
   const installed = displayMode(window) === 'standalone';
   return el('details',{class:'link-settings'},
     el('summary',{text:'공식 링크 · 홈 화면 안내'}),
+    appInstallButton(),
     el('p',{text:installed ? '홈 화면 앱으로 실행 중입니다.' : '자주 플레이한다면 브라우저의 공유 또는 메뉴에서 홈 화면에 추가할 수 있습니다.'}),
     el('p',{text:storageNote}), ...shareControls());
 }
 
 // A failed explicit request offers help without trapping input or replacing another dialog.
-function showHelp(trigger) {
+function showHelp(trigger, {title='전체화면 안내', message='이 브라우저에서는 전체화면이 제한됩니다. 가로로 돌려 현재 화면에서 계속 플레이할 수 있습니다.'}={}) {
   if (closeHelp) { closeHelp(); return; }
-  const help = el('aside',{class:'fullscreen-help',role:'region','aria-label':'전체화면 안내'});
+  const help = el('aside',{class:'fullscreen-help',role:'region','aria-label':title});
   function close(restoreFocus=false) {
     help.remove();
     document.removeEventListener('pointerdown', outside, true);
@@ -132,7 +143,7 @@ function showHelp(trigger) {
   const closeOnRoute = () => close();
   const hostDialog = trigger.closest('dialog[open]');
   const resume = button('현재 화면에서 계속', () => close(true), 'primary');
-  help.append(el('p',{text:'이 브라우저에서는 전체화면이 제한됩니다. 가로로 플레이하거나 앱 메뉴에서 일반 브라우저로 열 수 있습니다.'}),
+  help.append(el('strong',{text:title}),el('p',{text:message}),
     el('p',{text:storageNote}), ...shareControls(), resume);
   if (hostDialog) hostDialog.querySelector('.dialog-body').prepend(help);
   else (fullscreenHost(document) ?? document.body).append(help);
@@ -146,10 +157,51 @@ function showHelp(trigger) {
 
 function label(node) {
   const active = !!fullscreenHost(document);
-  const standalone = displayMode(window) === 'standalone';
-  node.textContent = active ? '전체화면 종료' : '전체화면';
+  const installed = displayMode(window) !== 'browser';
+  const available = fullscreenCapability(document) && !restricted.has(document);
+  node.textContent = active ? '전체화면 종료' : installed ? '앱 실행 중' : available ? '전체화면' : '화면 안내';
   node.setAttribute('aria-pressed', String(active));
-  node.title = standalone && !active ? '홈 화면 앱 · 전체화면 전환' : node.textContent;
+  node.setAttribute('aria-label', active || available && !installed ? '전체화면 전환' : installed ? '홈 화면 앱 안내' : '전체화면 안내');
+  node.title = node.textContent;
+}
+
+function installationLabel(node) {
+  const installed = displayMode(window) !== 'browser';
+  node.textContent = installed ? '앱 실행 중' : '앱으로 실행';
+  node.disabled = installationPending;
+}
+
+function showInstallHelp(trigger) {
+  const installed = displayMode(window) !== 'browser';
+  showHelp(trigger, {title:installed ? '홈 화면 앱 실행 중' : '앱으로 실행', message:installed
+    ? '홈 화면 앱으로 실행 중입니다. 화면 방향은 기기 설정에 따라 달라질 수 있습니다.'
+    : 'iPhone·iPad는 Safari의 공유 → 홈 화면에 추가를, Android는 브라우저 메뉴의 앱 설치 또는 홈 화면에 추가를 이용하세요. 설치 후 홈 화면 아이콘에서 실행합니다. 이 브라우저에 해당 메뉴가 없다면 현재 화면에서 계속 플레이할 수 있습니다.'});
+}
+
+export function appInstallButton() {
+  const node = button('', async event => {
+    if (!event.isTrusted || installationPending) return;
+    if (!installPrompt || displayMode(window) !== 'browser') { showInstallHelp(node); return; }
+    // prompt() must run in this trusted click; a consumed event is never replayed.
+    const prompt = installPrompt;
+    installPrompt = null;
+    installationPending = true;
+    document.querySelectorAll('.app-install').forEach(installationLabel);
+    try {
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (node.isConnected) {
+        if (choice?.outcome === 'accepted') toast('설치가 완료되면 홈 화면의 Syntax Atlas 아이콘에서 실행하세요.');
+        else showInstallHelp(node);
+      }
+    } catch { if (node.isConnected) showInstallHelp(node); }
+    finally {
+      installationPending = false;
+      document.querySelectorAll('.app-install').forEach(installationLabel);
+    }
+  }, 'secondary app-install');
+  installationLabel(node);
+  return node;
 }
 
 export function fullscreenButton({entry=false}={}) {
@@ -161,11 +213,19 @@ export function fullscreenButton({entry=false}={}) {
       try {
         await (document.exitFullscreen ?? document.webkitExitFullscreen).call(document);
       } catch { toast('브라우저의 전체화면 종료 기능을 이용하세요.'); }
-    } else if (await enterLandscape() !== 'active' && node.isConnected) {
-      showedRestriction = true;
+    } else if (displayMode(window) !== 'browser') {
+      showInstallHelp(node);
+    } else if (!fullscreenCapability(document) || restricted.has(document)) {
       showHelp(node);
+    } else {
+      const result = await enterLandscape();
+      if (result !== 'active') {
+        restricted.add(document);
+        showedRestriction = true;
+        if (node.isConnected) showHelp(node);
+      }
     }
-    label(node);
+    document.querySelectorAll('.fullscreen-toggle').forEach(label);
   },'quiet fullscreen-toggle',{'aria-label':'전체화면 전환'});
   if (entry) node.dataset.entry = 'true';
   label(node);
@@ -177,13 +237,21 @@ export function syncFullscreenButtons() {
   function sync() {
     document.documentElement.dataset.displayMode = displayMode(window);
     document.querySelectorAll('.fullscreen-toggle').forEach(label);
+    document.querySelectorAll('.app-install').forEach(installationLabel);
   }
+  const beforeInstall = event => { event.preventDefault(); installPrompt = event; sync(); };
+  const installed = () => { installPrompt = null; sync(); };
   for (const event of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(event, sync);
   queries.forEach(query => query.addEventListener?.('change', sync));
+  window.addEventListener('beforeinstallprompt', beforeInstall);
+  window.addEventListener('appinstalled', installed);
   sync();
   return () => {
     for (const event of ['fullscreenchange','webkitfullscreenchange']) document.removeEventListener(event, sync);
     queries.forEach(query => query.removeEventListener?.('change', sync));
+    window.removeEventListener('beforeinstallprompt', beforeInstall);
+    window.removeEventListener('appinstalled', installed);
+    installPrompt = null;
     closeHelp?.();
   };
 }

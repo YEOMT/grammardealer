@@ -24,18 +24,22 @@ export function attachMonster(element,enemy,name,prepared){
     if(!alive)return;const r=slot.getBoundingClientRect(),stage=slot.closest('.enemy-area');if(!stage||!r.width||!r.height)return;
     const [w,h,left,top,right,bottom]=art.bounds,unit=Math.min(r.width/w,r.height/h);
     const x=(r.width-w*unit)/2,y=r.height-h*unit,foot=y+bottom*unit;
-    // Preserve the previous 1.12x canvas's ground line, using one common foot anchor for both poses.
-    const shift=(foot-r.height)*.12,ground=r.top+foot+shift,center=r.left+r.width/2;
+    // Fit the original pair's alpha union, with one ground line for idle/hit.
+    // Transparent canvas margins must not consume the newly available stage.
+    const stageRect=stage.getBoundingClientRect(),ground=stageRect.bottom-8;
+    const shift=ground-r.top-foot,center=r.left+r.width/2;
     const l=stage.querySelector('.enemy-tactics').getBoundingClientRect(),rr=stage.querySelector('.enemy-info').getBoundingClientRect();
     const boss=enemy.kind==='REGIONAL_BOSS'||enemy.kind==='FINAL_BOSS';
     // Two normal-sized bodies is a target, constrained by this unchanged stage.
     const normalArt=MONSTER_ASSETS[enemy.enemyId==='boss.stage1'?'enemy.stage1.01':'enemy.stage2.01'];
-    const normalBody=(normalArt.bounds[5]-normalArt.bounds[3])*Math.min(r.width/normalArt.bounds[0],r.height/normalArt.bounds[1])*normalArt.scale;
-    const desired=boss?normalBody*2/((bottom-top)*unit):art.scale;
+    const baseNormal=(normalArt.bounds[5]-normalArt.bounds[3])*Math.min(r.width/normalArt.bounds[0],r.height/normalArt.bounds[1])*normalArt.scale;
+    const normalBody=Math.max(baseNormal,Math.min(baseNormal*1.5,stageRect.height*.78));
+    const body=(bottom-top)*unit;
+    const desired=boss?normalBody*2/body:Math.max(art.scale,Math.min(art.scale*1.5,stageRect.height*.78/body));
     const scale=Math.max(0,Math.min(desired,
       (center-l.right-8)/(r.width/2-x-left*unit),
       (rr.left-center-8)/(x+right*unit-r.width/2),
-      (ground-stage.getBoundingClientRect().top-8)/((bottom-top)*unit)));
+      (ground-stageRect.top-8)/body));
     motion.style.transformOrigin=`50% ${foot}px`;
     motion.style.setProperty('--monster-foot-shift',`${shift}px`);
     motion.style.setProperty('--monster-scale',scale);
