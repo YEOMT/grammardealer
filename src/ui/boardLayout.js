@@ -38,7 +38,10 @@ export function observeBoard(zone){
   const words=shell?.querySelectorAll('.word-card .card-word')??[];
   const portable=document.documentElement.dataset.portable==='true';
   for(const word of words){
-   if(portable&&!word.closest('.word-card').hidden)applyMeasuredWordFit(word);
+   if(!word.closest('.word-card').hidden){
+    const scale=word.closest('.combat-sentence')?parseFloat(getComputedStyle(word).getPropertyValue('--board-scale'))||1:1;
+    applyMeasuredWordFit(word,{maxSize:portable?22:23*scale,minScale:document.documentElement.dataset.handheld==='true'?.8:.75});
+   }
    else{word.style.removeProperty('--measured-word-size');word.style.removeProperty('--measured-word-scale');delete word.dataset.wordFitReadable;}
   }
  };

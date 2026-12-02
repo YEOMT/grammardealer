@@ -27,6 +27,7 @@ import './ui/pcBattlePolish.css';
 import './ui/immersiveBattle.css';
 import './ui/immersiveModals.css';
 import './ui/guidedCompact.css';
+import './ui/battleRefinement.css';
 import {createFirstPreparationGate,firstPreparationContext} from './ui/firstPreparation.js';
 import {installInputGuard} from './ui/inputGuard.js';
 import { renderLobby } from './ui/lobby.js';

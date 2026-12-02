@@ -24,7 +24,7 @@ try{
   // test profile is stored normally; no user profile or save is removed.
   await page.evaluate(async()=>{const{LocalStore,newProfile}=await import('/src/services/localStore.js');const store=new LocalStore();await store.init();await store.saveProfile(newProfile('Entry UI QA'));});
   await page.reload();await page.locator('#start-run').waitFor();if(visibleHeight!==height)await visibleArea(page,visibleHeight);
-  const boxes={};for(const selector of ['#start-run','.setup-actions .secondary:not(.hall-open-button)','#open-hall-of-fame'])boxes[selector]=await inside(page,selector,visibleHeight);
+  const boxes={};for(const selector of ['#start-run','.setup-actions .secondary:not(.hall-open-button)','#open-hall-of-fame','.lobby-install .app-install'])boxes[selector]=await inside(page,selector,visibleHeight);
   const fit=await page.locator('.setup-fields').evaluate(n=>{const r=n.getBoundingClientRect(),a=document.querySelector('.setup-actions').getBoundingClientRect();return{bottom:r.bottom,actionsTop:a.top,scroll:n.scrollHeight,height:n.clientHeight};});
   assert.ok(fit.bottom<=fit.actionsTop+1,'fields and fixed actions do not overlap');
   await page.locator('.setup-actions .secondary:not(.hall-open-button)').tap();await expect(page.locator('dialog[open]')).toBeVisible();await page.locator('dialog[open] .dialog-header button').click();
@@ -47,11 +47,11 @@ try{
   await page.evaluate(()=>{window.fullRequests=0;document.documentElement.requestFullscreen=async()=>{fullRequests++;throw new DOMException('denied','NotAllowedError');};});
   await page.locator('.fullscreen-toggle').tap();await expect(page.locator('.fullscreen-help')).toBeVisible();await expect(page.locator('.fullscreen-toggle')).toHaveText('화면 안내');
   await page.getByRole('button',{name:'현재 화면에서 계속',exact:true}).click();await page.locator('.fullscreen-toggle').tap();assert.equal(await page.evaluate(()=>fullRequests),1,'restricted API is not repeatedly requested');await page.getByRole('button',{name:'현재 화면에서 계속',exact:true}).click();
-  await page.getByRole('button',{name:'설정',exact:true}).tap();await page.locator('.link-settings summary').click();await page.locator('.app-install').click();await expect(page.getByRole('region',{name:'앱으로 실행'})).toBeVisible();await expect(page.locator('.fullscreen-help')).toContainText('저장이 공유되지 않을 수');await page.getByRole('button',{name:'현재 화면에서 계속',exact:true}).click();
+  await page.locator('.lobby-install .app-install').tap();await expect(page.getByRole('region',{name:'앱으로 실행'})).toBeVisible();await expect(page.locator('.fullscreen-help')).toContainText('저장이 공유되지 않을 수');await page.getByRole('button',{name:'현재 화면에서 계속',exact:true}).click();
   await page.evaluate(()=>{window.installCalls=0;window.installTrusted=false;const e=new Event('beforeinstallprompt',{cancelable:true});e.prompt=()=>{installCalls++;installTrusted=navigator.userActivation.isActive;return Promise.resolve();};e.userChoice=Promise.resolve({outcome:'accepted'});window.installEvent=e;window.dispatchEvent(e);});
-  await page.locator('.app-install').click();assert.equal(await page.evaluate(()=>installCalls),1);assert.equal(await page.evaluate(()=>installTrusted),true);assert.equal(await page.evaluate(()=>installEvent.defaultPrevented),true);
-  await page.locator('.app-install').click();assert.equal(await page.evaluate(()=>installCalls),1,'consumed install event not replayed');await page.getByRole('button',{name:'현재 화면에서 계속',exact:true}).click();
-  await page.evaluate(()=>{Object.defineProperty(navigator,'standalone',{configurable:true,value:true});document.dispatchEvent(new Event('fullscreenchange'));});await expect(page.locator('.app-install')).toHaveText('앱 실행 중');assert.ok((await page.locator('.fullscreen-toggle').allTextContents()).every(text=>text==='앱 실행 중'));
+  await page.locator('.lobby-install .app-install').click();assert.equal(await page.evaluate(()=>installCalls),1);assert.equal(await page.evaluate(()=>installTrusted),true);assert.equal(await page.evaluate(()=>installEvent.defaultPrevented),true);
+  await page.locator('.lobby-install .app-install').click();assert.equal(await page.evaluate(()=>installCalls),1,'consumed install event not replayed');await page.getByRole('button',{name:'현재 화면에서 계속',exact:true}).click();
+  await page.evaluate(()=>{Object.defineProperty(navigator,'standalone',{configurable:true,value:true});document.dispatchEvent(new Event('fullscreenchange'));});await expect(page.locator('.lobby-install .app-install')).toHaveText('앱 실행 중');assert.ok((await page.locator('.fullscreen-toggle').allTextContents()).every(text=>text==='앱 실행 중'));
   report.fallbackAndInstall='denied API once, normal-play guidance, one trusted install prompt, consumed-event fallback, simulated standalone labels PASS';await ctx.close();
  }
  }
