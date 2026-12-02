@@ -1,0 +1,132 @@
+/* PC/tablet presentation only. Phone geometry stays owned by mobileBoard.css.
+   Outer rows budget two full board rows even with no cards or during scoring. */
+html[data-handheld=false][data-portable] body[data-stage-theme] .game-shell.responsive-battle {
+  --hand-body: 60px;
+  --board-body: 64px;
+  --form-height: 28px;
+  --board-gap: 4px;
+  --board-pad: 3px;
+  --middle-height: calc(var(--board-zone-height) + var(--action-height) + 34px);
+  --hand-height: calc(var(--hand-card-height) + 33px);
+}
+html[data-portable=true][data-handheld=false] body[data-stage-theme] .game-shell.responsive-battle {
+  --hand-body: clamp(48px, calc(48px + (var(--viewport-height) - 510px) / 15), 54px);
+  --board-body: clamp(46px, calc(46px + (var(--viewport-height) - 510px) / 22.5), 50px);
+  --form-height: 30px;
+  --stage-min: clamp(78px, calc(var(--viewport-height) - 420px), 96px);
+  min-height: calc(var(--middle-height) + var(--hand-height) + var(--stage-min) + 48px);
+  grid-template-rows: 28px minmax(var(--stage-min),1fr) var(--middle-height) var(--hand-height);
+}
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .sentence-area {
+  position: relative;
+  grid-template-rows: 18px var(--board-zone-height) var(--action-height);
+  padding-block: 3px;
+  align-content: center;
+}
+/* The score's existing presentation overlay reads this anchor; it occupies no
+   idle grid row and does not alter card/layout geometry when shown or cleared. */
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .sentence-area .score-stage {
+  position: absolute;
+  top: calc(25px + var(--board-zone-height) / 2);
+  left: 0;
+  height: 48px;
+  min-height: 0;
+  max-height: none;
+  translate: 0 -50%;
+  pointer-events: none;
+  z-index: 3;
+}
+html[data-handheld=false][data-portable] .responsive-battle .score-number { translate: none; }
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .hand-section {
+  padding-top: 0;
+  grid-template-rows: 32px var(--hand-card-height);
+}
+html[data-handheld=false][data-portable] .responsive-battle .hand-title { display: none; }
+html[data-handheld=false][data-portable] .responsive-battle .pager-hand-title { display: inline; margin-right: 12px; }
+html[data-handheld=false][data-portable] .responsive-battle .card-pager { height: 32px; line-height: 32px; }
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .hand-cards .card-body { padding-block: 3px; }
+/* Keep the full selection target in the footer; only body whitespace shrinks. */
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .combat-sentence .card-body {
+  display: grid;
+  grid-template: auto minmax(0,1fr) auto / minmax(0,1fr);
+  align-items: center;
+  padding: 3px 2px;
+  gap: 0;
+}
+html[data-handheld=false][data-portable] .responsive-battle .combat-sentence :is(.card-topline,.card-footline) {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+html[data-portable=true][data-handheld=false] body[data-stage-theme] .responsive-battle .combat-sentence .card-body { padding-inline: 1.5px; }
+html[data-handheld=false][data-portable] body[data-stage-theme] :is(.responsive-battle .word-card,.drag-ghost) .card-word {
+  font-size: var(--measured-word-size,23px)!important;
+  scale: var(--measured-word-scale,1) 1;
+  width: max-content;
+  max-width: none;
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+  margin: 0!important;
+}
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .status-panel {
+  padding: 7px;
+  gap: 4px;
+}
+html[data-handheld=false][data-portable] .responsive-battle .turn-count { font-size: 34px; line-height: 1; margin: 2px 0; }
+html[data-handheld=false][data-portable] .responsive-battle .turn-pips { margin-block: 2px; }
+html[data-portable=true][data-handheld=false] .responsive-battle .turn-pips { gap: 3px; }
+html[data-portable=true][data-handheld=false] .responsive-battle .turn-pips i { width: 8px; flex: 0 0 8px; }
+html[data-portable=true][data-handheld=false] .responsive-battle .turn-count { font-size: 30px; }
+html[data-handheld=false][data-portable] .responsive-battle .resource-row { padding-block: 3px; }
+html[data-handheld=false][data-portable] .responsive-battle .status-nav { gap: 4px; margin-top: auto; }
+html[data-handheld=false][data-portable] .responsive-battle .status-nav button { min-height: 32px; padding-block: 4px; }
+html[data-handheld=false][data-portable] .responsive-battle .status-nav > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .rune-panel { padding: 6px; gap: 4px; }
+html[data-handheld=false][data-portable] .responsive-battle .rune-slot {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  flex: none;
+  min-height: 44px;
+  padding: 2px 4px;
+  gap: 0;
+}
+html[data-handheld=false][data-portable] .responsive-battle .rune-slot-head { display: flex; align-items: center; gap: 3px; }
+html[data-handheld=false][data-portable] .responsive-battle .rune-slot-head > :is(.rune-order-number,.rune-gem) { display: none; }
+html[data-handheld=false][data-portable] .responsive-battle .rune-order-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  gap: 2px;
+  font-size: 10px;
+}
+html[data-handheld=false][data-portable] .responsive-battle .rune-order-toggle .rune-toggle-gem { font-size: 12px; color: var(--rune-color); }
+html[data-handheld=false][data-portable] .responsive-battle .rune-effect { margin: 0; line-height: 1.1; }
+html[data-handheld=false][data-portable] .responsive-battle .rune-order-controls { display: none; }
+html[data-handheld=false][data-portable] .responsive-battle .rune-slot.rune-order-open .rune-order-controls {
+  display: flex;
+  grid-row: auto;
+  grid-column: 1;
+  flex-direction: row;
+  justify-content: space-around;
+  gap: 3px;
+  margin-top: 3px;
+}
+html[data-handheld=false][data-portable] .responsive-battle .rune-order-controls button { width: 30px; min-width: 30px; height: 30px; min-height: 30px; }
+html[data-handheld=false][data-portable] .responsive-battle .rune-slot.empty { min-height: 42px; }
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle :is(.enemy-info,.enemy-tactics) {
+  min-height: 0;
+  padding: 10px 14px;
+}
+html[data-handheld=false][data-portable] .responsive-battle .battle-target-guide { gap: 3px; }
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .battle-target-guide .region-bonus { margin: 0; padding-block: 0; }
+html[data-handheld=false][data-portable] .responsive-battle .enemy-info h2 { margin-block: 3px 5px; }
+/* This is an entry to the existing install/help flow, not another install API. */
+.lobby-install { display: none; }
+html[data-portable=true] .lobby-install { display: inline-flex; }
+html[data-portable=true] .lobby-install .app-install { min-height: 28px; font-size: 12px; padding: 3px 7px; }

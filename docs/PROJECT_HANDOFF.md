@@ -1,3 +1,7 @@
+# 0.17.1 Battle UI Refinement 인계
+
+기준 main `297865d0a67a8f63b629412ae387eee8debd3fed`(PR #46 병합), 브랜치 `codex/v0.17.1-battle-ui-refinement`. 앱/패키지만 0.17.1이다. PC·태블릿 카드 높이와 고정 행 예산은 `battleRefinement.css`가 담당하며 스마트폰 배치는 유지한다. 점수는 기존 overlay의 절대 앵커를 사용해 평상시 별도 행을 차지하지 않는다. 실제 폰트 측정을 PC까지 적용하고 드래그 복사본도 원본 치수를 고정한다. 룬 번호 버튼으로 순서 조작을 펼치고 이름 버튼으로 상세를 연다. 모바일 로비의 ‘앱으로 실행’은 기존 설치 이벤트/안내를 재사용한다. 엔진·데이터·저장·에셋·BGM·랭킹 정책 변경 없음. [실제 검사·전후 화면·실기기 한계](BATTLE_REFINEMENT_0.17.1_REPORT.md).
+
 # 0.17.0 Immersive UI 인계
 
 기준 main `c6119de5ea9b86ff10543f8fc671c9e77f41a68a`, 브랜치 `codex/v0.17.0-immersive-cross-device`. 앱만0.17.0이고 기존 게임/저장 정책과 Stage1–11 에셋·BGM을 보존한다. UI 경계는 기존 모듈 안에서 변경했고 실습/팝업/전투의 전용 CSS를 main 마지막에 적용한다. [실제 결과·전후 좌표·한계](IMMERSIVE_UI_0.17.0_REPORT.md).

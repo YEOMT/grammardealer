@@ -106,7 +106,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     if (!active.dragging && Math.hypot(e.clientX-active.startX,e.clientY-active.startY) >= 8) {
       active.dragging = true; active.node.classList.add('drag-source');
       const rect = active.node.getBoundingClientRect(); active.ghost = active.node.cloneNode(true);
-      if(doc.documentElement.dataset.portable==='true'){
+      {
         // The fixed ghost leaves the board/hand ancestors. Freeze only its visible
         // child geometry; keep the existing root size, pointer offset and transform.
         const parts='.card-motion,.card-body,.card-topline,.card-footline,.card-word,.form-button,.card-info,.card-select';

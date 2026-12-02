@@ -1,0 +1,1068 @@
+{
+  "scope": "Assigned same 14 board words, 14 hand words, four runes. Chromium desktop/touch emulation, CSS pixels. Physical devices NOT RUN.",
+  "base": "297865d0a67a8f63b629412ae387eee8debd3fed",
+  "rows": [
+    {
+      "name": "pc1920",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "before": {
+        "stageHeight": 519,
+        "handBottomGap": 14,
+        "columns": "12",
+        "hand": {
+          "width": 114.640625,
+          "height": 120,
+          "widthHeightRatio": 0.955,
+          "fontMin": 13.9637,
+          "fontMax": 23,
+          "minimumWordSideGap": 5.359,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 23,
+          "blankAboveWord": 14.422,
+          "blankBelowWord": 18.578,
+          "minimumControlSize": [
+            35,
+            35
+          ]
+        },
+        "board": {
+          "width": 91.703125,
+          "height": 94,
+          "widthHeightRatio": 0.976,
+          "fontMin": 11.1202,
+          "fontMax": 23,
+          "minimumWordSideGap": 4.516,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 23,
+          "blankAboveWord": 2.922,
+          "blankBelowWord": 3.062,
+          "minimumControlSize": [
+            89.703125,
+            28
+          ]
+        },
+        "settings": null,
+        "runeCount": 4,
+        "runesVisible": true
+      },
+      "after": {
+        "stageHeight": 585,
+        "handBottomGap": 10,
+        "columns": "12",
+        "hand": {
+          "width": 114.640625,
+          "height": 102,
+          "widthHeightRatio": 1.124,
+          "fontMin": 16.9,
+          "fontMax": 23,
+          "minimumWordSideGap": 4.828,
+          "bodyPadding": [
+            "3px",
+            "4px",
+            "3px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 23,
+          "blankAboveWord": 6.422,
+          "blankBelowWord": 9.578,
+          "minimumControlSize": [
+            35,
+            35
+          ]
+        },
+        "board": {
+          "width": 91.703125,
+          "height": 98,
+          "widthHeightRatio": 0.936,
+          "fontMin": 13.8,
+          "fontMax": 23,
+          "minimumWordSideGap": 3.109,
+          "bodyPadding": [
+            "3px",
+            "2px",
+            "3px",
+            "2px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 23,
+          "blankAboveWord": 5.922,
+          "blankBelowWord": 6.078,
+          "minimumControlSize": [
+            89.703125,
+            28
+          ]
+        },
+        "settings": {
+          "x": 20,
+          "y": 887,
+          "w": 334.71875,
+          "h": 32,
+          "right": 354.71875,
+          "bottom": 919
+        },
+        "runeCount": 4,
+        "runesVisible": true
+      }
+    },
+    {
+      "name": "pc1440",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "stageHeight": 339,
+        "handBottomGap": 14,
+        "columns": "12",
+        "hand": {
+          "width": 91.109375,
+          "height": 120,
+          "widthHeightRatio": 0.759,
+          "fontMin": 11.0466,
+          "fontMax": 23,
+          "minimumWordSideGap": 4.516,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 23,
+          "blankAboveWord": 14.422,
+          "blankBelowWord": 18.578,
+          "minimumControlSize": [
+            35,
+            35
+          ]
+        },
+        "board": {
+          "width": 72.890625,
+          "height": 94,
+          "widthHeightRatio": 0.775,
+          "fontMin": 8.78809,
+          "fontMax": 23,
+          "minimumWordSideGap": 1.312,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 23,
+          "blankAboveWord": 2.922,
+          "blankBelowWord": 3.062,
+          "minimumControlSize": [
+            70.890625,
+            28
+          ]
+        },
+        "settings": null,
+        "runeCount": 4,
+        "runesVisible": true
+      },
+      "after": {
+        "stageHeight": 405,
+        "handBottomGap": 10,
+        "columns": "12",
+        "hand": {
+          "width": 91.109375,
+          "height": 102,
+          "widthHeightRatio": 0.893,
+          "fontMin": 13,
+          "fontMax": 23,
+          "minimumWordSideGap": 5.281,
+          "bodyPadding": [
+            "3px",
+            "4px",
+            "3px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 23,
+          "blankAboveWord": 6.422,
+          "blankBelowWord": 9.578,
+          "minimumControlSize": [
+            35,
+            35
+          ]
+        },
+        "board": {
+          "width": 72.890625,
+          "height": 98,
+          "widthHeightRatio": 0.744,
+          "fontMin": 12,
+          "fontMax": 23,
+          "minimumWordSideGap": 2.797,
+          "bodyPadding": [
+            "3px",
+            "2px",
+            "3px",
+            "2px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 23,
+          "blankAboveWord": 5.922,
+          "blankBelowWord": 6.078,
+          "minimumControlSize": [
+            70.890625,
+            28
+          ]
+        },
+        "settings": {
+          "x": 20,
+          "y": 707,
+          "w": 207.609375,
+          "h": 32,
+          "right": 227.609375,
+          "bottom": 739
+        },
+        "runeCount": 4,
+        "runesVisible": true
+      }
+    },
+    {
+      "name": "pc1280",
+      "viewport": [
+        1280,
+        720
+      ],
+      "before": {
+        "stageHeight": 232,
+        "handBottomGap": 14,
+        "columns": "12",
+        "hand": {
+          "width": 83.28125,
+          "height": 104,
+          "widthHeightRatio": 0.801,
+          "fontMin": 10.0762,
+          "fontMax": 23,
+          "minimumWordSideGap": 4.219,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 23,
+          "blankAboveWord": 6.422,
+          "blankBelowWord": 10.578,
+          "minimumControlSize": [
+            35,
+            35
+          ]
+        },
+        "board": {
+          "width": 66.625,
+          "height": 78,
+          "widthHeightRatio": 0.854,
+          "fontMin": 8.01136,
+          "fontMax": 23,
+          "minimumWordSideGap": -2.125,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22.0312,
+          "blankAboveWord": 2,
+          "blankBelowWord": 2.125,
+          "minimumControlSize": [
+            64.625,
+            24
+          ]
+        },
+        "settings": null,
+        "runeCount": 4,
+        "runesVisible": false
+      },
+      "after": {
+        "stageHeight": 250,
+        "handBottomGap": 10,
+        "columns": "12",
+        "hand": {
+          "width": 83.28125,
+          "height": 102,
+          "widthHeightRatio": 0.816,
+          "fontMin": 12,
+          "fontMax": 23,
+          "minimumWordSideGap": 4.719,
+          "bodyPadding": [
+            "3px",
+            "4px",
+            "3px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 23,
+          "blankAboveWord": 6.422,
+          "blankBelowWord": 9.578,
+          "minimumControlSize": [
+            35,
+            35
+          ]
+        },
+        "board": {
+          "width": 66.625,
+          "height": 98,
+          "widthHeightRatio": 0.68,
+          "fontMin": 12,
+          "fontMax": 23,
+          "minimumWordSideGap": 2.496,
+          "bodyPadding": [
+            "3px",
+            "2px",
+            "3px",
+            "2px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 23,
+          "blankAboveWord": 5.922,
+          "blankBelowWord": 6.078,
+          "minimumControlSize": [
+            64.625,
+            28
+          ]
+        },
+        "settings": {
+          "x": 20,
+          "y": 531,
+          "w": 165.25,
+          "h": 32,
+          "right": 185.25,
+          "bottom": 563
+        },
+        "runeCount": 4,
+        "runesVisible": true
+      }
+    },
+    {
+      "name": "tablet1366",
+      "viewport": [
+        1366,
+        1024
+      ],
+      "before": {
+        "stageHeight": 551,
+        "handBottomGap": 8,
+        "columns": "12",
+        "hand": {
+          "width": 87.484375,
+          "height": 120,
+          "widthHeightRatio": 0.729,
+          "fontMin": 12.3,
+          "fontMax": 22,
+          "minimumWordSideGap": 5.359,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": 14.953,
+          "blankBelowWord": 19.047,
+          "minimumControlSize": [
+            36,
+            36
+          ]
+        },
+        "board": {
+          "width": 69.984375,
+          "height": 80,
+          "widthHeightRatio": 0.875,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 1.156,
+          "bodyPadding": [
+            "4px",
+            "0px",
+            "4px",
+            "0px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": 5.453,
+          "blankBelowWord": 9.547,
+          "minimumControlSize": [
+            67.984375,
+            30
+          ]
+        },
+        "settings": null,
+        "runeCount": 4,
+        "runesVisible": false
+      },
+      "after": {
+        "stageHeight": 595,
+        "handBottomGap": 8,
+        "columns": "12",
+        "hand": {
+          "width": 87.484375,
+          "height": 96,
+          "widthHeightRatio": 0.911,
+          "fontMin": 12.3,
+          "fontMax": 22,
+          "minimumWordSideGap": 5.359,
+          "bodyPadding": [
+            "3px",
+            "4px",
+            "3px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": 3.953,
+          "blankBelowWord": 7.047,
+          "minimumControlSize": [
+            36,
+            36
+          ]
+        },
+        "board": {
+          "width": 69.984375,
+          "height": 86,
+          "widthHeightRatio": 0.814,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.594,
+          "bodyPadding": [
+            "3px",
+            "1.5px",
+            "3px",
+            "1.5px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": -0.547,
+          "blankBelowWord": -0.453,
+          "minimumControlSize": [
+            67.984375,
+            30
+          ]
+        },
+        "settings": {
+          "x": 20,
+          "y": 844,
+          "w": 194.015625,
+          "h": 32,
+          "right": 214.015625,
+          "bottom": 876
+        },
+        "runeCount": 4,
+        "runesVisible": true
+      }
+    },
+    {
+      "name": "tablet1180",
+      "viewport": [
+        1180,
+        820
+      ],
+      "before": {
+        "stageHeight": 347,
+        "handBottomGap": 8,
+        "columns": "12",
+        "hand": {
+          "width": 78.375,
+          "height": 120,
+          "widthHeightRatio": 0.653,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 3.5,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": 15.953,
+          "blankBelowWord": 20.047,
+          "minimumControlSize": [
+            36,
+            36
+          ]
+        },
+        "board": {
+          "width": 62.703125,
+          "height": 80,
+          "widthHeightRatio": 0.784,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 0.573,
+          "bodyPadding": [
+            "4px",
+            "0px",
+            "4px",
+            "0px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": 5.453,
+          "blankBelowWord": 9.547,
+          "minimumControlSize": [
+            60.703125,
+            30
+          ]
+        },
+        "settings": null,
+        "runeCount": 4,
+        "runesVisible": false
+      },
+      "after": {
+        "stageHeight": 391,
+        "handBottomGap": 8,
+        "columns": "12",
+        "hand": {
+          "width": 78.375,
+          "height": 96,
+          "widthHeightRatio": 0.816,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 3.5,
+          "bodyPadding": [
+            "3px",
+            "4px",
+            "3px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": 4.953,
+          "blankBelowWord": 8.047,
+          "minimumControlSize": [
+            36,
+            36
+          ]
+        },
+        "board": {
+          "width": 62.703125,
+          "height": 86,
+          "widthHeightRatio": 0.729,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.074,
+          "bodyPadding": [
+            "3px",
+            "1.5px",
+            "3px",
+            "1.5px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": 0,
+          "blankBelowWord": 0.109,
+          "minimumControlSize": [
+            60.703125,
+            30
+          ]
+        },
+        "settings": {
+          "x": 20,
+          "y": 640,
+          "w": 131.53125,
+          "h": 32,
+          "right": 151.53125,
+          "bottom": 672
+        },
+        "runeCount": 4,
+        "runesVisible": true
+      }
+    },
+    {
+      "name": "tablet1024",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "stageHeight": 295,
+        "handBottomGap": 8,
+        "columns": "12",
+        "hand": {
+          "width": 77.5,
+          "height": 120,
+          "widthHeightRatio": 0.646,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.625,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": 15.953,
+          "blankBelowWord": 20.047,
+          "minimumControlSize": [
+            36,
+            36
+          ]
+        },
+        "board": {
+          "width": 62,
+          "height": 80,
+          "widthHeightRatio": 0.775,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 0.609,
+          "bodyPadding": [
+            "4px",
+            "0px",
+            "4px",
+            "0px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": 5.453,
+          "blankBelowWord": 9.547,
+          "minimumControlSize": [
+            60,
+            30
+          ]
+        },
+        "settings": null,
+        "runeCount": 4,
+        "runesVisible": false
+      },
+      "after": {
+        "stageHeight": 339,
+        "handBottomGap": 8,
+        "columns": "12",
+        "hand": {
+          "width": 77.5,
+          "height": 96,
+          "widthHeightRatio": 0.807,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.625,
+          "bodyPadding": [
+            "3px",
+            "4px",
+            "3px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": 4.953,
+          "blankBelowWord": 8.047,
+          "minimumControlSize": [
+            36,
+            36
+          ]
+        },
+        "board": {
+          "width": 62,
+          "height": 86,
+          "widthHeightRatio": 0.721,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.156,
+          "bodyPadding": [
+            "3px",
+            "1.5px",
+            "3px",
+            "1.5px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 21.7,
+          "blankAboveWord": -0.844,
+          "blankBelowWord": 0.953,
+          "minimumControlSize": [
+            60,
+            30
+          ]
+        },
+        "settings": {
+          "x": 20,
+          "y": 588,
+          "w": 72,
+          "h": 32,
+          "right": 92,
+          "bottom": 620
+        },
+        "runeCount": 4,
+        "runesVisible": true
+      }
+    },
+    {
+      "name": "tablet600",
+      "viewport": [
+        1024,
+        600
+      ],
+      "before": {
+        "stageHeight": 161.90625,
+        "handBottomGap": 8,
+        "columns": "12",
+        "hand": {
+          "width": 77.5,
+          "height": 113,
+          "widthHeightRatio": 0.686,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.625,
+          "bodyPadding": [
+            "4px",
+            "4px",
+            "4px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": 12.453,
+          "blankBelowWord": 16.547,
+          "minimumControlSize": [
+            36,
+            36
+          ]
+        },
+        "board": {
+          "width": 62,
+          "height": 68.796875,
+          "widthHeightRatio": 0.901,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 0.609,
+          "bodyPadding": [
+            "4px",
+            "0px",
+            "4px",
+            "0px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": -0.141,
+          "blankBelowWord": 3.938,
+          "minimumControlSize": [
+            60,
+            30
+          ]
+        },
+        "settings": null,
+        "runeCount": 4,
+        "runesVisible": false
+      },
+      "after": {
+        "stageHeight": 171,
+        "handBottomGap": 8,
+        "columns": "12",
+        "hand": {
+          "width": 77.5,
+          "height": 96,
+          "widthHeightRatio": 0.807,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.625,
+          "bodyPadding": [
+            "3px",
+            "4px",
+            "3px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": 4.953,
+          "blankBelowWord": 8.047,
+          "minimumControlSize": [
+            36,
+            36
+          ]
+        },
+        "board": {
+          "width": 62,
+          "height": 86,
+          "widthHeightRatio": 0.721,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.156,
+          "bodyPadding": [
+            "3px",
+            "1.5px",
+            "3px",
+            "1.5px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 21.7,
+          "blankAboveWord": -0.844,
+          "blankBelowWord": 0.953,
+          "minimumControlSize": [
+            60,
+            30
+          ]
+        },
+        "settings": {
+          "x": 20,
+          "y": 420,
+          "w": 72,
+          "h": 32,
+          "right": 92,
+          "bottom": 452
+        },
+        "runeCount": 4,
+        "runesVisible": true
+      }
+    },
+    {
+      "name": "phone844",
+      "viewport": [
+        844,
+        390
+      ],
+      "before": {
+        "stageHeight": 123,
+        "handBottomGap": 8,
+        "columns": "8",
+        "hand": {
+          "width": 88,
+          "height": 76,
+          "widthHeightRatio": 1.158,
+          "fontMin": 12.5,
+          "fontMax": 22,
+          "minimumWordSideGap": 5.078,
+          "bodyPadding": [
+            "1px",
+            "4px",
+            "1px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": -1.047,
+          "blankBelowWord": 0.047,
+          "minimumControlSize": [
+            32,
+            32
+          ]
+        },
+        "board": {
+          "width": 73.84375,
+          "height": 64,
+          "widthHeightRatio": 1.154,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.078,
+          "bodyPadding": [
+            "0px",
+            "1px",
+            "0px",
+            "1px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": 2.453,
+          "blankBelowWord": 2.547,
+          "minimumControlSize": [
+            71.84375,
+            28
+          ]
+        },
+        "settings": null,
+        "runeCount": 4,
+        "runesVisible": false
+      },
+      "after": {
+        "stageHeight": 123,
+        "handBottomGap": 8,
+        "columns": "8",
+        "hand": {
+          "width": 88,
+          "height": 76,
+          "widthHeightRatio": 1.158,
+          "fontMin": 12.5,
+          "fontMax": 22,
+          "minimumWordSideGap": 5.078,
+          "bodyPadding": [
+            "1px",
+            "4px",
+            "1px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": -1.047,
+          "blankBelowWord": 0.047,
+          "minimumControlSize": [
+            32,
+            32
+          ]
+        },
+        "board": {
+          "width": 73.84375,
+          "height": 64,
+          "widthHeightRatio": 1.154,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.078,
+          "bodyPadding": [
+            "0px",
+            "1px",
+            "0px",
+            "1px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": 162.453,
+          "blankBelowWord": 2.547,
+          "minimumControlSize": [
+            71.84375,
+            28
+          ]
+        },
+        "settings": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "runeCount": 4,
+        "runesVisible": false
+      }
+    },
+    {
+      "name": "phone310",
+      "viewport": [
+        844,
+        310
+      ],
+      "before": {
+        "stageHeight": 74,
+        "handBottomGap": 8,
+        "columns": "8",
+        "hand": {
+          "width": 88,
+          "height": 76,
+          "widthHeightRatio": 1.158,
+          "fontMin": 12.5,
+          "fontMax": 22,
+          "minimumWordSideGap": 5.078,
+          "bodyPadding": [
+            "1px",
+            "4px",
+            "1px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": -1.047,
+          "blankBelowWord": 0.047,
+          "minimumControlSize": [
+            32,
+            32
+          ]
+        },
+        "board": {
+          "width": 73.84375,
+          "height": 64,
+          "widthHeightRatio": 1.154,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.078,
+          "bodyPadding": [
+            "0px",
+            "1px",
+            "0px",
+            "1px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": 2.453,
+          "blankBelowWord": 2.547,
+          "minimumControlSize": [
+            71.84375,
+            28
+          ]
+        },
+        "settings": null,
+        "runeCount": 4,
+        "runesVisible": false
+      },
+      "after": {
+        "stageHeight": 74,
+        "handBottomGap": 8,
+        "columns": "8",
+        "hand": {
+          "width": 88,
+          "height": 76,
+          "widthHeightRatio": 1.158,
+          "fontMin": 12.5,
+          "fontMax": 22,
+          "minimumWordSideGap": 5.078,
+          "bodyPadding": [
+            "1px",
+            "4px",
+            "1px",
+            "4px"
+          ],
+          "sampleWord": "run",
+          "sampleFont": 22,
+          "blankAboveWord": -1.047,
+          "blankBelowWord": 0.047,
+          "minimumControlSize": [
+            32,
+            32
+          ]
+        },
+        "board": {
+          "width": 73.84375,
+          "height": 64,
+          "widthHeightRatio": 1.154,
+          "fontMin": 12,
+          "fontMax": 22,
+          "minimumWordSideGap": 2.078,
+          "bodyPadding": [
+            "0px",
+            "1px",
+            "0px",
+            "1px"
+          ],
+          "sampleWord": "book",
+          "sampleFont": 22,
+          "blankAboveWord": 113.453,
+          "blankBelowWord": 2.547,
+          "minimumControlSize": [
+            71.84375,
+            28
+          ]
+        },
+        "settings": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "runeCount": 4,
+        "runesVisible": false
+      }
+    }
+  ]
+}

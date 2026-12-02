@@ -15,11 +15,11 @@ export function fitMeasuredWord({available,maxSize=22,minSize=12,minScale=.8,mea
  }
  return {size,scale:Math.max(minScale,scale),readable:size>=minSize,width:measured*Math.max(minScale,scale)};
 }
-export function applyMeasuredWordFit(word){
+export function applyMeasuredWordFit(word,{maxSize=22,minScale=.8}={}){
  const body=word.parentElement,style=getComputedStyle(word),bodyStyle=getComputedStyle(body);
  const available=Math.max(1,body.clientWidth-parseFloat(bodyStyle.paddingLeft)-parseFloat(bodyStyle.paddingRight)-.5);
  const text=word.textContent,font=`${style.fontStyle} ${style.fontWeight}`,family=style.fontFamily,spacing=parseFloat(style.letterSpacing)||0;
- const key=JSON.stringify([text,font,family,spacing,available]);
+ const key=JSON.stringify([text,font,family,spacing,available,maxSize,minScale]);
  let fit=fits.get(key);
  if(!fit){
   canvasContext??=word.ownerDocument.createElement('canvas').getContext('2d');
@@ -30,7 +30,7 @@ export function applyMeasuredWordFit(word){
    const m=canvasContext.measureText(text),width=Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))+spacing*Math.max(0,text.length-1);
    measurements.set(key,width);return width;
   };
-  fit=fitMeasuredWord({available,measure});fits.set(key,fit);
+  fit=fitMeasuredWord({available,maxSize,minScale,measure});fits.set(key,fit);
   if(fits.size>1500){fits.clear();measurements.clear();}
  }
  word.style.setProperty('--measured-word-size',fit.size+'px');
