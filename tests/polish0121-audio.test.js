@@ -15,7 +15,7 @@ test('0.12.1 BGM: actual source-ended boundary, 1 audio-second gap, mute/suspend
   a.configure({muted:false});ctx.currentTime=8.99;await tick();assert.equal(a.bgmSources.size,0);ctx.currentTime=9.01;await tick();assert.equal(a.currentBgm.assetId,'stage.02');assert.equal(a.bgmSources.size,1);assert.equal(a.bgmBus.gain.value,.8);
   const second=a.currentBgm;a.setBgmAsset('stage.01',musicManifest,{sequential:true});await flush();const staleEnd=second.source.onended;
   a.setBgmAsset('lobby',musicManifest);await flush();staleEnd();ctx.currentTime+=5;await tick();assert.equal(a.currentBgm.assetId,'lobby');assert.equal(a.bgmSources.size,1);assert.equal(a.bgmTransition,null);
-  a.setBgmAsset('stage.03',musicManifest,{sequential:true});const last=a.currentBgm;ctx.currentTime+=1.5;last.source.onended();ctx.currentTime+=1.01;await tick();assert.equal(a.bgmSources.size,0);assert.equal(a.bgm,null);
+  a.setBgmAsset('stage.final',musicManifest,{sequential:true});const last=a.currentBgm;ctx.currentTime+=1.5;last.source.onended();ctx.currentTime+=1.01;await tick();assert.equal(a.bgmSources.size,0);assert.equal(a.bgm,null);
   a.setBgmAsset('stage.01',musicManifest);await flush();a.fetchAudio=async()=>({ok:false,status:404});a.setBgmAsset('missing',{missing:'assets/test-missing.mp3'},{sequential:true});await flush();assert.equal(a.bgmStatus,'ERROR');assert.equal(a.bgmTransition,null);assert.equal(a.bgmSources.size,0);
   a.fetchAudio=async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(1)});assert.equal(await a.retryBgm(),true);await flush();assert.equal(a.currentBgm.assetId,'missing');assert.equal(a.bgmSources.size,1);
  }finally{a.disposeClosedContext();}
