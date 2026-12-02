@@ -1,3 +1,7 @@
+# 0.17.0 Immersive UI 인계
+
+기준 main `c6119de5ea9b86ff10543f8fc671c9e77f41a68a`, 브랜치 `codex/v0.17.0-immersive-cross-device`. 앱만0.17.0이고 기존 게임/저장 정책과 Stage1–11 에셋·BGM을 보존한다. UI 경계는 기존 모듈 안에서 변경했고 실습/팝업/전투의 전용 CSS를 main 마지막에 적용한다. [실제 결과·전후 좌표·한계](IMMERSIVE_UI_0.17.0_REPORT.md).
+
 # 0.16.1 Spark Firestore 인계
 
 기준 main은 `40ab87d9bcd20bb6f9c7432ba29734768d8a0a75`(PR #43 병합), 작업 브랜치는 `codex/v0.16.1-firestore-hall-top50`이다. 사용자 후속 지시가 AWS안을 대체했다. 기존 AWS 미커밋 작업은 로컬 stash와 기존 검증 폴더에 보존했으며 이 브랜치에 포함하지 않는다. 원격 AWS 서비스/설정은 수정하지 않았다.

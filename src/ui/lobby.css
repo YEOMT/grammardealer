@@ -29,3 +29,51 @@
 
 .lobby .region-name-list{display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px;min-height:0;font-size:13px}
 .lobby input[readonly]{cursor:default}
+
+/* Keep the desktop composition. On short touch windows only the fields scroll;
+   the three real actions occupy their own rows, never covering an input. */
+.lobby .setup-fields,.lobby .setup-actions{display:contents}
+html[data-portable=true][data-handheld=false] body .lobby{
+  height:calc(var(--viewport-height) - 104px);min-height:0;padding:14px 24px;gap:24px;align-items:stretch;
+}
+html[data-portable=true][data-handheld=false] body .lobby .hero{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+html[data-portable=true][data-handheld=false] body .lobby .setup-card{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;padding:16px;gap:8px;overflow:hidden}
+html[data-portable=true][data-handheld=false] body .lobby .setup-fields{display:grid;min-height:0;overflow:auto;gap:10px;align-content:start;overscroll-behavior:contain;touch-action:pan-y;padding:0 2px 6px}
+html[data-portable=true][data-handheld=false] body .lobby .setup-actions{display:grid;gap:7px;min-width:0;border-top:1px solid #dac48d44;padding-top:8px}
+html[data-portable=true][data-handheld=false] body .lobby .setup-actions button{margin:0;min-height:40px;padding:6px 10px}
+html[data-portable=true][data-handheld=false] body .lobby-footer{margin-top:0;min-height:38px}
+html[data-handheld=true] body .lobby{gap:12px;padding:8px 12px}
+html[data-handheld=true] body .lobby .setup-card{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;
+  padding:8px 10px;overflow:hidden;max-width:none;
+}
+html[data-handheld=true] body .lobby .setup-fields{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;
+  min-height:0;overflow:auto;gap:4px 8px;overscroll-behavior:contain;touch-action:pan-y;
+  scroll-padding:6px;padding:0 2px 4px;
+}
+html[data-handheld=true] body .lobby .setup-heading{margin:0;align-self:center}
+html[data-handheld=true] body .lobby .setup-heading .eyebrow{display:none}
+html[data-handheld=true] body .lobby .setup-heading h2{font-size:18px;margin:0;white-space:nowrap}
+html[data-handheld=true] body .lobby .traveler-choice{margin:0;padding:3px 5px;gap:4px}
+html[data-handheld=true] body .lobby .traveler-choice strong{font-size:12px}
+html[data-handheld=true] body .lobby .traveler-icon{font-size:18px}
+html[data-handheld=true] body .lobby .pill{font-size:9px;padding:3px}
+html[data-handheld=true] body .lobby .profile-row,
+html[data-handheld=true] body .lobby .seed-details{grid-column:1/-1;margin:0}
+html[data-handheld=true] body .lobby .setup-fields>.profile-row{grid-column:2;grid-row:2;align-self:end}
+html[data-handheld=true] body .lobby .profile-row select{min-width:0}
+html[data-handheld=true] body .lobby .field{min-width:0;margin:0}
+html[data-handheld=true] body .lobby .setup-actions{
+  display:grid;gap:4px;min-width:0;flex:none;border-top:1px solid #dac48d44;padding-top:6px;
+}
+html[data-handheld=true] body .lobby .setup-actions :is(.start-button,.full-width.secondary){
+  position:static;margin:0;width:100%;min-height:32px;padding:4px 8px;line-height:1.3;
+}
+html[data-handheld=true] body .lobby .setup-actions .start-button{min-height:36px}
+html[data-handheld=true] body .lobby .setup-actions .local-note{font-size:9px;line-height:1.2;margin:0}
+html[data-handheld=true] body .lobby .region-name-list{font-size:11px;gap:5px 10px}
+/* An onscreen keyboard can leave less room than the actions need. Keep ordinary
+   form scrolling as the escape route rather than overlaying or hiding controls. */
+html[data-portable=true][data-keyboard=true] body .lobby .setup-card{overflow:auto;display:block}
+html[data-portable=true][data-keyboard=true] body .lobby .setup-fields{overflow:visible}

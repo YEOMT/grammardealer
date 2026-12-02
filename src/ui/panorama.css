@@ -1,4 +1,5 @@
-/* BETWEEN_BATTLES only: originals retain their full aspect and combat remains untouched. */
+/* Read-only preparation: full-width scenery uses proportional cover, while
+   guide and action heights remain independent from the source image ratio. */
 body:has(.panorama-preparation){--preparation-nav-height:66px}
 body:has(.panorama-preparation) .preparation-topbar{height:var(--preparation-nav-height);min-height:0;flex:none}
 body .intro-page.battle-preparation.panorama-preparation{
@@ -10,13 +11,12 @@ body .intro-page.battle-preparation.panorama-preparation{
   background:var(--stage-gradient,linear-gradient(160deg,#21362b,#11251e));overflow:clip;
 }
 .panorama-preparation .preparation-panorama{
-  --panorama-ratio:3;
   position:relative;flex:none;align-self:center;
-  width:min(100%,calc(max(1px,var(--preparation-art-limit)) * var(--panorama-ratio)));
-  aspect-ratio:var(--panorama-ratio);min-height:0;isolation:isolate;
+  width:100%;height:max(1px,var(--preparation-art-limit));
+  min-height:0;isolation:isolate;
   background:var(--stage-gradient,linear-gradient(160deg,#21362b,#11251e));
 }
-.panorama-preparation .preparation-scene{display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center bottom;visibility:hidden;pointer-events:none}
+.panorama-preparation .preparation-scene{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center bottom;visibility:hidden;pointer-events:none}
 .panorama-preparation .preparation-scene[data-ready=true]{visibility:visible}
 .panorama-preparation .preparation-monster{position:absolute;inset:0;pointer-events:none}
 .panorama-preparation .monster-preview-image{position:absolute;max-width:none;object-fit:fill;visibility:hidden;filter:drop-shadow(0 7px 9px #0005)}
