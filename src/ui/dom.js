@@ -27,7 +27,7 @@ export function downloadJson(filename, data) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
   const link = el('a', { href: url, download: filename }); link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export function modal(title, content, { wide = false, size, onClose, closeable = true } = {}) {
+export function modal(title, content, { wide = false, size, onClose, closeable = true, actions } = {}) {
   document.dispatchEvent(new Event('atlas:cancel-drag'));
   document.querySelectorAll('dialog.app-dialog').forEach(d => d.close());
   const dialog = el('dialog', { class: `app-dialog ${wide ? 'wide' : ''}` });
@@ -35,6 +35,9 @@ export function modal(title, content, { wide = false, size, onClose, closeable =
   const close = () => dialog.close();
   const header = el('header', { class: 'dialog-header' }, el('h2', { text: title }), closeable && button('닫기 ×', close, 'quiet', { 'aria-label': `${title} 닫기` }));
   dialog.append(header, el('div', { class: 'dialog-body' }, content));
+  // Explicit actions stay outside the scrolling choice area. DOM order is also
+  // keyboard order: cancel/save first, the forward action last.
+  if(actions){dialog.classList.add('with-actions');dialog.append(el('footer',{class:'dialog-footer flow-actions'},actions));}
   if (!closeable) dialog.addEventListener('cancel', e => e.preventDefault());
   const previousFocus = document.activeElement;
   dialog.addEventListener('close', () => {
@@ -47,5 +50,5 @@ export function modal(title, content, { wide = false, size, onClose, closeable =
 }
 export function confirmDialog(title, message, confirmLabel, action) {
   let view;
-  view = modal(title, [el('p', { class: 'body-copy', text: message }), el('div', { class: 'dialog-actions' }, button('취소', () => view.close(), 'secondary'), button(confirmLabel, async () => { view.close(); await action(); }, 'primary'))]);
+  view = modal(title, el('p', { class: 'body-copy', text: message }), {actions:[button('취소', () => view.close(), 'secondary'), button(confirmLabel, async () => { view.close(); await action(); }, 'primary')]});
 }

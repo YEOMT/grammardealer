@@ -58,7 +58,7 @@ try {
   await inspect(1);const initial=await state();await activate(page.locator('#guided-confirm'));
   await inspect(2);await activate(card(0));
   await inspect(3);await drag(card(1),()=>boundary(1));
-  await inspect(4);await activate(card(1));if(portrait)await activate(page.getByRole('button',{name:'손패로 회수',exact:true}));
+  await inspect(4);await activate(card(1));
   await inspect(5);await activate(card(1));
   await inspect(7);await activate(card(2,'.card-select'));
   await inspect(8);await activate(page.locator('#discard-selected'));
@@ -69,7 +69,7 @@ try {
   await inspect(20);for(const i of [7,8,9])await activate(card(i));
   await inspect(21);await activate(page.locator('.prepare-button'));
   await inspect(22);if(portrait)await activate(page.locator('#guided-insert'));else await drag(card(10),()=>boundary(1));
-  await inspect(23);await activate(card(10,portrait?'.card-body':'.form-button'));
+  await inspect(23);await activate(card(10,'.form-button'));
   await expect(page.locator('dialog[open]')).toBeVisible();await activate(page.locator('[data-form-id="form.run.third"]'));
   await inspect(25);await page.screenshot({path:`${out}/${width}x${height}-second-submit.png`});await activate(page.locator('#attack-submit'));
   await inspect(31);await expect(page.locator('.enemy-hp')).toContainText('0 / 77');await expect(page.locator('#guided-gate-confirm')).toHaveCount(0);

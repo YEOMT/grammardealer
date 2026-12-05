@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-05",
+  "base": "13ad8f72f3a399a9baf36c2bdd7e0a343a76c0fd",
+  "branch": "codex/v0.18.3-mobile-ux-final-identity",
+  "runs": [
+    {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "startedAt": "2026-12-05T20:42:02.28222+09:00",
+      "finishedAt": "2026-12-05T20:48:50.134069+09:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0183/unit-final-b/command.log",
+      "logSha256": "2c0416f1a187cacced8c41f34ecaa20e351bfe8479bdd6c14f529f63b665e11d"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "validate:data"
+      ],
+      "startedAt": "2026-12-05T20:49:22.008744+09:00",
+      "finishedAt": "2026-12-05T20:49:31.092687+09:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0183/data-final/command.log",
+      "logSha256": "8ac2ec5afea72cab516968a44bc8383894bf7818da81a97a3cc77afbb4d3e107"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "startedAt": "2026-12-05T20:49:58.647749+09:00",
+      "finishedAt": "2026-12-05T20:50:09.33716+09:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0183/build-final/command.log",
+      "logSha256": "8dd95976f098bec89e8eb26f8acb6e8e3617893b7c73f206fe01440751408a04"
+    },
+    {
+      "command": [
+        "node",
+        "tests/boss-guide0182-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T20:34:29.148691+09:00",
+      "finishedAt": "2026-12-05T20:35:11.591912+09:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0183/boss-final/command.log",
+      "logSha256": "4c013976f0ecea5ecfd09caf1089b7eef420ee85cb9b40806f198f0797596c74"
+    },
+    {
+      "command": [
+        "node",
+        "tests/immersive-tutorial017-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T20:33:20.993421+09:00",
+      "finishedAt": "2026-12-05T20:34:23.50345+09:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0183/tutorial-default-final-a/command.log",
+      "logSha256": "86a1a62b997dc5bdb5ea69c4e10cdbcd652f0ea4258f0f9985beb1e99c038e2f"
+    },
+    {
+      "command": [
+        "node",
+        "tests/immersive-tutorial017-browser.mjs",
+        "--portrait"
+      ],
+      "startedAt": "2026-12-05T20:41:39.931406+09:00",
+      "finishedAt": "2026-12-05T20:42:26.047538+09:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0183/tutorial-portrait-final-b/command.log",
+      "logSha256": "37fb733047734a8ae5f8ae4a1332b09e47decd778e751d726e554818061ad0ae"
+    },
+    {
+      "command": [
+        "node",
+        "tests/immersive-tutorial017-browser.mjs",
+        "--interrupts"
+      ],
+      "startedAt": "2026-12-05T20:35:40.684411+09:00",
+      "finishedAt": "2026-12-05T20:36:06.028992+09:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0183/tutorial-interrupts-final-a/command.log",
+      "logSha256": "6d7bb6cbe47c656e3298e73c106ba8bf0ec9964a8149f65d9a2e6e4aea96988a"
+    }
+  ],
+  "note": "Raw logs stay local; display fixtures, assigned controller states, production UI and physical devices are reported separately.",
+  "productionIdentity": {
+    "status": "PASS",
+    "scope": "Compiled /syntaxatlas/ HTTP/media decode + assigned legacy/current saves through existing LocalStore and production load/save UI",
+    "assets": {
+      "scenesAndMonsters": 139,
+      "runes": 22,
+      "icons": 3,
+      "total": 164,
+      "audioDecoded": 11,
+      "physicalListening": "NOT RUN",
+      "manifest": {
+        "id": "/syntaxatlas/",
+        "name": "Syntax Atlas · 신택스 아틀라스",
+        "short_name": "Syntax Atlas",
+        "lang": "ko",
+        "start_url": "/syntaxatlas/#lobby",
+        "scope": "/syntaxatlas/",
+        "display": "standalone",
+        "orientation": "any",
+        "theme_color": "#092623",
+        "background_color": "#092623",
+        "icons": [
+          {
+            "src": "icons/atlas-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+          },
+          {
+            "src": "icons/atlas-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+          }
+        ]
+      }
+    },
+    "storage": [
+      {
+        "kind": "existing legacy policy fixture",
+        "version": "0.14.0",
+        "wordPolishPolicy": null,
+        "playFeedbackPolicy": null,
+        "profileIdPreserved": true,
+        "entireSnapshotEqual": true,
+        "rngEqual": true,
+        "originalSlotUnchanged": true,
+        "uiLoadedAndSaved": true,
+        "sha256": "c16bc143302172bad0452dfe630095b442a609f83422fd08c443817eb1aba17e"
+      },
+      {
+        "kind": "current policy",
+        "version": "0.14.0",
+        "wordPolishPolicy": "word-polish.0.18.1",
+        "playFeedbackPolicy": "play-feedback.0.15.0",
+        "profileIdPreserved": true,
+        "entireSnapshotEqual": true,
+        "rngEqual": true,
+        "originalSlotUnchanged": true,
+        "uiLoadedAndSaved": true,
+        "sha256": "231e6bfb4f49984589c06755a5de1e66e2e08ffea7cfa0fd1a4ae93e87949e40"
+      }
+    ],
+    "rankingRequests": 0,
+    "sourceProbe": {
+      "status": 200,
+      "contentType": "text/html",
+      "htmlFallback": true
+    },
+    "notRun": [
+      "Physical device listening",
+      "Actual OS PWA installation",
+      "Public URL deployment and real repository rename",
+      "Natural 50-battle campaign",
+      "Live Firebase authentication or ranking write"
+    ]
+  },
+  "productionUI": [
+    {
+      "mode": "landscape",
+      "status": "PASS",
+      "scope": "Compiled production /syntaxatlas/; isolated fresh profile; trusted UI clicks/taps only, no state/debug injection",
+      "errors": [],
+      "failed": [],
+      "rankingRequests": [],
+      "regular": {
+        "beforeHand": 6,
+        "afterHand": 9,
+        "resources": "남은 턴\n5/6\n교환\n4회\n골드\n0"
+      },
+      "compiledPC": {
+        "hand": {
+          "x": 370.15625,
+          "y": 608,
+          "width": 83.28125,
+          "height": 102
+        },
+        "boardBody": "64px"
+      },
+      "portraitCardReturn": null,
+      "notRun": [
+        "Physical iOS/Android",
+        "Actual listening",
+        "Natural 50-battle campaign"
+      ]
+    },
+    {
+      "mode": "portrait",
+      "status": "PASS",
+      "scope": "Compiled production /syntaxatlas/; isolated fresh profile; trusted UI clicks/taps only, no state/debug injection",
+      "errors": [],
+      "failed": [],
+      "rankingRequests": [],
+      "regular": {
+        "beforeHand": 6,
+        "afterHand": 9,
+        "resources": "남은 턴\n5/6\n교환\n4회\n골드\n0"
+      },
+      "compiledPC": {
+        "hand": {
+          "x": 370.15625,
+          "y": 608,
+          "width": 83.28125,
+          "height": 102
+        },
+        "boardBody": "64px"
+      },
+      "portraitCardReturn": "real hand placement → board body tap → immediate return without a modal; menu lobby accessible",
+      "notRun": [
+        "Physical iOS/Android",
+        "Actual listening",
+        "Natural 50-battle campaign"
+      ]
+    }
+  ]
+}

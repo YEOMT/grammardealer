@@ -5,7 +5,9 @@ import {el} from './dom.js';
 /** Preview-only alpha-body fit; no battle pose/impact or run-state changes. */
 export function previewMonsterGeometry(bounds,width,height,boss=false){
  const [w,h,left,top,right,bottom]=bounds,bodyWidth=right-left,bodyHeight=bottom-top;
- const normalTargetHeight=Math.min(180,Math.max(0,height-16)*.47),targetHeight=normalTargetHeight*(boss?2:1);
+ // Presentation target uses the opaque body, never the PNG's transparent canvas.
+ // Wide bodies remain capped by the same safe width and grounded baseline.
+ const normalTargetHeight=Math.max(0,height)*.75,targetHeight=Math.max(0,height)*(boss?.875:.75);
  const scale=Math.max(0,Math.min(targetHeight/bodyHeight,Math.max(0,width-32)/bodyWidth,Math.max(0,height-16)/bodyHeight));
  const imageLeft=width/2-(left+right)*scale/2,imageTop=height-8-bottom*scale;
  return {imageLeft,imageTop,imageWidth:w*scale,imageHeight:h*scale,bodyLeft:imageLeft+left*scale,bodyTop:imageTop+top*scale,bodyWidth:bodyWidth*scale,bodyHeight:bodyHeight*scale,normalTargetHeight,targetHeight,safetyCapped:scale*bodyHeight<targetHeight-.01};

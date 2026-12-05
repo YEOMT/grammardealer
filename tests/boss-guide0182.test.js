@@ -24,9 +24,9 @@ function physical(sentence){
  return {cards,snapshot,analysis:analyzeSentence(snapshot,registry)};
 }
 
-test('0.18.2 all 13 actual bosses share named guides; normal encounters have none',()=>{
+test('0.18.3 audits all 13 bosses and shows guides only for 11 special mechanics',()=>{
  assert.equal(allBosses.length,13);
- for(const enemy of allBosses){const m=describeBoss(freeze(enemy),{preview:true});assert.equal(m.preview,true);assert.ok(m.name&&m.strategy&&m.sections.length&&m.actions.length);assert.ok(m.statusLines.length<=3);assert.notEqual(m.name,'적');}
+ for(const [i,enemy]of allBosses.entries()){const m=describeBoss(freeze(enemy),{preview:true});if(i===0||i===12){assert.equal(m,null);continue;}assert.equal(m.preview,true);assert.ok(m.name&&m.strategy&&m.sections.length);assert.ok(m.statusLines.length<=3);assert.notEqual(m.name,'적');}
  assert.equal(describeBoss(getEncounter('stage.07',0,version)),null);
  assert.equal(describeBoss(null),null);
  assert.equal(describeBoss(allBosses[4],{preview:true}).name,'소원의 황금 석상');
@@ -45,9 +45,8 @@ test('0.18.2 preview reads no hidden future task/witness or RNG and does not mut
  assert.equal(JSON.stringify(run),before);
 });
 
-test('0.18.2 meadow and Universal do not invent shields, seals or recovery',()=>{
- for(const enemy of [allBosses[0],allBosses[12]])assert.deepEqual(describeBoss(enemy).statusLines,['별도 방해 기믹 없음']);
- assert.match(text(describeBoss(allBosses[12])),/새 해제 과제나 HP 1 보호, 회복은 없습니다/);
+test('0.18.3 meadow and Universal omit unnecessary no-mechanic explanations',()=>{
+ for(const enemy of [allBosses[0],allBosses[12]])assert.equal(describeBoss(enemy),null);
 });
 
 test('0.18.2 veil, link shield and ember descriptions retain exact reduction and release',()=>{
@@ -151,6 +150,6 @@ test('0.18.2 each Deep tense describes only its assigned main-clause structure',
 });
 
 test('0.18.2 guide examples resolve through actual registered card copies',()=>{
- const sentences=new Set(allBosses.flatMap(enemy=>describeBoss(enemy,{preview:true}).examples.map(e=>e.text)).filter(Boolean));
+ const sentences=new Set(allBosses.flatMap(enemy=>describeBoss(enemy,{preview:true})?.examples.map(e=>e.text)??[]).filter(Boolean));
  for(const sentence of sentences){const p=physical(sentence);assert.equal(p.analysis.status,'VALID',sentence);assert.equal(new Set(p.cards.map(c=>c.instanceId)).size,p.cards.length);}
 });

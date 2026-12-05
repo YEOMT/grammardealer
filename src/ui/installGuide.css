@@ -1,0 +1,27 @@
+/* Installation help has its own compact profile; other dialogs keep their layout. */
+.lobby-topbar .lobby-install { display:inline-flex; }
+.install-guide-dialog.app-dialog { width:min(520px,calc(var(--visual-width,100vw) - 16px)); }
+.install-guide-dialog .dialog-body { padding:14px; }
+.install-guide-dialog p { margin:0 0 10px; }
+.install-guide-status { color:var(--gold,#e9d18e); }
+.install-browser-label { display:grid; gap:5px; font-size:12px; }
+.install-browser-select { width:100%; min-height:36px; }
+.install-guide-method { margin:12px 0; }
+.install-guide-method h3 { margin:0 0 8px; font-size:15px; }
+.install-guide-steps { margin:0; padding-left:24px; display:grid; gap:7px; line-height:1.45; }
+.install-guide-note,.install-storage-note { font-size:12px; line-height:1.45; opacity:.85; }
+.install-guide-note { margin-top:8px!important; }
+.install-guide-share { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center; }
+.install-guide-share input { min-width:0; width:100%; font-size:12px; }
+.install-guide-share button { padding:8px; font-size:12px; }
+.install-guide-share [role=status] { grid-column:1/-1; font-size:12px; min-height:16px; }
+.install-guide-dialog .dialog-actions { justify-content:flex-end; margin-top:8px; }
+@media(max-height:500px) and (min-width:600px) {
+ .install-guide-dialog.app-dialog { width:min(720px,calc(var(--visual-width,100vw) - 16px)); }
+ .install-guide-dialog .dialog-body { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; padding:10px 14px; }
+ .install-guide-status { grid-column:1/-1; }
+ .install-browser-label { grid-column:1; align-self:start; }
+ .install-guide-method { grid-column:2; grid-row:2/5; margin:0; }
+ .install-storage-note,.install-guide-share { grid-column:1; }
+ .install-guide-dialog .dialog-actions { grid-column:1/-1; margin:0; }
+}

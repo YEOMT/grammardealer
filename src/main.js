@@ -39,6 +39,8 @@ import './ui/portraitFlows.css';
 import './ui/bossGuide.css';
 import './ui/portraitBattle.css';
 import './ui/portraitFeedback.css';
+import './ui/commonFlows0183.css';
+import './ui/installGuide.css';
 import {resourceRuneCues} from './ui/resourceRuneCues.js';
 import {playResourceRune} from './ui/runeFX.js';
 import {createFirstPreparationGate,firstPreparationContext} from './ui/firstPreparation.js';

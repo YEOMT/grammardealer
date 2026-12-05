@@ -31,23 +31,24 @@ export function bossStatusView(enemy,options={}){
  updateBossStatus(node,enemy,options);return node;
 }
 
-function content(model,onClose){
+function content(model){
+ const mechanism=s=>el('section',{class:'boss-guide-mechanism'},el('h3',{text:s.title}),...s.paragraphs.map(text=>el('p',{text})));
  return el('section',{class:'boss-guide',dataset:{bossMechanic:model.mechanicId,preview:String(model.preview)}},
-  el('p',{class:'boss-guide-key',text:model.strategy}),
+  ...model.sections.slice(0,2).map(mechanism),
   el('section',{class:'boss-guide-current'},el('h3',{text:model.preview?'전투 안내':'현재 상태·과제'}),...model.statusLines.map(text=>el('p',{text}))),
-  ...model.sections.map(s=>el('section',{class:'boss-guide-mechanism'},el('h3',{},el('span',{'aria-hidden':'true',text:'◇'}),' '+s.title),...s.paragraphs.map(text=>el('p',{text})))),
-  model.actions.length&&el('section',{},el('h3',{text:'할 일'}),...model.actions.map(text=>el('p',{text}))),
-  model.examples.length&&el('section',{class:'boss-guide-examples'},el('h3',{text:'구조와 예문'}),...model.examples.map(e=>el('div',{class:'boss-guide-example'},el('strong',{text:e.label}),el('p',{class:'boss-guide-pattern',text:e.pattern}),e.text&&el('blockquote',{text:e.text}))),el('small',{text:'문법 구조를 위한 예시입니다. 현재 보유 카드로 이 문장을 반드시 만들 수 있다는 뜻은 아닙니다.'})),
-  model.cautions.length&&el('section',{class:'boss-guide-cautions'},el('h3',{text:'주의'}),...model.cautions.map(text=>el('p',{text}))),
-  el('div',{class:'dialog-actions'},button('확인',onClose,'primary')));
+  model.examples.length&&el('section',{class:'boss-guide-examples'},...model.examples.map(e=>el('div',{class:'boss-guide-example'},el('strong',{text:e.label}),el('p',{class:'boss-guide-pattern',text:e.pattern}),e.text&&el('blockquote',{text:e.text})))),
+  ...model.sections.slice(2).map(mechanism),
+  model.cautions.length&&el('section',{class:'boss-guide-cautions'},...model.cautions.map(text=>el('p',{text}))));
 }
 
 /** Preparation and combat use the same read-only model and modal. */
 export function openBossGuide(enemy,options={}){
  const model=describeBoss(enemy,options);if(!model)return null;
- let view;view=modal(model.name+' · 보스 공략',content(model,()=>view.close()),{size:'grammar'});
+ const view=modal(model.name+' · 공략',content(model),{size:'grammar'});
  view.dialog.classList.add('boss-guide-dialog');
+ // Only the explanation scrolls; confirmation remains reachable on short screens.
+ view.dialog.append(el('footer',{class:'dialog-actions boss-guide-actions'},button('확인',()=>view.close(),'primary')));
  // Optional retained-view integration: only explicitly supplied committed state.
- view.update=(nextEnemy,nextOptions=options)=>{const next=describeBoss(nextEnemy,nextOptions);if(!next)return;view.content.replaceChildren(content(next,()=>view.close()));};
+ view.update=(nextEnemy,nextOptions=options)=>{const next=describeBoss(nextEnemy,nextOptions);if(!next)return;view.content.replaceChildren(content(next));};
  return view;
 }

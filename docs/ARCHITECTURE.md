@@ -1,3 +1,10 @@
+# 0.18.3 모바일 UI와 공개 주소 경계
+
+- `viewport`의 손패 페이지 계산은 유한한 컨테이너·카드 실측을 사용하고, 카드 열 수/물리 ID/원정 상태와 분리한다. 회전 시 첫 가시 사본을 가능한 한 보존한다.
+- 카드 본문·형태·세부 편집은 별도 입력 대상이며 같은 Controller 명령을 재사용한다. 세로 통합 보너스/룬 행과 retained 몬스터 view를 유지하고, Score Heat는 실제 guide 기하 안에 라벨 높이까지 측정한다.
+- `bossGuideModel`은 실제 기믹이 있는 보스만 반환한다. 상태·과제는 committed snapshot이고 준비 조회가 과제/RNG를 생성하지 않는다. 명시적 modal actions만 본문과 분리해 확인/취소 접근을 보존한다.
+- `config/publicIdentity`는 공개 URL만 제공한다. 패키지·manifest 경로가 바뀌어도 IndexedDB/localStorage/익명 인증/Firebase/원정 정책 식별자는 바뀌지 않는다. 설치 안내는 실제 설치 이벤트의 1회 소비와 수동 안내를 분리한다.
+
 # 0.18.1 연마 정책과 표시 경계
 
 - `wordPolishPolicy`는 새 원정 시에만 선택한다. top-level/contentManifest/공격의 balance/최고 공격 정책 간 일치를 검증하고 정책 없는 구저장을 기존 값으로 읽는다. 새 WORD 기여는 단일 `wordCardScore`/`wordPolishBonus`가 계산한다. 문법·룬·보스 수식은 그대로다.
