@@ -6,7 +6,7 @@
   "start_url": "/grammardealer/#lobby",
   "scope": "/grammardealer/",
   "display": "standalone",
-  "orientation": "landscape",
+  "orientation": "any",
   "theme_color": "#092623",
   "background_color": "#092623",
   "icons": [

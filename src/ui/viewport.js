@@ -24,6 +24,9 @@ export function cardPager(zone,{label,title,selected=()=>0,pageSize=10,memory={p
  const row=document.createElement('div');row.className='hand-page-row';zone.before(row);row.append(prev,zone,next);
  nav.append(status);row.before(nav);
  const update=(navigate=false)=>{
+  const portrait=document.documentElement.dataset.portrait==='true';
+  if(portrait){if(prev.parentElement!==nav)nav.append(prev,status,next);}
+  else if(prev.parentElement!==row){row.prepend(prev);row.append(next);nav.append(status);}
   const cards=[...zone.querySelectorAll(':scope > .word-card')];
   const width=(cards[0]?parseFloat(getComputedStyle(cards[0]).width):82),gap=parseFloat(getComputedStyle(zone).columnGap)||5;
   const {size,pages,page,start,end}=handPageForLayout({cardIds:cards.map(n=>n.dataset.cardId),memory,preserveAnchor:navigate!==true,width:zone.clientWidth,cardWidth:width,gap,pageSize,mobile:document.documentElement.dataset.handheld==='true'});memory.page=page;memory.size=size;memory.anchorId=cards[start]?.dataset.cardId??null;

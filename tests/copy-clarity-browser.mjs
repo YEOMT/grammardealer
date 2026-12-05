@@ -30,7 +30,7 @@ try{
   await boot();await mount();const rows=[];
   for(const [stageId,index,title]of [['stage.01',2,'1·2·3형식'],['stage.10',0,'현재분사 분사구문'],['stage.final',2,'유니버셜 그래머']]){
    const before=await page.evaluate(async({stageId,index})=>{q.prepCleanup?.();q.view?.cleanup();const {renderBetween}=await import('/src/ui/progression.js');const s=q.c.getState();s.progress={...s.progress,stageId,roundIndex:index-1};q.preview=s;q.previewBefore=JSON.stringify(s);q.prepCleanup=renderBetween(q.root,s,{onNext:()=>q.nextClicked=true,onSaves:()=>q.saveClicked=true});return q.previewBefore;},{stageId,index});
-   await expect(page.locator('.preparation-guide')).toContainText('목표 문법: '+title);await expect(page.locator('.preparation-guide')).toContainText('지역 점수 보너스: '+(stageId==='stage.final'?'없음':stageId==='stage.10'?'현재분사 분사구문 ×1.25':'1·2·3형식 ×1.25'));await expect(page.locator('.preparation-topbar')).not.toContainText('/ 50');
+   await expect(page.locator('.preparation-guide')).toContainText('목표 문법: '+title);await expect(page.locator('.preparation-guide')).toContainText('지역 보너스: '+(stageId==='stage.final'?'없음':stageId==='stage.10'?'현재분사 분사구문 ×1.25':'1·2·3형식 ×1.25'));await expect(page.locator('.preparation-topbar')).not.toContainText('/ 50');
    if(stageId==='stage.01'){await expect(page.locator('.preparation-boss-badge')).toHaveText('BOSS');await expect(page.locator('.preparation-guide')).not.toContainText('뜻:');await expect(page.locator('.preparation-guide')).not.toContainText('명령문');await expect(page.locator('.monster-preview-image')).toBeVisible();await shot('preparation');}
    await page.getByRole('button',{name:'저장',exact:true}).last().click();await page.locator('#next-battle').click();assert.equal(await page.evaluate(()=>JSON.stringify(q.preview)),before);rows.push({stageId,title,commands:await page.evaluate(()=>[q.saveClicked,q.nextClicked])});
   }return rows;
@@ -45,7 +45,7 @@ try{
  });
  await check('T4-runes-layout',async()=>{
   const rows=[];for(const [w,h,mobile]of [[1280,720,false],[1024,768,false],[844,390,true],[844,310,true]]){
-   await boot(w,h,mobile);await mount();await expect(page.locator('.enemy-label')).toHaveText('Leaf Slime');await expect(page.locator('.battle-target-guide')).toContainText('지역 점수 보너스');await expect(page.locator('.mobile-resources')).toBeVisible({visible:mobile});
+   await boot(w,h,mobile);await mount();await expect(page.locator('.enemy-label')).toHaveText('Leaf Slime');await expect(page.locator('.battle-target-guide')).toContainText('지역 보너스');await expect(page.locator('.mobile-resources')).toBeVisible({visible:mobile});
    const before=await page.evaluate(()=>q.c.getState());const help=page.getByRole('button',{name:'룬 도움말',exact:true});await help.focus();await page.keyboard.press('Enter');await expect(page.locator('dialog[open]')).toContainText('발동 조건');await expect(page.locator('dialog[open]')).toContainText('위에서 아래');await close();assert.deepEqual(await page.evaluate(()=>q.c.getState()),before);
    for(const s of ['#attack-submit','.prepare-button','#discard-selected']){const r=await page.locator(s).boundingBox();assert.ok(r.width>0&&r.height>0&&r.x>=0&&r.x+r.width<=w+1&&r.y>=0&&r.y+r.height<=h+1,s);}
    const title=page.locator(mobile?'.pager-hand-title':'.hand-title');await expect(title).toHaveText(`나의 손패 ${before.combat.handIds.length}/${before.combat.rulesSnapshot.handLimit}`);if(w===844&&h===390)await shot('mobile');rows.push({w,h,mobile});

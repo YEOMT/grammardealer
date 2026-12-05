@@ -10,11 +10,11 @@ test('board capacity uses common width, stable count boundaries and zero state',
  }
  assert.deepEqual(boardRows(30,82,6,16),{columns:1,rows:16});
 });
-test('portable orientation uses physical screen information, not keyboard geometry',()=>{
+test('both orientations are playable without a forced rotation gate',()=>{
  const mobile={touchPoints:5,coarse:true,width:844,height:390};
- assert.equal(needsRotation({...mobile,type:'portrait-primary'}),true);
+ assert.equal(needsRotation({...mobile,type:'portrait-primary'}),false);
  assert.equal(needsRotation({...mobile,type:'landscape-primary',width:390,height:844}),false);
- assert.equal(needsRotation({...mobile,type:'',width:390,height:844}),true);
+ assert.equal(needsRotation({...mobile,type:'',width:390,height:844}),false);
  assert.equal(needsRotation({touchPoints:0,coarse:false,type:'portrait-primary',width:720,height:1000}),false);
  assert.equal(needsRotation({touchPoints:10,coarse:false,mobile:false,type:'portrait-primary',width:720,height:1000}),false);
 });

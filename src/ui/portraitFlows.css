@@ -1,0 +1,147 @@
+/* Portrait uses the existing visible-viewport scrollport. No gameplay or
+   landscape geometry changes; each popup keeps its own scrolling body. */
+.polish-preview-label{display:block;color:var(--gold);font-size:12px;line-height:1.4;text-align:center}
+.reward-target[data-polish-preview=after]{gap:8px}
+.shop-boss-hint>p{margin:0 0 8px}
+
+html[data-portrait=true][data-handheld=true] body #app>.topbar{
+  min-height:52px;height:auto;flex-wrap:wrap;gap:4px 10px;padding:7px 12px;
+}
+html[data-portrait=true][data-handheld=true] #app>.topbar .brand-small{font-size:11px;max-width:100%;white-space:normal}
+html[data-portrait=true][data-handheld=true] #app>.topbar nav{min-width:0;flex-wrap:wrap;gap:2px}
+html[data-portrait=true][data-handheld=true] #app>.topbar nav button{min-height:40px;font-size:12px;padding:6px 8px;touch-action:pan-y}
+/* The battle input policy is deliberately touch-action:none on #app buttons.
+   Scrollable noncombat views must opt out with equal ID specificity. */
+html[data-portrait=true][data-handheld=true] #app :is(.lobby,.shop-page,.intro-page,.result-page,.reward-page) :is(button,summary){touch-action:pan-y}
+html[data-portrait=true][data-handheld=true] #app>.lobby{
+  display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:0;
+  width:100%;padding:18px 14px;gap:18px;
+}
+html[data-portrait=true][data-handheld=true] .lobby .hero{text-align:center;min-height:0;overflow:visible}
+html[data-portrait=true][data-handheld=true] .lobby .hero-eyebrow{justify-content:center;font-size:10px;letter-spacing:1.5px}
+html[data-portrait=true][data-handheld=true] .lobby .hero h1{font-size:48px;margin:10px 0;line-height:1.02}
+html[data-portrait=true][data-handheld=true] .lobby .hero h1 br{display:none}
+html[data-portrait=true][data-handheld=true] .lobby .hero h1 span::before{content:' '}
+html[data-portrait=true][data-handheld=true] .lobby .hero-description{font-size:15px;margin:8px 0}
+html[data-portrait=true][data-handheld=true] .lobby .region-name-list{margin:12px 0 0;justify-content:center;font-size:11px;gap:5px 12px}
+html[data-portrait=true][data-handheld=true] body .lobby .setup-card{display:flex;flex-direction:column;max-width:520px;align-self:center;padding:16px;gap:12px;overflow:visible}
+html[data-portrait=true][data-handheld=true] body .lobby .setup-fields{display:flex;flex-direction:column;overflow:visible;gap:12px;padding:0}
+html[data-portrait=true][data-handheld=true] body .lobby .setup-heading h2{font-size:22px;white-space:normal}
+html[data-portrait=true][data-handheld=true] body .lobby .traveler-choice{padding:8px;gap:8px}
+html[data-portrait=true][data-handheld=true] body .lobby .traveler-choice strong{font-size:14px}
+html[data-portrait=true][data-handheld=true] body .lobby .setup-actions{display:grid;gap:8px;padding-top:12px}
+html[data-portrait=true][data-handheld=true] body .lobby .setup-actions :is(.start-button,.full-width.secondary){min-height:44px;font-size:14px;padding:10px}
+html[data-portrait=true][data-handheld=true] .lobby .field :is(input,select),html[data-portrait=true][data-handheld=true] .profile-row select{font-size:16px;min-height:44px}
+html[data-portrait=true][data-handheld=true] .lobby .seed-details summary{min-height:36px;line-height:36px;font-size:12px}
+html[data-portrait=true][data-handheld=true] #app>.lobby-footer{margin:0 14px 8px;font-size:11px;text-align:center;justify-content:center}
+
+html[data-portrait=true][data-handheld=true] body .intro-page.responsive-intro,
+html[data-portrait=true][data-handheld=true] body .shop-entry-preparation{
+  min-height:calc(var(--viewport-height) - 86px);height:auto;width:100%;max-width:none;
+  padding:28px 18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;
+}
+html[data-portrait=true][data-handheld=true] .responsive-intro h1{font-size:30px;line-height:1.2}
+html[data-portrait=true][data-handheld=true] .responsive-intro>p{font-size:15px;max-width:430px;line-height:1.6}
+html[data-portrait=true][data-handheld=true] .responsive-intro .intro-footer,
+html[data-portrait=true][data-handheld=true] .shop-entry-preparation .shop-footer{margin-top:auto;width:100%;padding:24px 0 0;justify-content:center}
+html[data-portrait=true][data-handheld=true] .responsive-intro .start-button{min-height:48px;width:min(100%,400px);white-space:normal}
+html[data-portrait=true][data-handheld=true] body:has(.panorama-preparation){--preparation-nav-height:80px}
+html[data-portrait=true][data-handheld=true] body .intro-page.battle-preparation.panorama-preparation{
+  height:calc(var(--viewport-height) - var(--preparation-nav-height));min-height:300px;padding-bottom:8px;
+}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-panorama{height:clamp(110px,calc(var(--viewport-height)*.30),270px);flex:none}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-scroll{flex:1 1 0;min-height:80px;margin:0;padding:10px 12px;scroll-padding:12px}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-identity{gap:4px 8px;margin-bottom:10px}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-identity h1{font-size:23px}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-guide{grid-template-columns:minmax(0,1fr);padding:12px;gap:8px}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-guide strong{font-size:16px}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-guide p{font-size:14px;line-height:1.5;overflow-wrap:break-word}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-boss{min-height:44px;justify-self:start;font-size:14px}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-resources{font-size:12px}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-actions.reward-footer{margin:0;padding:8px 12px 0;gap:8px;flex-wrap:wrap}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-actions button{min-height:44px;flex:1 1 auto;padding:8px 12px;font-size:14px}
+
+html[data-portrait=true][data-handheld=true] body .shop-page.responsive-shop{
+  display:flex;flex-direction:column;height:auto;min-height:calc(var(--viewport-height) - 90px);
+  width:100%;padding:12px;gap:12px;overflow:visible;
+}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-heading{flex-wrap:wrap;align-items:center}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-heading h1{font-size:22px;line-height:1.25}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-resources{gap:3px;white-space:normal;text-align:left}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-resources strong{font-size:22px}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-resources span{font-size:12px}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-inventory{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-item{padding:10px 6px;gap:8px;align-self:stretch}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-item .word-card{--card-w:106px}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-item .card-body{min-height:88px}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-item h2{font-size:17px}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-item p{font-size:13px;line-height:1.5}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-item small{font-size:12px;line-height:1.4}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-item>button{margin-top:auto;min-height:44px;font-size:13px;touch-action:pan-y}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-pager{min-height:44px;font-size:13px}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-pager button{min-height:44px;padding:8px 14px;touch-action:pan-y}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-services{grid-template-columns:1fr;gap:8px}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-service{flex-direction:row;align-items:center;padding:12px;gap:8px}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-service p{font-size:12px;line-height:1.45}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-service button{width:auto;min-height:44px;min-width:92px;font-size:13px;padding:6px;touch-action:pan-y}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-footer{flex-direction:column;gap:8px;margin-top:8px;padding-bottom:8px}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-footer .helper{display:block;max-width:none;font-size:12px}
+html[data-portrait=true][data-handheld=true] .responsive-shop #leave-shop{width:100%;min-height:44px;font-size:14px;touch-action:pan-y}
+html[data-portrait=true][data-handheld=true] .shop-notices>summary{min-height:44px;padding:12px;font-size:12px;touch-action:pan-y}
+html[data-portrait=true][data-handheld=true] .shop-notices[open]>.shop-notice-content{position:static;max-height:260px}
+html[data-portrait=true][data-handheld=true] .shop-boss-hint button{min-height:44px;touch-action:pan-y}
+
+html[data-portrait=true][data-handheld=true] dialog.app-dialog[open]{width:calc(var(--visual-width) - var(--safe-left) - var(--safe-right) - 16px)}
+html[data-portrait=true][data-handheld=true] dialog.app-dialog>.dialog-header{padding:10px 12px;gap:8px}
+html[data-portrait=true][data-handheld=true] dialog.app-dialog>.dialog-header h2{font-size:18px;line-height:1.35}
+html[data-portrait=true][data-handheld=true] dialog.app-dialog>.dialog-header button{min-height:44px;padding:6px 10px;white-space:nowrap}
+html[data-portrait=true][data-handheld=true] dialog.app-dialog>.dialog-body{padding:14px 12px}
+html[data-portrait=true][data-handheld=true] dialog.app-dialog button{min-height:44px;touch-action:pan-y}
+html[data-portrait=true][data-handheld=true] .app-dialog .reward-choices,
+html[data-portrait=true][data-handheld=true] .reward-page .reward-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
+html[data-portrait=true][data-handheld=true] .app-dialog .reward-choice,
+html[data-portrait=true][data-handheld=true] .reward-page .reward-choice{width:100%;min-width:0;padding:14px;gap:10px}
+html[data-portrait=true][data-handheld=true] .app-dialog .reward-choice .word-card{--card-w:120px}
+html[data-portrait=true][data-handheld=true] .app-dialog .reward-choice .card-body{min-height:108px}
+html[data-portrait=true][data-handheld=true] .app-dialog .reward-choice>button{min-width:150px}
+html[data-portrait=true][data-handheld=true] .app-dialog .reward-target-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible;gap:10px;margin:12px 0;padding:3px}
+html[data-portrait=true][data-handheld=true] .reward-target{padding:8px 4px;min-width:0}
+html[data-portrait=true][data-handheld=true] .reward-target button{width:100%;font-size:12px;padding:6px 4px}
+html[data-portrait=true][data-handheld=true] .reward-target .word-card{--card-w:106px}
+html[data-portrait=true][data-handheld=true] .reward-target .operation-polish-preview{font-size:12px;line-height:1.5}
+html[data-portrait=true][data-handheld=true] .dialog-actions,
+html[data-portrait=true][data-handheld=true] .reward-footer{flex-wrap:wrap;gap:8px}
+html[data-portrait=true][data-handheld=true] .app-dialog .grouped-forms{grid-template-columns:minmax(0,1fr);gap:10px}
+html[data-portrait=true][data-handheld=true] .app-dialog .grouped-forms>.form-group{grid-column:auto}
+html[data-portrait=true][data-handheld=true] .app-dialog .form-choice{min-height:64px;flex:1 1 86px;padding:10px}
+html[data-portrait=true][data-handheld=true] .app-dialog .form-choice strong{font-size:25px}
+html[data-portrait=true][data-handheld=true] .app-dialog .dictionary-word-heading{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}
+html[data-portrait=true][data-handheld=true] .app-dialog .dictionary-word-heading .dictionary-gloss{grid-row:1;font-size:18px}
+html[data-portrait=true][data-handheld=true] .app-dialog .dictionary-word-heading .dictionary-pos{grid-column:1/-1;grid-row:2}
+html[data-portrait=true][data-handheld=true] .app-dialog .dictionary-word-heading .word-heading{font-size:21px;white-space:normal;overflow-wrap:anywhere}
+html[data-portrait=true][data-handheld=true] .app-dialog .dictionary-toolbar{flex-wrap:wrap;top:-14px;gap:6px}
+html[data-portrait=true][data-handheld=true] .app-dialog .dictionary-toolbar input{flex-basis:100%}
+html[data-portrait=true][data-handheld=true] .app-dialog .settings-row{grid-template-columns:76px minmax(0,1fr) 38px;gap:6px}
+html[data-portrait=true][data-handheld=true] .app-dialog .save-slot{gap:10px;padding:12px;align-items:stretch}
+html[data-portrait=true][data-handheld=true] .app-dialog .save-slot-actions{flex-wrap:wrap}
+html[data-portrait=true][data-handheld=true] .hall-columns,
+html[data-portrait=true][data-handheld=true] .hall-entry>.hall-row{grid-template-columns:24px minmax(0,1fr) 64px 70px;gap:6px;overflow-wrap:anywhere}
+html[data-portrait=true][data-handheld=true] .hall-entry>.hall-row{font-size:12px}
+html[data-portrait=true][data-handheld=true] .reward-page .reward-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html[data-portrait=true][data-handheld=true] .reward-access{width:calc(var(--visual-width) - 24px);flex-wrap:wrap;justify-content:center;bottom:12px}
+html[data-portrait=true][data-handheld=true] .reward-access button{min-height:44px;padding:8px}
+html[data-portrait=true][data-handheld=true] body .result-page,
+html[data-portrait=true][data-handheld=true] body .reward-page{width:100%;padding:24px 16px;min-height:calc(var(--viewport-height) - 90px)}
+html[data-portrait=true][data-handheld=true] .result-page .record-grid{gap:8px;margin:20px auto}
+html[data-portrait=true][data-handheld=true] .result-page .record-grid>div{min-width:0;padding:12px 4px}
+html[data-portrait=true][data-handheld=true] .result-page .record-grid strong{font-size:24px;overflow-wrap:anywhere}
+html[data-portrait=true][data-handheld=true] .result-page .reward-footer{display:grid;grid-template-columns:1fr;gap:10px}
+html[data-portrait=true][data-handheld=true] .result-page .reward-footer button{min-height:44px}
+html[data-portrait=true][data-handheld=true] .ending-overlay{padding:24px 16px 70px}
+html[data-portrait=true][data-handheld=true] .ending-content{min-width:0;overflow-wrap:break-word}
+html[data-portrait=true][data-handheld=true] .ending-content h1{font-size:32px;letter-spacing:.05em}
+html[data-portrait=true][data-handheld=true] .ending-message{font-size:20px}
+html[data-portrait=true][data-handheld=true] .ending-skip{min-height:44px}
+
+html[data-portrait=true][data-handheld=true] body #app>.preparation-topbar{height:var(--preparation-nav-height);min-height:var(--preparation-nav-height);align-content:center}
+html[data-portrait=true][data-handheld=true] .reward-page{height:auto}

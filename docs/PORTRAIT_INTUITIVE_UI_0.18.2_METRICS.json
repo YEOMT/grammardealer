@@ -1,0 +1,245 @@
+{
+  "base": "81b8ba5982727fc685152a63977e808cb47ba7e1",
+  "scope": "Assigned physical-card Chromium UI states, not natural expedition or physical-device evidence",
+  "portrait": [
+    {
+      "viewport": [
+        320,
+        480
+      ],
+      "columns": 5,
+      "visibleHand": 5,
+      "board": {
+        "width": 304,
+        "height": 99
+      },
+      "wordCard": {
+        "width": 56.390625,
+        "height": 46
+      },
+      "footer": {
+        "x": 4,
+        "y": 429,
+        "width": 312,
+        "height": 46,
+        "top": 429,
+        "right": 316,
+        "bottom": 475,
+        "left": 4
+      },
+      "countVariants": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        15,
+        18,
+        24
+      ]
+    },
+    {
+      "viewport": [
+        360,
+        600
+      ],
+      "columns": 5,
+      "visibleHand": 5,
+      "board": {
+        "width": 344,
+        "height": 173
+      },
+      "wordCard": {
+        "width": 64.390625,
+        "height": 54
+      },
+      "footer": {
+        "x": 4,
+        "y": 549,
+        "width": 352,
+        "height": 46,
+        "top": 549,
+        "right": 356,
+        "bottom": 595,
+        "left": 4
+      },
+      "countVariants": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        15,
+        18,
+        24
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        690
+      ],
+      "columns": 5,
+      "visibleHand": 5,
+      "board": {
+        "width": 374,
+        "height": 173
+      },
+      "wordCard": {
+        "width": 70.390625,
+        "height": 54
+      },
+      "footer": {
+        "x": 4,
+        "y": 639,
+        "width": 382,
+        "height": 46,
+        "top": 639,
+        "right": 386,
+        "bottom": 685,
+        "left": 4
+      },
+      "countVariants": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        15,
+        18,
+        24
+      ]
+    },
+    {
+      "viewport": [
+        412,
+        740
+      ],
+      "columns": 5,
+      "visibleHand": 5,
+      "board": {
+        "width": 396,
+        "height": 173
+      },
+      "wordCard": {
+        "width": 74.796875,
+        "height": 54
+      },
+      "footer": {
+        "x": 4,
+        "y": 689,
+        "width": 404,
+        "height": 46,
+        "top": 689,
+        "right": 408,
+        "bottom": 735,
+        "left": 4
+      },
+      "countVariants": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        15,
+        18,
+        24
+      ]
+    },
+    {
+      "viewport": [
+        430,
+        760
+      ],
+      "columns": 6,
+      "visibleHand": 6,
+      "board": {
+        "width": 414,
+        "height": 173
+      },
+      "wordCard": {
+        "width": 64.65625,
+        "height": 54
+      },
+      "footer": {
+        "x": 4,
+        "y": 709,
+        "width": 422,
+        "height": 46,
+        "top": 709,
+        "right": 426,
+        "bottom": 755,
+        "left": 4
+      },
+      "countVariants": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        15,
+        18,
+        24
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "columns": 6,
+      "visibleHand": 6,
+      "board": {
+        "width": 752,
+        "height": 173
+      },
+      "wordCard": {
+        "width": 121,
+        "height": 54
+      },
+      "footer": {
+        "x": 4,
+        "y": 973,
+        "width": 760,
+        "height": 46,
+        "top": 973,
+        "right": 764,
+        "bottom": 1019,
+        "left": 4
+      },
+      "countVariants": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        15,
+        18,
+        24
+      ]
+    }
+  ],
+  "screenshots": {
+    "board-one-row.png": ".local-validation/v0182/portrait-combat-final-input/390-1.png",
+    "board-two-rows.png": ".local-validation/v0182/portrait-combat-final-input/390-10.png",
+    "board-three-rows.png": ".local-validation/v0182/portrait-combat-final-input/390-15.png",
+    "board-24-words.png": ".local-validation/v0182/portrait-combat-final-input/390-24.png",
+    "hand-six.png": ".local-validation/v0182/portrait-combat-final-input/430-10.png",
+    "deep-four-runes.png": ".local-validation/v0182/boss-captures/deep-four-runes-one-seal-assigned-390x690-after-contrast.png",
+    "deep-guide.png": ".local-validation/v0182/boss-browser-r2/deep-guide-portrait.png",
+    "fate-guide.png": ".local-validation/v0182/boss-captures/fate-guide-assigned-390x690.png",
+    "card-editor.png": ".local-validation/v0182/production/evidence/portrait-card-editor.png",
+    "heat-display-fixture.png": ".local-validation/v0182/heat-final/evidence/portrait-display-heat.png",
+    "shop-before-v0181.png": ".local-validation/v0181/polish-second/polish-level3.png",
+    "shop-after.png": ".local-validation/v0182/shop-word-evidence/polish-level3.png",
+    "portrait-lobby.png": ".local-validation/v0182/flows-evidence-11/portrait-lobby.png",
+    "portrait-preparation.png": ".local-validation/v0182/flows-evidence-11/portrait-preparation.png",
+    "portrait-shop.png": ".local-validation/v0182/flows-evidence-11/portrait-shop.png",
+    "portrait-reward.png": ".local-validation/v0182/flows-evidence-11/portrait-reward.png"
+  },
+  "notRun": [
+    "Physical iOS/Android touch/keyboard/audio/PWA",
+    "Natural 50-battle completion",
+    "Live Firestore write/deploy"
+  ]
+}

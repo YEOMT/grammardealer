@@ -40,7 +40,7 @@ try{
   assert.equal(manifestResponse.status(),200);
   const manifest = await manifestResponse.json();
   assert.equal(manifest.display,'standalone');
-  assert.equal(manifest.orientation,'landscape');
+  assert.equal(manifest.orientation,'any'); // v0.18.2: both orientations are first-class play.
   assert.equal(manifest.id,'/grammardealer/');
   assert.equal(manifest.scope,'/grammardealer/');
   const start = new URL(manifest.start_url,base);

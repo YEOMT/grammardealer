@@ -26,7 +26,8 @@ export function attachMonster(element,enemy,name,prepared){
     const x=(r.width-w*unit)/2,y=r.height-h*unit,foot=y+bottom*unit;
     // Fit the original pair's alpha union, with one ground line for idle/hit.
     // Transparent canvas margins must not consume the newly available stage.
-    const stageRect=stage.getBoundingClientRect(),ground=stageRect.bottom-8;
+    const portrait=doc.documentElement.dataset.portrait==='true';
+    const stageRect=portrait?r:stage.getBoundingClientRect(),ground=stageRect.bottom-(portrait?2:8);
     const shift=ground-r.top-foot,center=r.left+r.width/2;
     const l=stage.querySelector('.enemy-tactics').getBoundingClientRect(),rr=stage.querySelector('.enemy-info').getBoundingClientRect();
     const boss=enemy.kind==='REGIONAL_BOSS'||enemy.kind==='FINAL_BOSS';
@@ -37,8 +38,8 @@ export function attachMonster(element,enemy,name,prepared){
     const body=(bottom-top)*unit;
     const desired=boss?normalBody*2/body:Math.max(art.scale,Math.min(art.scale*1.5,stageRect.height*.78/body));
     const scale=Math.max(0,Math.min(desired,
-      (center-l.right-8)/(r.width/2-x-left*unit),
-      (rr.left-center-8)/(x+right*unit-r.width/2),
+      (portrait?r.width/2-8:center-l.right-8)/(r.width/2-x-left*unit),
+      (portrait?r.width/2-8:rr.left-center-8)/(x+right*unit-r.width/2),
       (ground-stageRect.top-8)/body));
     motion.style.transformOrigin=`50% ${foot}px`;
     motion.style.setProperty('--monster-foot-shift',`${shift}px`);

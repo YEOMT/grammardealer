@@ -20,10 +20,17 @@ try{
   const before=await page.evaluate(()=>polishQA.c.getState()),id=await page.evaluate(()=>polishQA.id),scores=modern?[10,20,35,55]:[10,15,20,25];
   await page.getByRole('button',{name:'연마 대상 선택'}).click();
   const actualTarget=page.locator('.reward-target').filter({has:page.locator(`[data-card-id="${id}"]`)});
-  await expect(actualTarget).toContainText(`카드 점수 ${scores[level]} → ${scores[level+1]}`);
+  // v0.18.2 shows the committed policy's AFTER card, never duplicate arithmetic.
+  await expect(actualTarget).toContainText('연마 후 미리보기');
+  await expect(actualTarget.locator('.card-value')).toHaveText(String(scores[level+1]));
+  await expect(actualTarget.getByRole('button')).toHaveText('연마 · 8 골드');
+  assert.equal((await actualTarget.textContent()).includes('→'),false);
+  assert.deepEqual(await page.evaluate(()=>polishQA.c.getState()),before);
   if(modern&&level===0){await page.locator('#cancel-shop-target').click();assert.deepEqual(await page.evaluate(()=>polishQA.c.getState()),before);await expect(page.locator('.polish-feedback')).toHaveCount(0);await page.getByRole('button',{name:'연마 대상 선택'}).click();}
   await actualTarget.getByRole('button').click();await expect(page.locator('dialog[open]')).toHaveCount(0);
-  await expect(page.locator('.polish-success-score')).toHaveText(`${scores[level]} → ${scores[level+1]}`);
+  await expect(page.locator('.polish-success-score')).toHaveText(`${scores[level+1]}점`);
+  await expect(page.locator('[data-shop-gold]')).toHaveText('92 골드');
+  await expect(page.locator('.gold-change')).toHaveCount(0);
   await expect(page.locator('.polish-success .card-value')).toHaveText(String(scores[level+1]));
   const sample=await page.evaluate(()=>{const n=document.querySelector('.polish-success'),r=n.getBoundingClientRect(),s=polishQA.c.getState();return {rect:r.toJSON(),pointer:getComputedStyle(n).pointerEvents,sounds:polishQA.sounds.length,after:s,effect:polishQA.last.result.rewardEffect,viewport:[innerWidth,innerHeight]};});
   assert.equal(sample.pointer,'none');assert.equal(sample.sounds,1);assert.equal(sample.after.economy.gold,92);assert.equal(sample.after.cardInstances[id].polishLevel,level+1);assert.deepEqual(sample.after.rng,before.rng);assert.equal(sample.rect.bottom<=sample.viewport[1],true);

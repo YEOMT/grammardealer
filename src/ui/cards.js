@@ -42,7 +42,7 @@ export function wordCard(model, { zone, onActivate, onForm, onSelect, selected =
   if(zone==='sentence')node.append(el('div',{class:'card-motion'},...[...node.childNodes]));
   return node;
 }
-export function formMenu(model, forms, onSelect, { onMoveLeft, onMoveRight, onRemove, onCopy, onSwap } = {}) {
+export function formMenu(model, forms, onSelect, { onMoveLeft, onMoveRight, onRemove, onCopy, onSwap, editor=false } = {}) {
   let view;forms=visibleForms(model.pos,forms);
   const choices = el('div', { class: 'form-choices' }, forms.map(form => { const duplicate = forms.filter(f => f.surface === form.surface).length > 1; const choice = button('', () => { view.close(); onSelect(form.id || form.formId); }, `form-choice ${form.aliasFormIds.includes(model.formId) ? 'current' : ''}`, { 'aria-label': `형태 ${form.surface}${duplicate ? ` · ${form.labelKo}` : ''}`, dataset: { formId: form.id || form.formId,formAliases:form.aliasFormIds.join(' ') } }); choice.append(el('strong', { text: form.surface }), el('small', { text: form.id==='form.be.base'?'원형':isIngForm(form)?'-ing형':formLabel(form) || '기본형' })); return choice; }));
   if(forms.some(f=>f.grammaticalFeatures.tense==='PAST')){
@@ -52,18 +52,21 @@ export function formMenu(model, forms, onSelect, { onMoveLeft, onMoveRight, onRe
   if(['ADJECTIVE','ADVERB'].includes(model.pos)&&forms.some(f=>f.grammaticalFeatures.degree==='COMPARATIVE')){
     const buttons=[...choices.children];choices.classList.add('grouped-forms');choices.replaceChildren(...[['원급','POSITIVE'],['비교급','COMPARATIVE'],['최상급','SUPERLATIVE']].filter(([,degree])=>forms.some(f=>f.grammaticalFeatures.degree===degree)).map(([label,degree])=>el('section',{class:'form-group'},el('h3',{text:label}),el('div',{class:'form-choices'},...forms.flatMap((f,i)=>f.grammaticalFeatures.degree===degree?[buttons[i]]:[])))));
   }
-  const extras = el('div', { class: 'dialog-actions wrap' }, onMoveLeft && button('← 왼쪽으로', () => { view.close(); onMoveLeft(); }, 'secondary'), onMoveRight && button('오른쪽으로 →', () => { view.close(); onMoveRight(); }, 'secondary'), onSwap && button('손패와 맞교환', () => { view.close(); onSwap(); }, 'secondary'), onCopy && button('한 장 복사', () => { view.close(); onCopy(); }, 'secondary'), onRemove && button('카드 회수', () => { view.close(); onRemove(); }, 'secondary'));
-  view = modal(`${model.surface} · 형태 선택`, [choices, extras]);
+  const extras = el('div', { class: 'dialog-actions wrap' }, onMoveLeft && button(editor?'← 앞으로':'← 왼쪽으로', () => { view.close(); onMoveLeft(); }, 'secondary'), onMoveRight && button(editor?'뒤로 →':'오른쪽으로 →', () => { view.close(); onMoveRight(); }, 'secondary'), onSwap && button('손패와 맞교환', () => { view.close(); onSwap(); }, 'secondary'), onCopy && button('한 장 복사', () => { view.close(); onCopy(); }, 'secondary'), onRemove && button(editor?'손패로 회수':'카드 회수', () => { view.close(); onRemove(); }, 'secondary'));
+  view = modal(`${model.surface} · ${editor?'카드 편집':'형태 선택'}`, [editor&&el('p',{class:'card-editor-current',text:`현재 형태 · ${model.surface}`}),choices, extras,editor&&el('div',{class:'dialog-actions'},button('완료',()=>view.close(),'primary'),button('취소',()=>view.close(),'quiet'))]);
   view.dialog.classList.add('form-dialog');
+  if(editor)view.dialog.classList.add('card-editor-dialog');
   return view;
 }
+export function isCompletedCardTap(start,end,bounds){return Math.hypot(end.x-start.x,end.y-start.y)<8&&end.x>=bounds.left&&end.x<=bounds.right&&end.y>=bounds.top&&end.y<=bounds.bottom;}
 /** Pointer capture + one pointer + 8px threshold. Zones and stable IDs are supplied by the caller. */
-export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop = () => true } = {}) {
+export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop = () => true, onTap } = {}) {
   const doc=container.ownerDocument,guard=installInputGuard(doc,doc.defaultView);
-  let active = null,disposed=false;
+  let active = null,disposed=false,scrollFrame=0;
   const cleanup = (cancelled=true) => {
     if (!active) return;
     const saved=active;active=null;
+    cancelAnimationFrame(scrollFrame);scrollFrame=0;
     if(cancelled)guard.suppress(saved.pointerId);
     saved.ghost?.remove(); saved.node.classList.remove('drag-source');
     try { saved.body.releasePointerCapture(saved.pointerId); } catch {}
@@ -97,12 +100,19 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     const body = e.target.closest('.card-body'), node = body?.closest('.word-card');
     if (!node || ['OPERATION','OBSTACLE'].includes(node.dataset.cardKind) || !container.contains(node) || body.tabIndex < 0 || body.getAttribute('aria-disabled')==='true') return;
     const rect=node.getBoundingClientRect();
-    active = { node, body, pointerId: e.pointerId, startX:e.clientX, startY:e.clientY, offsetX:e.clientX-rect.left,offsetY:e.clientY-rect.top,revision:inputRevision(container), id:node.dataset.cardId, zone:node.dataset.zone, dragging:false };
+    active = { node, body, pointerId: e.pointerId, startX:e.clientX, startY:e.clientY,lastY:e.clientY, started:performance.now(),touch:e.pointerType==='touch', offsetX:e.clientX-rect.left,offsetY:e.clientY-rect.top,revision:inputRevision(container), id:node.dataset.cardId, zone:node.dataset.zone, dragging:false };
     try{body.setPointerCapture(e.pointerId);}catch{cleanup();}
   };
   const move = e => {
     if (!active || e.pointerId !== active.pointerId) return;
     if(!valid()){cleanup();return;}
+    const portrait=doc.documentElement.dataset.portrait==='true';
+    if(portrait&&active.touch&&active.zone==='sentence'&&!active.dragging){
+      const dx=e.clientX-active.startX,dy=e.clientY-active.startY;
+      if(active.scrolling||Math.abs(dy)>=8&&Math.abs(dy)>Math.abs(dx)&&performance.now()-active.started<260){
+        active.scrolling=true;active.node.closest('.combat-sentence').scrollTop-=e.clientY-active.lastY;active.lastY=e.clientY;e.preventDefault();return;
+      }
+    }
     if (!active.dragging && Math.hypot(e.clientX-active.startX,e.clientY-active.startY) >= 8) {
       active.dragging = true; active.node.classList.add('drag-source');
       const rect = active.node.getBoundingClientRect(); active.ghost = active.node.cloneNode(true);
@@ -122,16 +132,27 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     e.preventDefault(); active.ghost.style.left=`${e.clientX-active.offsetX}px`; active.ghost.style.top=`${e.clientY-active.offsetY}px`;
     container.querySelectorAll('.drop-before,.drop-after,.drop-replace,.drop-zone-active').forEach(n => n.classList.remove('drop-before','drop-after','drop-replace','drop-zone-active'));
     active.target = permittedTarget(e.clientX,e.clientY);
+    if(portrait){
+      active.pointer={x:e.clientX,y:e.clientY};
+      const autoScroll=()=>{scrollFrame=0;if(!active?.dragging||!valid())return;const zone=container.querySelector('.combat-sentence'),r=zone.getBoundingClientRect(),p=active.pointer;if(p.x<r.left||p.x>r.right||p.y<r.top-15||p.y>r.bottom+15)return;const step=p.y<r.top+24?-5:p.y>r.bottom-24?5:0;if(step){zone.scrollTop+=step;container.querySelectorAll('.drop-before,.drop-after,.drop-replace,.drop-zone-active').forEach(n=>n.classList.remove('drop-before','drop-after','drop-replace','drop-zone-active'));active.target=permittedTarget(p.x,p.y);const t=active.target;if(t){t.zone.classList.add('drop-zone-active');t.card?.classList.add(t.mode==='SWAP'?'drop-replace':t.after?'drop-after':'drop-before');}scrollFrame=requestAnimationFrame(autoScroll);}};
+      if(!scrollFrame)scrollFrame=requestAnimationFrame(autoScroll);
+    }
     if (active.target) { const t=active.target; t.zone.classList.add('drop-zone-active'); t.card?.classList.add(t.mode==='SWAP'?'drop-replace':t.after?'drop-after':'drop-before'); }
   };
   const up = e => {
     if (!active || e.pointerId !== active.pointerId) return;
     if(!valid()){cleanup();return;}
     const saved = active;
+    const touchTap=!!onTap&&saved.touch&&!saved.dragging&&!saved.scrolling&&doc.documentElement.dataset.portrait==='true';
+    const bounds=saved.body.getBoundingClientRect();
+    const directTap=touchTap&&isCompletedCardTap({x:saved.startX,y:saved.startY},{x:e.clientX,y:e.clientY},bounds);
     const target=saved.dragging?permittedTarget(e.clientX,e.clientY):null;
-    if (saved.dragging) { e.preventDefault();guard.suppress(saved.pointerId); }
+    if (saved.dragging||saved.scrolling||touchTap) { e.preventDefault();guard.suppress(saved.pointerId); }
     cleanup(false);
     if (saved.dragging && target) onDrop({cardId:saved.id,sourceZone:saved.zone,targetZone:target.targetZone,targetCardId:target.targetCardId,index:target.index,mode:target.mode});
+    // A real completed touch dispatches once. Do not rely on a compatibility click
+    // that the browser may omit after scrolling, and never synthesize a click.
+    else if(directTap)onTap({cardId:saved.id,zone:saved.zone});
   };
   const cancel = e => { if (!e.pointerId || active?.pointerId === e.pointerId) cleanup(); };
   const native=e=>{if(e.target.closest('.word-card[data-zone=hand],.word-card[data-zone=sentence]'))e.preventDefault();};

@@ -1,3 +1,11 @@
+# 0.18.2 Portrait & Intuitive UI 인계
+
+기준 main `81b8ba5982727fc685152a63977e808cb47ba7e1`. 앱/패키지만0.18.2. 원정·언어·채점·wordPolishPolicy·저장·Firestore 계약은 기존값 유지. `portraitLayout`은 가용 폭/높이로 세로 UI를 선택하며 키보드 표시 중에는 방향 분류를 유지한다. 강제 가로 dialog/lock은 제거하고 manifest.orientation은 any다.
+
+`portraitBattle.css`/`portraitFlows.css`는 세로 전용이다. 조합대는 5/6열·기본3행(320×480은2행), 실제 단어 폭에 따른 시각 span과 내부 스크롤이다. 손패5/6장과 기존 물리 카드 ID/명령을 재사용한다. tap/editor/scroll/drag는 동일 입력 guard와 최종 pointerup 좌표로 구분한다. `bossGuideModel.js`는 실제 committed mechanic만 읽고 `bossGuide.js`가 준비/전투 공통창과 표시 갱신을 제공한다. preview는 과제 생성/RNG를 호출하지 않는다.
+
+세로 Score Heat는 기존 지역 안내 행을 일시 사용하며 숫자/현재 효과만 표시한다. 평시 안내는 복원하고 별도 빈 행은 추가하지 않는다. 상점 미리보기는 기존 정책으로 계산한 실제 연마 후 카드이며 거래/저장 경로는 변경하지 않는다. [실제 결과·실기기 미확인](PORTRAIT_INTUITIVE_UI_0.18.2_REPORT.md).
+
 # 0.18.1 Score Heat & Combat Polish 인계
 
 기준 main `ddfd8e0460685b925c8bd18e43acd16bf3d46c25`. 앱0.18.1, 기존 원정/언어0.14.0. 새 NEW_RUN만 `wordPolishPolicy: word-polish.0.18.1`을 top-level과 contentManifest에 기록한다. 필드 없는 기존 원정은 +5/단계이며 로드 승격하지 않는다. 카드 표시와 정산은 `data/wordPolishPolicy.js`를 공유한다. 새 기록의 `scorePolicyVersion`과 #47 재생 영수증에도 정책을 보존한다. Firestore 순위·구조는 무변경이므로 정책 간 순위 비교 한계가 남는다.

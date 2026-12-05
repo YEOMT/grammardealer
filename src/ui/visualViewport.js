@@ -1,4 +1,4 @@
-import {handheldLayout, portableInput} from './deviceLayout.js';
+import {handheldLayout, portableInput, portraitLayout} from './deviceLayout.js';
 
 const positive = value => Number.isFinite(value) && value > 0;
 const pixel = value => Math.round(value);
@@ -19,9 +19,10 @@ export function installViewport(win=window, doc=document) {
   const listeners = [];
   let frame = 0, previous, lastUnfocused, zoomed = false;
 
-  function applyLayoutMode(portable, handheld) {
+  function applyLayoutMode(portable, handheld, portrait) {
     if (root.dataset.portable !== String(portable)) root.dataset.portable = String(portable);
     if (root.dataset.handheld !== String(handheld)) root.dataset.handheld = String(handheld);
+    if (root.dataset.portrait !== String(portrait)) root.dataset.portrait = String(portrait);
   }
   function update() {
     frame = 0;
@@ -35,7 +36,9 @@ export function installViewport(win=window, doc=document) {
     if (!editing || !lastUnfocused || lastUnfocused.width !== layoutWidth) {
       lastUnfocused = {width: layoutWidth, height: layoutHeight};
     }
-    const handheld = portable && handheldLayout({
+    // The keyboard reduces usable height, not the chosen editing layout.
+    const portrait = portraitLayout({width:layoutWidth,height:lastUnfocused.height});
+    const handheld = portrait || portable && handheldLayout({
       touchPoints: win.navigator.maxTouchPoints, coarse: true,
       width: layoutWidth
     });
@@ -44,7 +47,7 @@ export function installViewport(win=window, doc=document) {
     if (visual && (!positive(visual.scale) || !positive(visual.width) || !positive(visual.height))) return;
     if (visual && Math.abs(visual.scale - 1) >= .02) {
       if (!zoomed) doc.dispatchEvent(new Event('atlas:cancel-drag'));
-      applyLayoutMode(portable,handheld);
+      applyLayoutMode(portable,handheld,portrait);
       zoomed = true;
       return; // Leave native zoom and panning in control of the existing layout.
     }
@@ -58,12 +61,12 @@ export function installViewport(win=window, doc=document) {
     const host = doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
     const keyboard = portable && editing && lastUnfocused.height - height > 80;
     const orientation = win.screen?.orientation?.type || '';
-    const key = [width,height,top,left,handheld,portable,orientation,app?.scrollTop,app?.scrollLeft].join('/');
+    const key = [width,height,top,left,handheld,portrait,portable,orientation,app?.scrollTop,app?.scrollLeft].join('/');
     const reposition = !previous || key !== previous.key || host !== previous.host || zoomed;
     zoomed = false;
     if (!reposition && previous.keyboard === keyboard) return;
     if (previous && reposition) doc.dispatchEvent(new Event('atlas:cancel-drag'));
-    applyLayoutMode(portable,handheld);
+    applyLayoutMode(portable,handheld,portrait);
 
     if (reposition) {
       root.style.setProperty('--visual-width', width + 'px');

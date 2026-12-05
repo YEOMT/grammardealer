@@ -10,8 +10,9 @@ await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch();
 const report={kind:'ACTUAL_TUTORIAL_UI_CHROMIUM_TOUCH_EMULATION',physicalDevices:'NOT RUN',checks:[],errors:[]};
 let context,page;
+const portrait=process.argv.includes('--portrait');
 try {
- for(const [width,height,touch] of process.argv.some(x=>['--interrupts','--safe-area'].includes(x))?[]:[[844,390,true],[844,310,true],[1280,720,false]]) {
+ for(const [width,height,touch] of process.argv.some(x=>['--interrupts','--safe-area'].includes(x))?[]:portrait?[[360,600,true],[390,690,true]]:[[844,390,true],[844,310,true],[1280,720,false]]) {
   context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
   page=await context.newPage();page.setDefaultTimeout(18000);
   page.on('pageerror',e=>report.errors.push(e.message));
@@ -57,18 +58,18 @@ try {
   await inspect(1);const initial=await state();await activate(page.locator('#guided-confirm'));
   await inspect(2);await activate(card(0));
   await inspect(3);await drag(card(1),()=>boundary(1));
-  await inspect(4);await activate(card(1));
+  await inspect(4);await activate(card(1));if(portrait)await activate(page.getByRole('button',{name:'손패로 회수',exact:true}));
   await inspect(5);await activate(card(1));
   await inspect(7);await activate(card(2,'.card-select'));
   await inspect(8);await activate(page.locator('#discard-selected'));
   await inspect(9);await activate(card(6));
-  await inspect(10);await drag(card(6),()=>boundary(0));
+  await inspect(10);if(portrait)await activate(page.locator('#guided-move'));else await drag(card(6),()=>boundary(0));
   await inspect(11);await page.screenshot({path:`${out}/${width}x${height}-first-submit.png`});await activate(page.locator('#attack-submit'));
   await inspect(13);await expect(page.locator('.enemy-hp')).toContainText('37 / 77');await activate(page.locator('#guided-confirm'));
   await inspect(20);for(const i of [7,8,9])await activate(card(i));
   await inspect(21);await activate(page.locator('.prepare-button'));
-  await inspect(22);await drag(card(10),()=>boundary(1));
-  await inspect(23);await activate(card(10,'.form-button'));
+  await inspect(22);if(portrait)await activate(page.locator('#guided-insert'));else await drag(card(10),()=>boundary(1));
+  await inspect(23);await activate(card(10,portrait?'.card-body':'.form-button'));
   await expect(page.locator('dialog[open]')).toBeVisible();await activate(page.locator('[data-form-id="form.run.third"]'));
   await inspect(25);await page.screenshot({path:`${out}/${width}x${height}-second-submit.png`});await activate(page.locator('#attack-submit'));
   await inspect(31);await expect(page.locator('.enemy-hp')).toContainText('0 / 77');await expect(page.locator('#guided-gate-confirm')).toHaveCount(0);
@@ -79,7 +80,7 @@ try {
   // Completion legitimately generates the existing reward; the restored deck stream must stay untouched.
   assert.deepEqual(final.rng.deck,initial.tutorialSession.parked.rng.deck);assert.deepEqual(final.rng.shop,initial.tutorialSession.parked.rng.shop);
   assert.ok(final.rng.reward.cursor>initial.tutorialSession.parked.rng.reward.cursor);assert.ok(final.reward);
-  report.checks.push({viewport:[width,height],completed:true,gold:final.economy.gold,restoredDeckAndRng:true,actualTouchDrags:touch?3:0,actualMouseDrags:touch?0:3});
+  report.checks.push({viewport:[width,height],completed:true,gold:final.economy.gold,restoredDeckAndRng:true,actualTouchDrags:touch?(portrait?1:3):0,actualMouseDrags:touch?0:3});
   console.log(`PASS complete tutorial ${width}x${height}`);await context.close();context=null;
  }
  if(process.argv.includes('--safe-area')) {

@@ -23,7 +23,7 @@ try{
   await page.reload();await page.getByRole('combobox',{name:'로컬 프로필 선택'}).selectOption(profile.playerId);
   await page.getByRole('button',{name:'수동 저장 불러오기',exact:true}).click();await page.getByRole('button',{name:'슬롯 1 불러오기',exact:true}).click();await page.locator('#skip-reward').click();
   if(stage===3||stage===7){await expect(page.locator('.shop-entry-preparation')).toBeVisible();await expect(page.locator('.shop-entry-preparation')).toContainText('다음 지역 준비 상점');if(stage===3)await capture('stage4-shop-preparation');await page.locator('#enter-stage').click();await page.locator(stage===3?'#choose-stage4-and':'#choose-stage8-who').click();}
-  await expect(page.locator('.shop-inventory')).toBeVisible();await expect(page.locator('#leave-shop')).toHaveText('상점 나가기 · 다음 지역으로');
+  await expect(page.locator('.shop-inventory')).toBeVisible();await expect(page.locator('#leave-shop')).toHaveText('상점 나가기');
   await page.locator('#leave-shop').click();await page.getByRole('button',{name:'다음 지역으로',exact:true}).click();await expect(page.locator('.intro-page')).toBeVisible();await expect(page.locator('#attack-submit')).toHaveCount(0);
   if(stage===10){await expect(page.locator('.intro-page h1')).toHaveText('통사의 근원');await capture('final-introduction');}
   // Save the newly supported post-shop introduction via the actual save dialog.
