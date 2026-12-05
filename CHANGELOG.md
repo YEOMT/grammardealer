@@ -1,3 +1,11 @@
+## 0.18.0 — 2026-12-05 · Rune & Regional Identity
+
+- 지역1–11 및 최종3페이즈의 패널·버튼·팝업 테마 통합.
+- 제공된 룬22종 원본을 모든 룬 화면에 연결, 오류/구버전 fallback 유지.
+- 확정된 룬/자원/해제 이벤트의 고유 문양·색·레벨/희귀도·SFX와 bounded cleanup.
+- 카드 치수·게임 규칙·저장·배경·BGM·Firebase 정책 보존.
+- [실제 검증/미실행 구분](docs/RUNE_REGIONAL_IDENTITY_0.18.0_REPORT.md).
+
 ## 0.17.1 — 2026-12-02 · Battle UI Refinement
 
 - PC·태블릿 손패 높이를 줄이고 조합대 높이·실제 단어 여백·드래그 복사본 비율을 정돈.

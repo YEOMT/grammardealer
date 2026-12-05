@@ -3,11 +3,11 @@ import {createScoreOverlay} from '../ui/scoreOverlay.js';
 import {scoreFeedback,scoreFeedbackLabel} from './scoreFeedback.js';
 import {monsterViewFor} from '../ui/monsterArt.js';
 import {finaleStatusText} from '../ui/finale.js';
-import {meaningfulComboEvent,runeFeel} from './comboFeel.js';
+import {meaningfulComboEvent} from './comboFeel.js';
+import {createRuneEffects} from '../ui/runeFX.js';
 import {createScoreEffects} from '../ui/scoreEffects.js';
 import {frameLabel} from './foresight.js';
 import {presentationClock} from './presentationClock.js';
-import {runeForVersion} from '../data/runes.js';
 /** Presentation consumes a committed AttackResolution and never calculates score or mutates run state. */
 export const PRESENTATION_VERSION = '0.6.0';
 /** Read-only feel classification. No damage, reward or RNG is calculated here. */
@@ -173,6 +173,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
   if (!root?.querySelector) throw new TypeError('Presentation root element required');
   const overlay=createScoreOverlay(root);
   const scoreEffects=createScoreEffects(root,()=>({score:overlay.number,label:overlay.label}));
+  const runeEffects=createRuneEffects(root,{score:()=>overlay.number,audio});
   let current = null, settings = {}, animations = [],effectNodes=[],lungeAnimation=null,attackBody=null,attackLayer=null,visualSnapshot=null;
   const fallbacks=new Set();
   let coreAnimations=[],viewportKey=null,viewportHost=null,errorTimer=null;
@@ -298,12 +299,12 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
     lungeAnimation=animateCore(attackBody,[{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${x}px,${y}px) scale(.65)`,opacity:1}],duration,'forwards');
   };
   const adapter = {
-    setPaused(paused){scoreEffects.pause(paused);for(const a of animations){if(paused)a.pause();else a.play();}if(paused)audio?.stopAll?.();},
+    setPaused(paused){scoreEffects.pause(paused);runeEffects.pause(paused);for(const a of animations){if(paused)a.pause();else a.play();}if(paused)audio?.stopAll?.();},
     setLocked(locked) { root.dataset.presenting = String(locked); root.setAttribute('aria-busy', String(locked)); },
     begin(resolution, options) {
       current = resolution; settings = options;scoreEffects.begin(options);root.ownerDocument.addEventListener('atlas:viewport',resizeEffects);
       clearHighlights(); adapter.clearConnections(); visualSnapshot=snapshotCards();viewportKey=viewportSignature();viewportHost=root.ownerDocument.fullscreenElement??root.ownerDocument.body; showHp(resolution.enemyHpBefore);showBossState(resolution.bossStateBefore);
-      overlay.begin(resolution.attackId,options);text('score', '0'); text('label', '문장을 펼칩니다'); text('power', '');
+      overlay.begin(resolution.attackId,options);runeEffects.begin(options,resolution);text('score', '0'); text('label', '문장을 펼칩니다'); text('power', '');
       const enemy = find(root, 'enemy');monsterViewFor(enemy)?.begin(options); if (enemy) { enemy.style.opacity = '1'; enemy.dataset.defeated = 'false'; }
       root.style.setProperty('--attack-intensity', String(options.intensity));
     },
@@ -326,13 +327,13 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       const feedback=scoreFeedback(event);
       text('label',scoreFeedbackLabel(event,label)); text('score', event.after);
       const score = find(root, 'score'); if (score) { score.title = `${event.before} → ${event.after}`; score.dataset.before = String(event.before); score.dataset.after = String(event.after); }
-      scoreEffects.score(event,combo);overlay.score(event);
+      scoreEffects.score(event,combo);overlay.score(event);runeEffects.amplify(event);
       if(feedback.kind==='grammar-loss'){
         for(const id of event.highlightCardIds??[]){const card=findCard(root,id);if(card){card.classList.remove('presentation-highlight');card.classList.add('grammar-error');}}
         if(event.sourceId==='PUNCTUATION.COMMA')root.querySelector('.comma-marker')?.classList.add('grammar-error');
         errorTimer=setTimeout(()=>root.querySelectorAll('.grammar-error').forEach(n=>n.classList.remove('grammar-error')),350);
       }
-      audio?.play?.(feedback.delta<0?(feedback.kind==='defense'?'blocked':'penalty'):event.phase==='CARD_BASE'?'card':'score', { step, intensity });
+      if(event.sourceType!=='RUNE')audio?.play?.(feedback.delta<0?(feedback.kind==='defense'?'blocked':'penalty'):event.phase==='CARD_BASE'?'card':'score', { step, intensity });
     },
     highlight(cardIds, roles = [], argumentsByNode=[]) {
       for (const id of cardIds) {
@@ -358,22 +359,9 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
     },
     clearHighlights,
     pulseRune(sourceId,event={}) {
-      const rune = [...root.querySelectorAll('[data-rune-id]')].find(node => node.dataset.runeId === sourceId);
-      const weight=runeFeel(event.runeRarity??rune?.dataset.rarity,event.runeLevel??Number(rune?.dataset.level??1));
-      if (rune) { rune.classList.add('presentation-rune-pulse'); animate(rune, [{ transform: 'scale(1)' }, { transform: `scale(${Math.min(1.12,1+.06*weight)})`, filter: `brightness(${1+.45*weight})` }, { transform: 'scale(1)' }], 260); }
-      const gem=rune?.querySelector('.diamond-gem');if(gem)animate(gem,[{filter:'brightness(1)',backgroundPosition:'0% 50%'},{filter:'brightness(1.8)',backgroundPosition:'100% 50%'},{filter:'brightness(1)',backgroundPosition:'0% 50%'}],220);
-      audio?.play?.('rune', { intensity: settings.intensity });
+      runeEffects.awaken(event.eventId?event:current?.scoreTimeline.find(e=>e.sourceType==='RUNE'&&e.sourceId===sourceId));
     },
-    flyRune(event,{duration}){
-      const rune=[...root.querySelectorAll('[data-rune-id]')].find(n=>n.dataset.runeId===event.sourceId),target=find(root,'score');
-      if(!rune||!target||settings.effectsOff||settings.reducedMotion)return;
-      const a=rune.getBoundingClientRect(),b=target.getBoundingClientRect(),color=runeForVersion(event.sourceId,current?.versions?.runes==='runes.0.10.1'?'0.10.1':current?.versions?.language)?.color??'#ddd';
-      const weight=runeFeel(event.runeRarity??rune.dataset.rarity,event.runeLevel??Number(rune.dataset.level??1));
-      const node=root.ownerDocument.createElement('i');node.className='rune-flight';node.dataset.runeId=event.sourceId;node.style.background=color;node.style.boxShadow=`0 0 ${12*weight}px ${3*weight}px ${color}`;
-      const x=a.left+a.width/2,y=a.top+a.height/2,dx=b.left+b.width/2-x,dy=b.top+b.height/2-y;
-      Object.assign(node.style,{position:'fixed',left:`${x}px`,top:`${y}px`});root.append(node);effectNodes.push(node);
-      animate(node,[{transform:'translate(0,0) scale(.5)',opacity:.7},{transform:`translate(${dx*.45}px,${dy*.5-55}px) scale(${Math.min(1.12,.7+.25*weight)})`,opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:.1}],duration);
-    },
+    flyRune(event,details){runeEffects.transfer(event,details);},
     turnEnd(receipt){showHp(receipt.hpAfterTurnEnd);const hp=find(root,'hp');if(hp&&receipt.actualHeal>0)hp.style.color='#a4e8a1';const label=receipt.suppressed?'명사절 · 가주어 적중 — 이번 턴 회복 저지':receipt.actualHeal?`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 +${receipt.actualHeal}`:`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 0 · 최대 체력`;text('label',label);text('library-turn-end',label);root.dataset.corePhase='TURN_END';},
     setPower(power) { overlay.restoreHeat();text('power', `${power} 위력`); text('score', power); },
     charge({ duration, intensity }) {
@@ -416,10 +404,10 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       if(feel.tier==='BLOCKED'||monsterViewFor(enemy))return;
       animateCore(enemy,killed?[{transform:'translateX(0) rotate(0)',opacity:1},{transform:`translateX(${feel.recoil}px) rotate(8deg)`,opacity:.8},{transform:`translateX(${feel.recoil}px) rotate(12deg)`,opacity:0}]:[{transform:'translateX(0)'},{transform:'translateX('+feel.recoil+'px) scale(.94,1.05)'},{transform:'translateX(0) scale(1)'}],duration);
     },
-    cancel(){visualSnapshot=null;overlay.clear();monsterViewFor(find(root,'enemy'))?.reset(current?.killed,current?.bossStateAfter);root.ownerDocument.removeEventListener('atlas:viewport',resizeEffects);scoreEffects.clear();for(const a of animations){try{a.cancel();}catch{}}animations=[];clearCore();effectNodes.forEach(n=>n.remove());effectNodes=[];clearHighlights();adapter.clearConnections();audio?.stopAll?.();root.dataset.corePhase='CANCELLED';},
+    cancel(){visualSnapshot=null;overlay.clear();monsterViewFor(find(root,'enemy'))?.reset(current?.killed,current?.bossStateAfter);root.ownerDocument.removeEventListener('atlas:viewport',resizeEffects);scoreEffects.clear();runeEffects.clear();for(const a of animations){try{a.cancel();}catch{}}animations=[];clearCore();effectNodes.forEach(n=>n.remove());effectNodes=[];clearHighlights();adapter.clearConnections();audio?.stopAll?.();root.dataset.corePhase='CANCELLED';},
     finish(resolution) {
       overlay.clear();visualSnapshot=null;root.ownerDocument.removeEventListener('atlas:viewport',resizeEffects);
-      scoreEffects.clear();
+      scoreEffects.clear();runeEffects.clear();
       clearCore();root.dataset.corePhase='FINISHED';
       for (const animation of animations) { try { animation.cancel(); } catch { /* no-op */ } } animations = [];
       effectNodes.forEach(n=>n.remove());effectNodes=[];

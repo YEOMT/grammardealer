@@ -1,6 +1,8 @@
 import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {RUNE_ART} from '../src/ui/runeArtManifest.js';
 const base=process.env.SB_PRODUCTION_URL||'http://127.0.0.1:5195/grammardealer/';
 const out=process.env.SB_PRODUCTION_OUT||'.local-validation/v0171/production';await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--proxy-server=direct://','--proxy-bypass-list=*']});
@@ -12,6 +14,14 @@ page.on('requestfailed',request=>report.failed.push({url:request.url(),error:req
 page.on('response',response=>{if(response.url().startsWith(new URL(base).origin))report.responses.push({url:response.url(),status:response.status(),contentType:response.headers()['content-type']});});
 try{
  await page.goto(base+'#lobby');await page.locator('#start-run').waitFor();
+ report.runeAssets=[];
+ for(const [id,art] of Object.entries(RUNE_ART)){
+  const response=await page.request.get(base+art.file),bytes=await response.body();assert.equal(response.status(),200);
+  const hash=b=>createHash('sha256').update(b).digest('hex');assert.equal(hash(bytes),hash(await fs.readFile('public/'+art.file)));
+  const size=await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return[img.naturalWidth,img.naturalHeight];},base+art.file);assert.deepEqual(size,[120,120]);report.runeAssets.push({id,status:response.status(),size,sha256:hash(bytes)});
+ }
+ assert.equal(report.runeAssets.length,22);
+
  const manifest=await (await page.request.get(base+'manifest.webmanifest')).json();assert.equal(manifest.scope,'/grammardealer/');assert.equal(manifest.start_url,'/grammardealer/#lobby');assert.equal(manifest.display,'standalone');for(const icon of manifest.icons){const r=await page.request.get(base+icon.src);assert.equal(r.status(),200);assert.ok(r.headers()['content-type'].includes('image/png'));}report.manifest={scope:manifest.scope,display:manifest.display,icons:manifest.icons.length};await page.locator('.lobby-install .app-install').tap();await expect(page.getByRole('region',{name:'앱으로 실행'})).toBeVisible();await page.getByRole('button',{name:'현재 화면에서 계속',exact:true}).tap();
  await page.locator('#player-name').fill('Production UI QA');await page.locator('#start-run').tap();
  await page.locator('#start-battle').waitFor();await page.locator('#start-battle').tap();

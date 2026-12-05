@@ -28,6 +28,11 @@ import './ui/immersiveBattle.css';
 import './ui/immersiveModals.css';
 import './ui/guidedCompact.css';
 import './ui/battleRefinement.css';
+import './ui/regionalIdentity.css';
+import './ui/runeArt.css';
+import './ui/runeFX.css';
+import {resourceRuneCues} from './ui/resourceRuneCues.js';
+import {playResourceRune} from './ui/runeFX.js';
 import {createFirstPreparationGate,firstPreparationContext} from './ui/firstPreparation.js';
 import {installInputGuard} from './ui/inputGuard.js';
 import { renderLobby } from './ui/lobby.js';
@@ -165,6 +170,12 @@ async function runCommand(command){
   if(result.resolution){
     await presentResolution(before,result.resolution);
   }else{if(['EXCHANGE','PREPARE','NEXT_BATTLE','START_BATTLE'].includes(command.type))selected.clear();else for(const id of selected)if(!controller.getState().combat?.handIds.includes(id))selected.delete(id);render();if(result.turnEndReceipt){const r=result.turnEndReceipt;toast(r.actualHeal?`${r.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 +${r.actualHeal}`:`${r.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 0 · 최대 체력`);}}
+  const cues=resourceRuneCues(before,after,command.type);
+  if(cues.length&&combatView){
+    const element=combatView.element,visible=selectors=>[...element.querySelectorAll(selectors)].find(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.height>0;});
+    const finish=cues.map(cue=>playResourceRune(element,{...cue,anchor:visible(cue.property==='discardActions'?'.mobile-resources>div:nth-child(2) strong,.resource-row strong':'.card-pager')},{...settings(),audio,battleKey:`${after.runId}:${after.combat.enemyState.id}`,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches}));
+    const prior=combatView.cleanup;combatView.cleanup=(...args)=>{finish.forEach(dispose=>dispose());prior(...args);};
+  }
   return result;
 }
 function showCombat(state,{locked=false}={}){

@@ -1,3 +1,7 @@
+# 0.18.0 Rune & Regional Identity 인계
+
+기준 main `4f8af915fdd635ac80e928c0d2d3d6ebf75ef37b`, 앱만0.18.0. theme/regionalIdentity는 presentation region 및 실제 최종페이즈를 사용한다. runeArt는 원본22PNG를 ID로 읽고 구버전 이름·희귀도 불일치는 fallback한다. runeFX는 확정 이벤트/근거만 소비하며 자원 연출은 main의 성공한 전투 입장 뒤 resourceRuneCues로 제한한다. 게임·언어·저장·RNG·BGM/랭킹 정책 무변경. [실제 결과](RUNE_REGIONAL_IDENTITY_0.18.0_REPORT.md).
+
 # 0.17.1 Battle UI Refinement 인계
 
 기준 main `297865d0a67a8f63b629412ae387eee8debd3fed`(PR #46 병합), 브랜치 `codex/v0.17.1-battle-ui-refinement`. 앱/패키지만 0.17.1이다. PC·태블릿 카드 높이와 고정 행 예산은 `battleRefinement.css`가 담당하며 스마트폰 배치는 유지한다. 점수는 기존 overlay의 절대 앵커를 사용해 평상시 별도 행을 차지하지 않는다. 실제 폰트 측정을 PC까지 적용하고 드래그 복사본도 원본 치수를 고정한다. 룬 번호 버튼으로 순서 조작을 펼치고 이름 버튼으로 상세를 연다. 모바일 로비의 ‘앱으로 실행’은 기존 설치 이벤트/안내를 재사용한다. 엔진·데이터·저장·에셋·BGM·랭킹 정책 변경 없음. [실제 검사·전후 화면·실기기 한계](BATTLE_REFINEMENT_0.17.1_REPORT.md).

@@ -1,0 +1,132 @@
+/* Paint only: dimensions, card materials/POS, rune colors and interaction
+   states remain owned by the existing components. Import after device CSS. */
+body[data-stage-theme="stage.01"] { --stage-base:#142b24; --stage-panel:#254437; --stage-accent:#95bb76; --stage-highlight:#d8d4a0; }
+body[data-stage-theme="stage.02"] { --stage-base:#132d3c; --stage-panel:#254a59; --stage-accent:#70b9ca; --stage-highlight:#e4d3ac; }
+body[data-stage-theme="stage.03"] { --stage-base:#29282d; --stage-panel:#48434a; --stage-accent:#bda182; --stage-highlight:#e3ca91; }
+body[data-stage-theme="stage.04"] { --stage-base:#1b2c49; --stage-panel:#344967; --stage-accent:#9fcbea; --stage-highlight:#e4e9f2; }
+body[data-stage-theme="stage.05"] { --stage-base:#302439; --stage-panel:#544034; --stage-accent:#d2a65e; --stage-highlight:#f4d99b; }
+body[data-stage-theme="stage.06"] { --stage-base:#172c40; --stage-panel:#304b61; --stage-accent:#a4d9ed; --stage-highlight:#e5edf8; }
+body[data-stage-theme="stage.07"] { --stage-base:#291d23; --stage-panel:#47292a; --stage-accent:#d17c4c; --stage-highlight:#f0b078; }
+body[data-stage-theme="stage.08"] { --stage-base:#142e2c; --stage-panel:#30463c; --stage-accent:#6db8a5; --stage-highlight:#ba9863; }
+body[data-stage-theme="stage.09"] { --stage-base:#27223e; --stage-panel:#423453; --stage-accent:#b4a0dd; --stage-highlight:#e3c18b; }
+body[data-stage-theme="stage.10"] { --stage-base:#191d3d; --stage-panel:#343458; --stage-accent:#969cdd; --stage-highlight:#d4d9f6; }
+body[data-stage-theme="stage.final"] { --stage-base:#1c252e; --stage-panel:#3d4954; --stage-accent:#c0d8d9; --stage-highlight:#f2e7c8; }
+body[data-stage-theme="stage.final"][data-stage-phase=surface] { --stage-base:#1b252e; --stage-panel:#3b454c; --stage-accent:#a9c0c9; --stage-highlight:#dbbd80; }
+body[data-stage-theme="stage.final"][data-stage-phase=deep] { --stage-base:#142c34; --stage-panel:#2a4c57; --stage-accent:#95d9df; --stage-highlight:#e8d5a8; }
+body[data-stage-theme="stage.final"][data-stage-phase=universal] { --stage-base:#272d32; --stage-panel:#485258; --stage-accent:#d6e3e5; --stage-highlight:#f5eedc; }
+
+/* Tokens are inherited by top-layer dialogs too; lobby clears data-stage-theme. */
+html body[data-stage-theme] {
+  --stage-accent-soft:color-mix(in srgb,var(--stage-accent) 15%,transparent);
+  --stage-panel-raised:linear-gradient(145deg,color-mix(in srgb,var(--stage-panel) 92%,var(--stage-highlight)),var(--stage-panel));
+  --stage-panel-inner:color-mix(in srgb,var(--stage-base) 84%,#080c13);
+  --stage-modal-surface:linear-gradient(155deg,var(--stage-panel),color-mix(in srgb,var(--stage-base) 93%,#080c13));
+  --stage-button-surface:linear-gradient(155deg,color-mix(in srgb,var(--stage-panel) 82%,var(--stage-accent)),var(--stage-base));
+  --stage-muted:color-mix(in srgb,var(--stage-accent) 30%,#c9d0d2);
+  --stage-gradient:radial-gradient(ellipse at 20% 0%,color-mix(in srgb,var(--stage-accent) 12%,transparent),transparent 62%),linear-gradient(155deg,var(--stage-base),color-mix(in srgb,var(--stage-base) 72%,#090d16));
+  --battle-surface:linear-gradient(160deg,color-mix(in srgb,var(--stage-panel) 92%,transparent),color-mix(in srgb,var(--stage-base) 94%,transparent));
+  --battle-edge:color-mix(in srgb,var(--stage-highlight) 39%,var(--stage-panel));
+  --panel:var(--stage-panel); --line:var(--battle-edge); --muted:var(--stage-muted);
+  background:var(--stage-gradient);
+  scrollbar-color:color-mix(in srgb,var(--stage-accent) 50%,var(--stage-panel)) var(--stage-panel-inner);
+}
+/* Earlier stages had local green/blue values on the shell; replace those
+   actual values rather than merely declaring unused tokens on the body. */
+html[data-portable] body[data-stage-theme] .game-shell.responsive-battle {
+  --battle-surface:linear-gradient(160deg,color-mix(in srgb,var(--stage-panel) 92%,transparent),color-mix(in srgb,var(--stage-base) 94%,transparent));
+  --battle-edge:color-mix(in srgb,var(--stage-highlight) 39%,var(--stage-panel));
+  --muted:var(--stage-muted); --gold:#e9c67b;
+  background:var(--stage-gradient);
+}
+html[data-portable] body[data-stage-theme] .responsive-battle :is(.status-panel,.sentence-area,.rune-panel) {
+  background:var(--battle-surface);
+  border-color:var(--battle-edge);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--stage-highlight) 10%,transparent),0 3px 10px #0003;
+}
+html[data-portable] body[data-stage-theme] .responsive-battle .combat-sentence {
+  background:linear-gradient(180deg,color-mix(in srgb,var(--stage-panel-inner) 70%,transparent),color-mix(in srgb,var(--stage-base) 35%,transparent));
+  border-color:color-mix(in srgb,var(--stage-accent) 28%,var(--stage-base));
+}
+html[data-portable] body[data-stage-theme] .responsive-battle .hand-section {
+  background:linear-gradient(180deg,color-mix(in srgb,var(--stage-panel) 88%,transparent),var(--stage-panel-inner));
+  border-color:var(--battle-edge);
+  box-shadow:inset 0 1px color-mix(in srgb,var(--stage-highlight) 10%,transparent);
+}
+html[data-portable] body[data-stage-theme] .responsive-battle :is(.enemy-info,.enemy-tactics) {
+  background:linear-gradient(145deg,color-mix(in srgb,var(--stage-panel) 88%,transparent),color-mix(in srgb,var(--stage-base) 86%,transparent));
+  border-color:var(--battle-edge);
+  box-shadow:inset 0 1px color-mix(in srgb,var(--stage-highlight) 12%,transparent),0 4px 10px #0003;
+}
+html[data-portable] body[data-stage-theme] .responsive-battle .game-header,
+html[data-portable] body[data-stage-theme] > #app > .topbar {
+  background:linear-gradient(180deg,color-mix(in srgb,var(--stage-panel) 88%,transparent),color-mix(in srgb,var(--stage-base) 88%,transparent));
+  border-color:var(--battle-edge);
+}
+html[data-portable] body[data-stage-theme] .responsive-battle :is(.board-heading,.rune-title,.status-label,.pager-hand-title,.battle-target-guide>strong) { color:var(--stage-highlight); }
+html[data-portable] body[data-stage-theme] .responsive-battle :is(.sentence-count,.enemy-label,.rune-title>span) { color:var(--stage-muted); }
+html[data-portable] body[data-stage-theme] .responsive-battle .resource-row { border-color:color-mix(in srgb,var(--stage-accent) 20%,transparent); }
+html[data-portable] body[data-stage-theme] .responsive-battle .rune-slot {
+  background:color-mix(in srgb,var(--stage-panel-inner) 68%,var(--stage-panel));
+  border-color:color-mix(in srgb,var(--stage-accent) 30%,var(--stage-panel));
+}
+html[data-portable] body[data-stage-theme] .responsive-battle .rune-slot.empty { background:var(--stage-panel-inner); color:var(--stage-muted); }
+html[data-portable] body[data-stage-theme] .responsive-battle .rune-slot.rune-sealed { border-color:#91a7bd; }
+html[data-portable] body[data-stage-theme] .responsive-battle :is(.pile-button,.hand-page-row>button,.status-nav button,.combat-actions .secondary,.rune-order-toggle,.rune-order-controls button) {
+  background:var(--stage-button-surface);
+  border-color:var(--battle-edge);
+}
+html[data-portable] body[data-stage-theme] .responsive-battle :is(.pile-button,.hand-page-row>button,.status-nav button,.combat-actions .secondary,.rune-order-toggle,.rune-order-controls button):hover:not(:disabled) {
+  background:linear-gradient(160deg,color-mix(in srgb,var(--stage-panel) 70%,var(--stage-accent)),var(--stage-base));
+}
+html[data-portable] body[data-stage-theme] .responsive-battle #attack-submit {
+  background:linear-gradient(165deg,#f5dda0,#d7b565);
+  border-color:#f4df9f;
+  color:#292b22;
+  box-shadow:inset 0 1px #fff5d47a,0 2px 6px #0004;
+}
+html[data-portable] body[data-stage-theme] .responsive-battle #attack-submit:hover:not(:disabled) { background:linear-gradient(165deg,#ffe9b2,#e4c479); }
+
+/* Non-battle scenes and their dialogs share the region; backgrounds/monster
+   assets remain unchanged and visible behind translucent foreground panels. */
+html[data-portable] body[data-stage-theme] :is(.panel,.reward-choice,.reward-target,.save-slot,.dictionary-entry,.shop-service,.preparation-guide,.record-grid>div) {
+  background:var(--stage-panel-raised);
+  border-color:var(--battle-edge);
+  --muted:var(--stage-muted);
+}
+html[data-portable] body[data-stage-theme] :is(.app-dialog,.form-dialog,.sound-panel,.fullscreen-help) {
+  background:var(--stage-modal-surface);
+  border-color:var(--battle-edge);
+  box-shadow:0 18px 70px #0008,inset 0 1px color-mix(in srgb,var(--stage-highlight) 16%,transparent);
+}
+html[data-portable] body[data-stage-theme] :is(.dialog-header,.settings-group,.target-conditions,.target-boss,.dictionary-usage,.reward-heading) { border-color:var(--battle-edge); }
+html[data-portable] body[data-stage-theme] .app-dialog[data-size=dictionary] .dictionary-toolbar { background:var(--stage-panel); }
+html[data-portable] body[data-stage-theme] :is(.target-pattern,.settings-toggle input,.dictionary-form,.record-entry) {
+  background:var(--stage-panel-inner);
+  border-color:color-mix(in srgb,var(--stage-accent) 28%,var(--stage-panel));
+}
+html[data-portable] body[data-stage-theme] .app-dialog :is(select,input:not([type=checkbox]):not([type=range])) {
+  background:var(--stage-panel-inner);
+  border-color:var(--battle-edge);
+}
+html[data-portable] body[data-stage-theme] :is(.intro-page,.shop-page,.reward-page,.result-page,.app-dialog,.form-dialog) .secondary {
+  background:var(--stage-button-surface);
+  border-color:var(--battle-edge);
+}
+html[data-portable] body[data-stage-theme] :is(.intro-page,.shop-page,.reward-page,.result-page,.app-dialog,.form-dialog) .secondary:hover:not(:disabled) {
+  background:linear-gradient(160deg,color-mix(in srgb,var(--stage-panel) 70%,var(--stage-accent)),var(--stage-base));
+}
+html[data-portable] body[data-stage-theme] :is(.topbar,.game-header,.app-dialog) .quiet:hover:not(:disabled) { background:var(--stage-accent-soft); }
+html[data-portable] body[data-stage-theme] :is(.intro-page,.shop-page,.reward-page,.result-page,.app-dialog) .primary {
+  background:linear-gradient(165deg,#f5dda0,#d7b565);
+  border-color:#f4df9f;
+  color:#292b22;
+}
+html[data-portable] body[data-stage-theme] :is(.intro-page,.shop-page,.reward-page,.result-page,.app-dialog) .primary:hover:not(:disabled) { background:linear-gradient(165deg,#ffe9b2,#e4c479); }
+html[data-portable] body[data-stage-theme] :is(.intro-page,.shop-page,.reward-page,.result-page,.app-dialog,.responsive-battle) :is(button,summary,input,select):focus-visible {
+  outline-color:var(--stage-highlight);
+}
+html[data-portable] body[data-stage-theme] .settings-toggle input:checked { background:#66592f; border-color:#e9c67b; }
+html[data-portable] body[data-stage-theme] .shop-item[data-purchased=true] { border-color:#719e80; }
+html body[data-stage-theme="stage.final"][data-stage-phase=universal] .responsive-battle :is(.status-panel,.sentence-area,.rune-panel) {
+  box-shadow:inset 0 1px color-mix(in srgb,var(--stage-highlight) 16%,transparent);
+}

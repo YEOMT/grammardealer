@@ -1,3 +1,5 @@
+import {equippedRuneNode,runeFxBudget} from './runeFX.js';
+import {runeFxProfile} from './runeFxProfiles.js';
 import {scoreFeedback} from '../engine/scoreFeedback.js';
 import {comboFeel,meaningfulComboEvent,runeFeel} from '../engine/comboFeel.js';
 
@@ -16,10 +18,10 @@ export function createScoreEffects(root,display=()=>({})){
   begin(options){clear();seen.clear();settings=options;},
   score(event,count){
    if(seen.has(event.eventId))return;
-   seen.add(event.eventId);const feedback=scoreFeedback(event),meaningful=meaningfulComboEvent(event);const feel=comboFeel(count),weight=event.sourceType==='RUNE'?runeFeel(event.runeRarity??[...root.querySelectorAll('[data-rune-id]')].find(n=>n.dataset.runeId===event.sourceId)?.dataset.rarity,event.runeLevel):1;
+   seen.add(event.eventId);const feedback=scoreFeedback(event),meaningful=meaningfulComboEvent(event);const feel=comboFeel(count),weight=event.sourceType==='RUNE'?runeFeel(event.runeRarity??equippedRuneNode(root,event)?.dataset.rarity,event.runeLevel):1;
    const score=display().score??root.querySelector('[data-presentation="score"]'),label=display().label??root.querySelector('[data-presentation="label"]');
-   const rune=[...root.querySelectorAll('[data-rune-id]')].find(n=>n.dataset.runeId===event.sourceId),color=feedback.kind==='rune'?getComputedStyle(rune??root).getPropertyValue('--rune-color').trim()||feedback.color:feedback.color;
-   for(const n of [score,label])if(n){n.classList.remove('combo-static');n.dataset.feedback=feedback.kind;n.style.color=feedback.color;n.style.textShadow='';}
+   const rune=equippedRuneNode(root,event),color=feedback.kind==='rune'?(runeFxProfile(event.sourceId,event)?.color??getComputedStyle(rune??root).getPropertyValue('--rune-color').trim())||feedback.color:feedback.color;
+   for(const n of [score,label])if(n){n.classList.remove('combo-static');n.dataset.feedback=feedback.kind;n.style.color=color;n.style.textShadow='';}
    if(feedback.delta<=0){
     if(feedback.delta<0){animate(score,[{transform:'scale(1)'},{transform:feedback.kind==='defense'?'scale(.94)':'translateY(2px) scale(.93)',offset:.45},{transform:'scale(1)'}],{duration:350});}
     return;
@@ -35,8 +37,8 @@ export function createScoreEffects(root,display=()=>({})){
    });
    const summary=root.querySelector('[data-presentation="sentence-summary"]');if(hidden&&summary){summary.classList.add('evidence-static');summary.dataset.evidenceCount=String(hidden);}
    if(!meaningful||settings.effectsOff||settings.reducedMotion||!score)return;
-   const limit=window.innerWidth<940||matchMedia('(pointer: coarse)').matches?24:48,rect=score.getBoundingClientRect();
-   const available=Math.min(feel.particles,limit-particles.size);
+   const limit=runeFxBudget(root.ownerDocument),rect=score.getBoundingClientRect();
+   const available=Math.min(feel.particles,Math.max(0,limit-document.querySelectorAll('.combo-particle,.rune-fx-node').length));
    for(let i=0;i<available;i++){
     const n=pool.pop()??document.createElement('i');n.className='combo-particle';n.setAttribute('aria-hidden','true');n.style.left=`${rect.left+rect.width/2}px`;n.style.top=`${rect.top+rect.height/2}px`;
     // Deterministic geometry avoids touching either game or presentation RNG.
