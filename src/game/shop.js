@@ -1,3 +1,4 @@
+import {wordCardScore} from '../data/wordPolishPolicy.js';
 import {hasFinaleCampaign} from '../data/campaignFeatures.js';
 import {runeDropContext} from '../data/polish0101Runes.js';
 import {hasCorridorCampaign,hasWaterwaysCampaign,hasSkyCampaign,hasSnowCampaign,hasPolishCampaign} from '../data/campaignFeatures.js';
@@ -208,7 +209,7 @@ export function useShopService(run, shopId, serviceKind, { targetCardInstanceId 
   if(hasPolishCampaign(run)&&serviceKind==='POLISH')Object.assign(service,{cardDefId:card.cardDefId,beforeLevel,afterLevel:card.polishLevel});
   return { ok: true, message: serviceKind === 'POLISH' ? `카드를 연마 +${card.polishLevel}로 강화했습니다.` : '선택한 카드 한 장을 제거했습니다.',
     ...(serviceKind === 'POLISH' ? { rewardEffect: { kind: 'POLISH', cardInstanceId: card.instanceId, cardDefId: card.cardDefId,
-      beforeLevel, afterLevel: card.polishLevel,...(isOperation(card,run.version)?{cardKind:'OPERATION',beforeOperation:operationSpec(card.cardDefId,beforeLevel,'PERMANENT',run.version),afterOperation:operationSpec(card.cardDefId,card.polishLevel,'PERMANENT',run.version)}:{beforeScore:10+beforeLevel*5,afterScore:10+card.polishLevel*5}) } } : {}) };
+      beforeLevel, afterLevel: card.polishLevel,...(isOperation(card,run.version)?{cardKind:'OPERATION',beforeOperation:operationSpec(card.cardDefId,beforeLevel,'PERMANENT',run.version),afterOperation:operationSpec(card.cardDefId,card.polishLevel,'PERMANENT',run.version)}:{beforeScore:wordCardScore(cardDefinition(card,run.version).baseScore,beforeLevel,run.wordPolishPolicy),afterScore:wordCardScore(cardDefinition(card,run.version).baseScore,card.polishLevel,run.wordPolishPolicy)}) } } : {}) };
 }
 
 export function closeShop(run, shopId) {

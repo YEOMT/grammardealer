@@ -1,3 +1,7 @@
+## 0.18.1 · Score Heat & Combat Polish
+
+새 원정의 WORD 연마를 10→20→35→55로 강화하고 기존 원정은 옛 점수를 유지합니다. 첫 카드 줄 위의 점수·고점 발열, 실제 연마 성공/정산 반응, 모바일 좌우 행동 분리와 장착 룬 가시성을 정리했습니다. [실제 검사·전후 화면·저장/랭킹 한계](docs/SCORE_HEAT_COMBAT_POLISH_0.18.1_REPORT.md).
+
 ## 0.18.0 · Rune & Regional Identity
 
 지역1–11과 최종3페이즈 UI 팔레트, 원본 룬22종, 확정 이벤트 기반 문양·에너지·합성 효과음을 통합했습니다. v0.17.1 배치와 게임/저장 정책은 유지합니다. [실제 검사·캡처·한계](docs/RUNE_REGIONAL_IDENTITY_0.18.0_REPORT.md).

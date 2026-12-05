@@ -27,6 +27,15 @@ const ALLOWED_SPEEDS = [1, 1.5, 2];
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const safeCall = (view, name, ...args) => typeof view[name] === 'function' ? view[name](...args) : undefined;
 
+/** Legacy receipts remain untouched; visual polish comes from their committed physical-card snapshot. */
+export function polishPresentationEvent(event,resolution){
+  if(event.phase!=='CARD_BASE'||event.polishLevel!==undefined)return event;
+  const card=resolution?.cardScoringSnapshot?.find(c=>c.instanceId===event.sourceId);
+  const bonus=event.operand-card?.baseScore;
+  return card?.polishLevel>0&&Number.isSafeInteger(bonus)&&bonus>0
+    ?{...event,polishLevel:card.polishLevel,polishBonus:bonus}:event;
+}
+
 function validateResolution(resolution) {
   if (!resolution || typeof resolution !== 'object' || !Array.isArray(resolution.scoreTimeline)) throw new TypeError('AttackResolution with scoreTimeline required');
   for (const key of ['finalPower', 'enemyHpBefore', 'enemyHpAfter', 'actualHpLoss']) {
@@ -176,7 +185,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
   const runeEffects=createRuneEffects(root,{score:()=>overlay.number,audio});
   let current = null, settings = {}, animations = [],effectNodes=[],lungeAnimation=null,attackBody=null,attackLayer=null,visualSnapshot=null;
   const fallbacks=new Set();
-  let coreAnimations=[],viewportKey=null,viewportHost=null,errorTimer=null;
+  let coreAnimations=[],viewportKey=null,viewportHost=null,errorTimer=null,gatherPoint=null;
   const viewportSignature=()=>{const s=find(root,'sentence')?.getBoundingClientRect(),v=root.ownerDocument.defaultView?.visualViewport;return [s?.x,s?.y,s?.width,s?.height,v?.width,v?.height,v?.offsetLeft,v?.offsetTop].join('|');};
   const text = (name, value) => { overlay.text(name,value);const node = find(root, name); if (node) {node.textContent = String(value);if(name==='score')node.style.setProperty('--score-digits',String(String(value).length));} };
   const animate = (node, frames, duration, fill='none') => {
@@ -289,17 +298,20 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
   };
   const drawCharge=duration=>{
     mountAttack();if(!attackBody)return;
+    overlay.position();const nr=overlay.number?.getBoundingClientRect();
     const cards=[...attackBody.children],a=visualSnapshot.rect;
-    coreAnimations=cards.map((card,i)=>{const x=a.width/2-parseFloat(card.style.left)-parseFloat(card.style.width)/2+(i-(cards.length-1)/2)*3,y=a.height/2-parseFloat(card.style.top)-parseFloat(card.style.height)/2;
+    gatherPoint=nr?{x:nr.left+nr.width/2,y:nr.top+nr.height/2}:{x:a.left+a.width/2,y:a.top+a.height/2};
+    attackBody.style.transformOrigin=`${gatherPoint.x-a.left}px ${gatherPoint.y-a.top}px`;
+    coreAnimations=cards.map((card,i)=>{const x=gatherPoint.x-a.left-parseFloat(card.style.left)-parseFloat(card.style.width)/2+(i-(cards.length-1)/2)*3,y=gatherPoint.y-a.top-parseFloat(card.style.top)-parseFloat(card.style.height)/2;
       return animateCore(card,[{transform:'translate(0,0) scale(1)'},{transform:`translate(${x}px,${y}px) scale(.72) rotate(${(i%5-2)*3}deg)`}],duration,'forwards');});
   };
   const drawLunge=duration=>{
     mountAttack();const enemy=find(root,'enemy');if(!attackBody||!enemy||!visualSnapshot)return;
-    const a=visualSnapshot.rect,b=enemy.getBoundingClientRect(),point=monsterViewFor(enemy)?.impactPoint()??{x:b.left+b.width/2,y:b.top+b.height/2},x=point.x-a.left-a.width/2,y=point.y-a.top-a.height/2;
+    const a=visualSnapshot.rect,b=enemy.getBoundingClientRect(),point=monsterViewFor(enemy)?.impactPoint()??{x:b.left+b.width/2,y:b.top+b.height/2},x=point.x-(gatherPoint?.x??a.left+a.width/2),y=point.y-(gatherPoint?.y??a.top+a.height/2);
     lungeAnimation=animateCore(attackBody,[{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${x}px,${y}px) scale(.65)`,opacity:1}],duration,'forwards');
   };
   const adapter = {
-    setPaused(paused){scoreEffects.pause(paused);runeEffects.pause(paused);for(const a of animations){if(paused)a.pause();else a.play();}if(paused)audio?.stopAll?.();},
+    setPaused(paused){scoreEffects.pause(paused);runeEffects.pause(paused);overlay.pause(paused);for(const a of animations){if(paused)a.pause();else a.play();}if(paused)audio?.stopAll?.();},
     setLocked(locked) { root.dataset.presenting = String(locked); root.setAttribute('aria-busy', String(locked)); },
     begin(resolution, options) {
       current = resolution; settings = options;scoreEffects.begin(options);root.ownerDocument.addEventListener('atlas:viewport',resizeEffects);
@@ -309,6 +321,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       root.style.setProperty('--attack-intensity', String(options.intensity));
     },
     onScore(event, { step, intensity,combo=0 }) {
+      event=polishPresentationEvent(event,current);
       effectNodes.forEach(n=>n.remove());effectNodes=[];
       if(event.sourceId==='CLAUSE.RELATIVE')for(const r of current.analysis.relativeClauses??[]){
         const line=connect(root,r.antecedentHeadCardId,[r.cardIds[0]]);line?.querySelectorAll('path').forEach(p=>{p.setAttribute('stroke','#b8985d');p.setAttribute('stroke-width','1.5');});
@@ -333,7 +346,8 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
         if(event.sourceId==='PUNCTUATION.COMMA')root.querySelector('.comma-marker')?.classList.add('grammar-error');
         errorTimer=setTimeout(()=>root.querySelectorAll('.grammar-error').forEach(n=>n.classList.remove('grammar-error')),350);
       }
-      if(event.sourceType!=='RUNE')audio?.play?.(feedback.delta<0?(feedback.kind==='defense'?'blocked':'penalty'):event.phase==='CARD_BASE'?'card':'score', { step, intensity });
+      if(event.phase==='CARD_BASE'&&event.polishLevel>0&&event.polishBonus>0&&feedback.delta>0)audio?.playPolish?.({level:event.polishLevel,kind:'card'});
+      else if(event.sourceType!=='RUNE')audio?.play?.(feedback.delta<0?(feedback.kind==='defense'?'blocked':'penalty'):event.phase==='CARD_BASE'?'card':'score', { step, intensity });
     },
     highlight(cardIds, roles = [], argumentsByNode=[]) {
       for (const id of cardIds) {

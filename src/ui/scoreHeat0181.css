@@ -1,0 +1,23 @@
+/* Presentation only: no reserved score row, card metrics or game layout changes. */
+.score-overlay{width:0;height:0;translate:none;--heat-neon:#e9b857;--heat-duration:800ms}
+.score-overlay-number{top:0;translate:-50% -100%;font-weight:900;line-height:1.08;paint-order:stroke fill;-webkit-text-stroke:2.5px #091322;color:var(--heat-color)!important;text-shadow:0 2px 1px #07121e,0 0 var(--heat-glow) var(--heat-neon)!important;transform-origin:center bottom;filter:none}
+.score-overlay-label{top:3px;width:max-content;max-width:var(--heat-label-max,520px);padding:3px 9px;background:#10232699;border:1px solid #c3d6ce30;border-radius:8px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-wrap:pretty;color:#fff4dc;box-shadow:0 2px 5px #0003;transform-origin:center top}
+.score-overlay-label:empty{display:none}
+.score-overlay:before,.score-overlay:after{top:0;translate:-50% -100%;width:calc(var(--heat-number-width,80px) + 22px);height:calc(var(--heat-number-height,48px) + 10px);border-radius:40%;pointer-events:none}
+.score-overlay:before{background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--heat-neon) 24%,transparent),transparent 68%);box-shadow:none!important;filter:none;animation-duration:var(--heat-duration)!important;opacity:.3}
+.score-overlay:after{background:radial-gradient(ellipse at 15% 100%,var(--heat-neon),transparent 33%),radial-gradient(ellipse at 48% 105%,#ffe99a,transparent 37%),radial-gradient(ellipse at 84% 100%,var(--heat-neon),transparent 30%);clip-path:polygon(0 100%,5% 80%,12% 89%,17% 39%,27% 82%,32% 62%,39% 90%,47% 20%,57% 78%,63% 54%,70% 87%,80% 30%,88% 77%,96% 57%,100% 100%);filter:blur(.8px)!important;opacity:0!important;animation:none!important}
+.score-overlay[data-flame=true]:after{opacity:.7!important;animation:score-heat0181-flame var(--heat-duration) ease-in-out infinite alternate!important}
+.score-overlay[data-white-hot=true]:after{opacity:.9!important}
+.score-overlay[data-static=true]:before,.score-overlay[data-static=true]:after{display:none!important}
+.score-overlay[data-paused=true]:before,.score-overlay[data-paused=true]:after{animation-play-state:paused!important}
+.score-overlay[data-feedback=grammar-loss] .score-overlay-label{color:#ffb190!important;border-color:#eb785a;background:#3b211eaa}
+.score-overlay[data-feedback=defense] .score-overlay-label{color:#d3e8f5!important;border-color:#8fa8bd;background:#233344aa}
+.score-overlay[data-feedback=grammar-loss] .score-overlay-number{color:var(--heat-color)!important}
+.score-overlay[data-feedback=defense] .score-overlay-number{color:var(--heat-color)!important}
+.score-heat-ember{width:3px;height:5px;border-radius:45% 45% 30% 30%;box-shadow:0 0 4px currentColor;z-index:901}
+@keyframes score-heat0181-flame{from{scale:1 .85;opacity:.55}to{scale:1.03 1.08;opacity:.85}}
+html[data-portable=true] .score-overlay-number{-webkit-text-stroke:2px #091322}
+html[data-handheld=true] .score-overlay{--heat-base:32px}
+html[data-handheld=true] .score-overlay-label{font-size:11px;padding:2px 7px;border-radius:6px}
+html[data-handheld=true] .score-overlay:after{filter:none!important}
+@media(prefers-reduced-motion:reduce){.score-overlay:before,.score-overlay:after{display:none!important}}

@@ -4,6 +4,7 @@ export const LEARNING_VERSION='0.5.0';
 export function learningRecord(r){
  const a=r.analysis;
  return {version:['0.6.0','0.6.1','0.7.0','0.8.0','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(a.grammarVersion)?a.grammarVersion:LEARNING_VERSION,recordId:r.attackId,sentenceSnapshot:structuredClone(r.sentenceSnapshot),
+  ...(r.wordPolishPolicy?{scorePolicyVersion:r.versions.balance}:{}),
   ...(['0.7.0','0.8.0','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(a.grammarVersion)?{formUses:structuredClone(a.formUses??[])}:{}),
   ...(['0.8.0','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(a.grammarVersion)?{relativeClauses:structuredClone(a.relativeClauses??[]),questionClauses:structuredClone(a.questionClauses??[]),embeddedQuestions:structuredClone(a.embeddedQuestions??[])}:{}),
   ...(a.grammarPatchVersion?{grammarPatchVersion:a.grammarPatchVersion,lexicalUses:structuredClone((a.resolvedTokenRoles??[]).filter(r=>r.selectedPos))}:{}),

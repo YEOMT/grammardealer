@@ -1,3 +1,4 @@
+import {validateWordPolishPolicy} from '../data/wordPolishPolicy.js';
 import {validateClauseThreadsRun} from './clauseThreadsState.js';
 import {validateCommaTool} from './commaTool.js';
 import {validateFinaleRun} from './finaleState.js';
@@ -69,6 +70,7 @@ export function assertRunInvariants(run, registry) {
     assert(card.specialEffectId === null || card.specialEffectId === undefined, 'unsupported special card effect');
     if (registry) assert(Boolean(cardDefinition(card,run.version)), 'unknown card definition');
   }
+  validateWordPolishPolicy(run);
   validateFinaleRun(run,{verifyWitnesses:false});
   validateClauseThreadsRun(run);validateCommaTool(run);validateTemporaryCards(run);validateLibraryTurnEnds(run);validateForesightRun(run);
   if (run.combat) {assertCombatInvariants(run.activeCardIds, run.combat, run.cardInstances);assertCardTypes(run);validateOperationHistory(run);validateTurnHandSeal(run);}

@@ -1,0 +1,11 @@
+/* Short receipt using the existing card renderer, never a new card frame. */
+.polish-feedback.polish-success{position:fixed;z-index:16000;display:flex;align-items:center;gap:16px;margin:0;padding:10px 14px;transform:translateX(-50%);pointer-events:none;background:var(--stage-modal-surface,#18352ce8);border:1px solid var(--stage-edge,#b9ce83);box-shadow:0 5px 20px #0005;text-align:left;width:max-content}
+.polish-success .word-card{--card-w:100px;width:100px;flex:0 0 100px;pointer-events:none}
+.polish-success .word-card .card-body{min-height:96px;padding:6px;cursor:default}
+.polish-success .card-word{margin:5px 0;white-space:nowrap}
+.polish-success-text{display:grid;gap:7px;max-width:240px}
+.polish-success-score{font-size:22px;color:#ffe4a4;font-weight:750;font-variant-numeric:tabular-nums}
+.polish-success-text small{opacity:.8}
+.polish-success-spark{position:absolute;left:64px;top:50%;width:4px;height:4px;background:#ffe8a4;border-radius:1px;pointer-events:none}
+.polish-success[data-level="3"] .polish-success-score{text-shadow:0 0 7px #e7ad4766}
+@media(max-height:450px){.polish-feedback.polish-success{padding:6px 10px;gap:10px}.polish-success .word-card{--card-w:86px;width:86px;flex-basis:86px}.polish-success .word-card .card-body{min-height:80px}.polish-success-text{max-width:210px}.polish-success-score{font-size:19px}}

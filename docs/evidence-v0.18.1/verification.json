@@ -1,0 +1,893 @@
+{
+  "heat": {
+    "status": "PASS",
+    "checks": 7,
+    "attacks": [
+      {
+        "level": 1,
+        "result": {
+          "status": "FINISHED",
+          "reason": null,
+          "attackId": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1",
+          "plannedDuration": 6420,
+          "watchdogMs": 8667
+        },
+        "events": [
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.0",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 20,
+            "expected": 20,
+            "polishLevel": 1,
+            "polishBonus": 10,
+            "operand": 20,
+            "particles": 1
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.1",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 40,
+            "expected": 40,
+            "polishLevel": 1,
+            "polishBonus": 10,
+            "operand": 20,
+            "particles": 2
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.2",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 60,
+            "expected": 60,
+            "polishLevel": 1,
+            "polishBonus": 10,
+            "operand": 20,
+            "particles": 3
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.3",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 80,
+            "expected": 80,
+            "polishLevel": 1,
+            "polishBonus": 10,
+            "operand": 20,
+            "particles": 3
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.4",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 100,
+            "expected": 100,
+            "polishLevel": 1,
+            "polishBonus": 10,
+            "operand": 20,
+            "particles": 3
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.5",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 120,
+            "expected": 120,
+            "polishLevel": 1,
+            "polishBonus": 10,
+            "operand": 20,
+            "particles": 2
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.6",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 140,
+            "expected": 140,
+            "polishLevel": 1,
+            "polishBonus": 10,
+            "operand": 20,
+            "particles": 3
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.7",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 160,
+            "expected": 160,
+            "polishLevel": 1,
+            "polishBonus": 10,
+            "operand": 20,
+            "particles": 3
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.8",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 180,
+            "expected": 180,
+            "polishLevel": 1,
+            "polishBonus": 10,
+            "operand": 20,
+            "particles": 3
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.9",
+            "phase": "COMPLETE_BONUS",
+            "sourceType": "GRAMMAR",
+            "after": 210,
+            "expected": 210,
+            "operand": 30,
+            "particles": 2
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.10",
+            "phase": "MAIN_FRAME",
+            "sourceType": "GRAMMAR",
+            "after": 378,
+            "expected": 378,
+            "operand": {
+              "num": 9,
+              "den": 5
+            },
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.11",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 831,
+            "expected": 831,
+            "operand": {
+              "num": 11,
+              "den": 5
+            },
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.12",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 836,
+            "expected": 836,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.13",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 841,
+            "expected": 841,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.14",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 846,
+            "expected": 846,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.15",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 851,
+            "expected": 851,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.16",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 856,
+            "expected": 856,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.17",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 861,
+            "expected": 861,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.18",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 866,
+            "expected": 866,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.19",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 871,
+            "expected": 871,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.20",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 876,
+            "expected": 876,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.21",
+            "phase": "REGION",
+            "sourceType": "STAGE",
+            "after": 1095,
+            "expected": 1095,
+            "operand": {
+              "num": 5,
+              "den": 4
+            },
+            "particles": 0
+          },
+          {
+            "id": "run.670d3314-1d58-465e-8c19-1159ddc8bf3c:battle.1:attack.1:score.22",
+            "phase": "FINAL_POWER",
+            "sourceType": "SYSTEM",
+            "after": 1095,
+            "expected": 1095,
+            "operand": 1095,
+            "particles": 0
+          }
+        ],
+        "impacts": 1,
+        "duplicate": true,
+        "frameCount": 338,
+        "allRegionsStable": true,
+        "maxEffects": 48,
+        "phases": [
+          "",
+          "CHARGE",
+          "IMPACT",
+          "LUNGE",
+          "RECOIL"
+        ]
+      },
+      {
+        "level": 3,
+        "result": {
+          "status": "FINISHED",
+          "reason": null,
+          "attackId": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1",
+          "plannedDuration": 6420,
+          "watchdogMs": 8667
+        },
+        "events": [
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.0",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 55,
+            "expected": 55,
+            "polishLevel": 3,
+            "polishBonus": 45,
+            "operand": 55,
+            "particles": 3
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.1",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 110,
+            "expected": 110,
+            "polishLevel": 3,
+            "polishBonus": 45,
+            "operand": 55,
+            "particles": 6
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.2",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 165,
+            "expected": 165,
+            "polishLevel": 3,
+            "polishBonus": 45,
+            "operand": 55,
+            "particles": 9
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.3",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 220,
+            "expected": 220,
+            "polishLevel": 3,
+            "polishBonus": 45,
+            "operand": 55,
+            "particles": 6
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.4",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 275,
+            "expected": 275,
+            "polishLevel": 3,
+            "polishBonus": 45,
+            "operand": 55,
+            "particles": 9
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.5",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 330,
+            "expected": 330,
+            "polishLevel": 3,
+            "polishBonus": 45,
+            "operand": 55,
+            "particles": 9
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.6",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 385,
+            "expected": 385,
+            "polishLevel": 3,
+            "polishBonus": 45,
+            "operand": 55,
+            "particles": 9
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.7",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 440,
+            "expected": 440,
+            "polishLevel": 3,
+            "polishBonus": 45,
+            "operand": 55,
+            "particles": 9
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.8",
+            "phase": "CARD_BASE",
+            "sourceType": "CARD",
+            "after": 495,
+            "expected": 495,
+            "polishLevel": 3,
+            "polishBonus": 45,
+            "operand": 55,
+            "particles": 9
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.9",
+            "phase": "COMPLETE_BONUS",
+            "sourceType": "GRAMMAR",
+            "after": 525,
+            "expected": 525,
+            "operand": 30,
+            "particles": 6
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.10",
+            "phase": "MAIN_FRAME",
+            "sourceType": "GRAMMAR",
+            "after": 945,
+            "expected": 945,
+            "operand": {
+              "num": 9,
+              "den": 5
+            },
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.11",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2079,
+            "expected": 2079,
+            "operand": {
+              "num": 11,
+              "den": 5
+            },
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.12",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2084,
+            "expected": 2084,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.13",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2089,
+            "expected": 2089,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.14",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2094,
+            "expected": 2094,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.15",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2099,
+            "expected": 2099,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.16",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2104,
+            "expected": 2104,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.17",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2109,
+            "expected": 2109,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.18",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2114,
+            "expected": 2114,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.19",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2119,
+            "expected": 2119,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.20",
+            "phase": "RUNES",
+            "sourceType": "RUNE",
+            "after": 2124,
+            "expected": 2124,
+            "operand": 5,
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.21",
+            "phase": "REGION",
+            "sourceType": "STAGE",
+            "after": 2655,
+            "expected": 2655,
+            "operand": {
+              "num": 5,
+              "den": 4
+            },
+            "particles": 0
+          },
+          {
+            "id": "run.21960b88-4fc3-44a7-a20c-9072b87c0da3:battle.1:attack.1:score.22",
+            "phase": "FINAL_POWER",
+            "sourceType": "SYSTEM",
+            "after": 2655,
+            "expected": 2655,
+            "operand": 2655,
+            "particles": 0
+          }
+        ],
+        "impacts": 1,
+        "duplicate": true,
+        "frameCount": 371,
+        "allRegionsStable": true,
+        "maxEffects": 29,
+        "phases": [
+          "",
+          "CHARGE",
+          "IMPACT",
+          "LUNGE",
+          "RECOIL"
+        ]
+      }
+    ]
+  },
+  "polish": {
+    "scope": "Designated shop and physical copy, real SHOP_SERVICE, presentation only",
+    "checks": [
+      {
+        "modern": false,
+        "level": 0,
+        "from": 10,
+        "to": 15,
+        "gold": 92,
+        "duplicateCue": 0,
+        "failedCue": 0,
+        "viewportCleanup": true
+      },
+      {
+        "modern": false,
+        "level": 1,
+        "from": 15,
+        "to": 20,
+        "gold": 92,
+        "duplicateCue": 0,
+        "failedCue": 0,
+        "viewportCleanup": true
+      },
+      {
+        "modern": false,
+        "level": 2,
+        "from": 20,
+        "to": 25,
+        "gold": 92,
+        "duplicateCue": 0,
+        "failedCue": 0,
+        "viewportCleanup": true
+      },
+      {
+        "modern": true,
+        "level": 0,
+        "from": 10,
+        "to": 20,
+        "gold": 92,
+        "duplicateCue": 0,
+        "failedCue": 0,
+        "viewportCleanup": true
+      },
+      {
+        "modern": true,
+        "level": 1,
+        "from": 20,
+        "to": 35,
+        "gold": 92,
+        "duplicateCue": 0,
+        "failedCue": 0,
+        "viewportCleanup": true
+      },
+      {
+        "modern": true,
+        "level": 2,
+        "from": 35,
+        "to": 55,
+        "gold": 92,
+        "duplicateCue": 0,
+        "failedCue": 0,
+        "viewportCleanup": true
+      }
+    ],
+    "errors": [],
+    "notRun": [
+      "Physical devices",
+      "Human listening"
+    ],
+    "status": "PASS"
+  },
+  "bodyStatus": "PASS",
+  "rankingRequests": [],
+  "notRun": [
+    "Physical iOS/Android touch/audio/install",
+    "Human sound assessment",
+    "Natural 50-battle run",
+    "Ranking season separation"
+  ],
+  "commands": [
+    {
+      "id": "boss-fx",
+      "command": [
+        "node",
+        "tests/rune-identity-boss-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:54:14.166937+00:00",
+      "finishedAt": "2026-12-05T07:54:21.317486+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/boss-fx/command.log",
+      "logSha256": "c3aa7f210b10c3f8b4f0717e881f5633c36f4ce3a615b8711d82fe263f565b8a"
+    },
+    {
+      "id": "boss-fx-final",
+      "command": [
+        "node",
+        "tests/rune-identity-boss-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T08:04:27.090482+00:00",
+      "finishedAt": "2026-12-05T08:04:33.155684+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/boss-fx-final/command.log",
+      "logSha256": "c124d527a8b77eb613f0bb9c0bd4fdab2812ed1c3fd217077dd06f43dd6355d5"
+    },
+    {
+      "id": "build",
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "startedAt": "2026-12-05T08:00:14.733389+00:00",
+      "finishedAt": "2026-12-05T08:00:22.757581+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/build/command.log",
+      "logSha256": "10a252fe5a45e951d3b316cc79b71075a4e50f3150ee0a34982b0f2267a661ca"
+    },
+    {
+      "id": "heat-first",
+      "command": [
+        "node",
+        "tests/score-heat0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:48:02.149501+00:00",
+      "finishedAt": "2026-12-05T07:48:32.286414+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/heat-first/command.log",
+      "logSha256": "f868b4ec4d281c2daf3455893586b089b504218dd879af413c7cae417251a6ea"
+    },
+    {
+      "id": "layout-before",
+      "command": [
+        "node",
+        "tests/v0171-battle-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T06:14:23.031934+00:00",
+      "finishedAt": "2026-12-05T06:14:38.958387+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/layout-before/command.log",
+      "logSha256": "3b71aae6d76c21107b71df7b0b0c401da8375465af30bb246ac26d04d571667d"
+    },
+    {
+      "id": "layout-detail-fifth",
+      "command": [
+        "node",
+        "tests/combat-polish0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:55:55.466248+00:00",
+      "finishedAt": "2026-12-05T07:56:19.494153+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/layout-detail-fifth/command.log",
+      "logSha256": "41ff2abe67e8adcdc4e59359e31a6f946eebffe461c3cbad66e927389cbe38bd"
+    },
+    {
+      "id": "layout-detail-final",
+      "command": [
+        "node",
+        "tests/combat-polish0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:58:45.306861+00:00",
+      "finishedAt": "2026-12-05T07:59:12.514199+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/layout-detail-final/command.log",
+      "logSha256": "41ff2abe67e8adcdc4e59359e31a6f946eebffe461c3cbad66e927389cbe38bd"
+    },
+    {
+      "id": "layout-detail-fourth",
+      "command": [
+        "node",
+        "tests/combat-polish0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:54:56.889933+00:00",
+      "finishedAt": "2026-12-05T07:55:08.643498+00:00",
+      "exitCode": 1,
+      "status": "FAIL",
+      "log": ".local-validation/v0181/layout-detail-fourth/command.log",
+      "logSha256": "4a68ba3dfed0cb240bf8f02f7d24f86769228b6967fb818bfce48ce825c3dfcd"
+    },
+    {
+      "id": "layout-detail-second",
+      "command": [
+        "node",
+        "tests/combat-polish0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:52:55.802326+00:00",
+      "finishedAt": "2026-12-05T07:53:09.577428+00:00",
+      "exitCode": 1,
+      "status": "FAIL",
+      "log": ".local-validation/v0181/layout-detail-second/command.log",
+      "logSha256": "a8c7a444520c8505a3b65e4a780a624d61d36714f7d84fdaae0cfb31f125f894"
+    },
+    {
+      "id": "layout-detail-third",
+      "command": [
+        "node",
+        "tests/combat-polish0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:53:50.821286+00:00",
+      "finishedAt": "2026-12-05T07:54:02.917969+00:00",
+      "exitCode": 1,
+      "status": "FAIL",
+      "log": ".local-validation/v0181/layout-detail-third/command.log",
+      "logSha256": "4fa34eac69adddad1533bda7b1bd8fdf8cb19c690058aade31b642b0e9354d00"
+    },
+    {
+      "id": "layout-details",
+      "command": [
+        "node",
+        "tests/combat-polish0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:51:44.837022+00:00",
+      "finishedAt": "2026-12-05T07:51:58.721039+00:00",
+      "exitCode": 1,
+      "status": "FAIL",
+      "log": ".local-validation/v0181/layout-details/command.log",
+      "logSha256": "f71deef89ad9bca40db749fd5083613ca7a9ed61603c83bf34289b229d94f7e5"
+    },
+    {
+      "id": "layout-final",
+      "command": [
+        "node",
+        "tests/v0171-battle-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:49:21.305829+00:00",
+      "finishedAt": "2026-12-05T07:49:47.032648+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/layout-final/command.log",
+      "logSha256": "03de86fb66221918ad19df8b75e54a40fed424882c37a7645f1ae31110713bef"
+    },
+    {
+      "id": "layout-verified",
+      "command": [
+        "node",
+        "tests/v0171-battle-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T08:00:03.854151+00:00",
+      "finishedAt": "2026-12-05T08:00:31.155255+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/layout-verified/command.log",
+      "logSha256": "03de86fb66221918ad19df8b75e54a40fed424882c37a7645f1ae31110713bef"
+    },
+    {
+      "id": "learning",
+      "command": [
+        "node",
+        "tests/learning012-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:56:10.555456+00:00",
+      "finishedAt": "2026-12-05T07:56:36.591556+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/learning/command.log",
+      "logSha256": "fd185a06fedfc9a242b64aa86f34195e47ae982a38e11ddf57261337000fbeb3"
+    },
+    {
+      "id": "npm-test",
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "startedAt": "2026-12-05T07:48:24.806788+00:00",
+      "finishedAt": "2026-12-05T07:52:04.417324+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/npm-test/command.log",
+      "logSha256": "6a7a5602412dee51f0e3f055ff10abff79f6c70f7f3dba2ed06065eb6f6a8b2b"
+    },
+    {
+      "id": "npm-test-final",
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "startedAt": "2026-12-05T07:57:35.367625+00:00",
+      "finishedAt": "2026-12-05T07:59:29.042977+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/npm-test-final/command.log",
+      "logSha256": "54d18a29d62c2cda2c36fe12c4b0c6444f01c88ec7f9fec416b756a193093108"
+    },
+    {
+      "id": "polish-first",
+      "command": [
+        "node",
+        "tests/polish-feedback0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T06:20:32.868605+00:00",
+      "finishedAt": "2026-12-05T06:21:05.288871+00:00",
+      "exitCode": 1,
+      "status": "FAIL",
+      "log": ".local-validation/v0181/polish-first/command.log",
+      "logSha256": "b12bce36e228db856dd1e2a01d650dc7652083ae092b784a5082867d9148ca10"
+    },
+    {
+      "id": "polish-second",
+      "command": [
+        "node",
+        "tests/polish-feedback0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T06:23:55.357764+00:00",
+      "finishedAt": "2026-12-05T06:24:03.085912+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/polish-second/command.log",
+      "logSha256": "99d9811e2292c053666138a733f65cdd7c7338f4378c73808bf14f656721038e"
+    },
+    {
+      "id": "production",
+      "command": [
+        "node",
+        "tests/v0171-production-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T08:00:57.218515+00:00",
+      "finishedAt": "2026-12-05T08:01:10.189220+00:00",
+      "exitCode": 1,
+      "status": "FAIL",
+      "log": ".local-validation/v0181/production/command.log",
+      "logSha256": "e63b87aa1c23e19aefbc857e9d181e8f8a0d2baba1d9e475557fdc3aa451db7e"
+    },
+    {
+      "id": "production-final",
+      "command": [
+        "node",
+        "tests/v0171-production-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T08:03:45.704626+00:00",
+      "finishedAt": "2026-12-05T08:03:51.041729+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/production-final/command.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "tutorial",
+      "command": [
+        "node",
+        "tests/immersive-tutorial017-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T07:52:19.142424+00:00",
+      "finishedAt": "2026-12-05T07:53:17.070416+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/tutorial/command.log",
+      "logSha256": "86a1a62b997dc5bdb5ea69c4e10cdbcd652f0ea4258f0f9985beb1e99c038e2f"
+    },
+    {
+      "id": "validate-data",
+      "command": [
+        "npm.cmd",
+        "run",
+        "validate:data"
+      ],
+      "startedAt": "2026-12-05T07:57:18.581675+00:00",
+      "finishedAt": "2026-12-05T07:57:20.675048+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0181/validate-data/command.log",
+      "logSha256": "42fce77d8ebf7e262781967cdca7888e8dfb31f545fe79b8029726a484f8484b"
+    }
+  ]
+}

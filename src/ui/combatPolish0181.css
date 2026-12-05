@@ -1,0 +1,157 @@
+/* Presentation geometry only; v0.17.1 card boxes and measured word type stay intact. */
+.responsive-battle .mobile-attack-rail { display: none; }
+html[data-portable] .responsive-battle .rune-slot .rune-order-toggle {
+  width: 44px; min-width: 44px; flex-basis: 44px; gap: 2px;
+}
+.responsive-battle .rune-order-toggle .rune-art {
+  position: static; translate: none; order: 2;
+}
+.responsive-battle .rune-toggle-number {
+  position: static; flex: 0 0 10px; order: 1;
+  padding: 0; background: none; font-variant-numeric: tabular-nums;
+}
+html[data-handheld=false] .responsive-battle .resource-row {
+  justify-content: flex-start; gap: 6px;
+}
+html[data-handheld=false] .responsive-battle .resource-row > span { min-width: 2em; }
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle :is(.enemy-info,.enemy-tactics) {
+  padding: 8px 12px;
+}
+html[data-handheld=false] .responsive-battle .enemy-info h2 { margin-block: 2px 4px; }
+html[data-handheld=false] .responsive-battle .battle-target-guide { gap: 2px; }
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .enemy-tactics {
+  width: 250px; max-width: 100%;
+}
+html[data-handheld=false][data-portable] body[data-stage-theme] .responsive-battle .enemy-info {
+  width: 270px; max-width: 100%;
+}
+html[data-handheld=false] .responsive-battle .battle-target-guide {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 10px;
+  align-items: center;
+}
+html[data-handheld=false] .responsive-battle .battle-target-guide > strong {
+  grid-column: 1; font-size: 11px; color: var(--stage-muted);
+}
+html[data-handheld=false] .responsive-battle .battle-target-guide > .region-bonus {
+  grid-column: 1; font-size: 13px; line-height: 1.3;
+}
+html[data-handheld=false] .responsive-battle .battle-target-guide > button {
+  grid-column: 2; grid-row: 1 / 3; min-height: 30px;
+  padding: 4px 6px; border: 1px solid var(--battle-edge); border-radius: 5px;
+}
+/* The discard action owns the header strip; piles and page arrows own the card row. */
+html[data-handheld=false] .responsive-battle .exchange-row {
+  top: 0; right: 0; transform: none; width: 132px; height: 30px;
+}
+html[data-handheld=false] body[data-stage-theme] .responsive-battle #discard-selected {
+  width: 132px; min-height: 28px; height: 28px; padding: 3px 6px; white-space: nowrap;
+}
+html[data-handheld=false] .responsive-battle .card-pager { margin-right: 140px; }
+html[data-portable=true][data-handheld=false] body[data-stage-theme] .responsive-battle .rune-panel { padding: 4px; }
+html[data-portable=true][data-handheld=false] .responsive-battle .rune-slot { padding-inline: 2px; }
+html[data-portable=true][data-handheld=false] .responsive-battle .rune-slot .rune-order-toggle {
+  width: 38px; min-width: 38px; flex-basis: 38px;
+}
+html[data-portable=true][data-handheld=false] .responsive-battle .rune-slot-head { gap: 2px; }
+html[data-handheld=false] .responsive-battle .rune-info { min-width: 0; flex: 1; }
+html[data-portable=true][data-handheld=false] .responsive-battle .rune-info {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px;
+  padding: 0; line-height: 12px;
+}
+html[data-portable=true][data-handheld=false] .responsive-battle .rune-name { font-size: 10px; white-space: nowrap; }
+html[data-portable=true][data-handheld=false] .responsive-battle .rune-level { font-size: 9px; white-space: nowrap; }
+html[data-portable=true][data-handheld=false] .responsive-battle .rune-seal-label {
+  position: static; padding: 0 2px; margin: 0; font-size: 9px; line-height: 10px;
+}
+@media(max-width:1100px) {
+  /* Narrow tablets keep every equipped row. Full effects remain in the existing rune detail. */
+  html[data-portable=true][data-handheld=false] .responsive-battle .rune-effect { display: none; }
+  html[data-portable=true][data-handheld=false] .responsive-battle .rune-name { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Phone: prepare and attack remain distinct live buttons on opposite sides.
+   All four equipped runes fit the reserved rows; the board keeps its 8/6-column
+   sizing and its own scroll, without adding a screen-height or card-size floor. */
+html[data-handheld=true] body[data-stage-theme] .game-shell.responsive-battle {
+  --mobile-action-rail: 44px;
+  --mobile-middle: clamp(109px,calc(var(--viewport-height) - 203px),138px);
+  --hand-height: 91px;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .hand-section { grid-template-rows: 14px var(--hand-card-height); }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .card-pager { height: 14px; line-height: 14px; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .combat-middle {
+  grid-template-columns: minmax(0,1fr) 130px 44px; gap: 3px;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .sentence-area { gap: 3px; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle #clear-sentence { display: none; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .combat-actions {
+  grid-template-rows: minmax(0,1fr); gap: 0;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .prepare-button {
+  white-space: normal; word-break: keep-all; padding-inline: 4px;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-attack-rail {
+  display: flex; min-width: 0; min-height: 0; grid-column: 3;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-attack-rail .attack-button {
+  width: 100%; min-width: 0; height: 100%; min-height: 0;
+  padding: 4px; font-size: 15px; line-height: 1.2; border-radius: 8px;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-panel {
+  display: grid; grid-template-columns: minmax(0,1fr);
+  grid-template-rows: 16px repeat(var(--rune-slots,4),minmax(0,1fr));
+  align-content: stretch; grid-column: 2; padding: 2px; gap: 1px;
+  overflow: visible; position: relative;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-panel::after { display: none; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-title {
+  height: 16px; min-height: 0; margin: 0; gap: 3px; font-size: 10px; line-height: 14px;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-help {
+  height: 15px; min-height: 15px; width: 15px; min-width: 15px; padding: 0; font-size: 10px;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-panel .rune-slot {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+  min-height: 0; height: auto; padding: 0 2px; gap: 0;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot-head {
+  display: flex; min-height: 0; align-items: center; gap: 2px;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot .rune-order-toggle {
+  width: 33px; min-width: 33px; flex-basis: 33px;
+  height: 22px; min-height: 22px; gap: 1px;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-art-panel { --rune-art-size: 22px; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-toggle-number { flex-basis: 9px; font-size: 9px; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-info {
+  display: flex; flex-wrap: wrap; align-content: center; align-items: center;
+  min-width: 0; min-height: 22px; height: 100%; padding: 0; gap: 0 2px;
+  text-align: left; font-size: 10px; line-height: 11px;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-name { white-space: nowrap; font-size: 10px; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-level { display: inline; font-size: 9px; line-height: 10px; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-seal-label {
+  position: static; margin: 0; padding: 0 2px;
+  font-size: 8px; line-height: 10px; background: var(--panel); color: #cfdded;
+}
+/* User-opened ordering floats toward the board, not over the other rune rows.
+   Arrow buttons and drag handle remain the existing controller-backed controls. */
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot.rune-order-open .rune-order-controls {
+  display: flex; position: absolute; inset: 0 calc(100% + 3px) auto auto;
+  z-index: 20; width: 112px; height: 38px; margin: 0; padding: 3px; gap: 3px;
+  border: 1px solid var(--stage-accent); border-radius: 6px; background: var(--panel);
+  box-shadow: 0 4px 10px #0009;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot:nth-last-child(-n+2).rune-order-open .rune-order-controls { top: auto; bottom: 0; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-order-controls button {
+  width: 32px; min-width: 32px; height: 30px; min-height: 30px; padding: 0; grid-column: auto;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot.empty { font-size: 9px; opacity: .65; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle :is(.enemy-info,.enemy-tactics) {
+  padding: 4px 6px!important;
+}
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-tactics { max-width: 250px; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-info { max-width: 230px; }
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-resources > div { justify-content: flex-start; gap: 5px; }
+
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .rune-help::before { width: 12px; height: 12px; left: 1px; top: 1px; }
