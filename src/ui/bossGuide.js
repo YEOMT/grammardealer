@@ -10,7 +10,7 @@ export function updateBossStatus(host,enemy,options={}){
  const model=describeBoss(enemy,options);
  if(!model){statusContexts.delete(host);host.replaceChildren();host.hidden=true;return null;}
  statusContexts.set(host,{enemy,options});
- host.hidden=false;host.dataset.bossMechanic=model.mechanicId;
+ host.hidden=!model.statusLines.length;host.dataset.bossMechanic=model.mechanicId;
  host.replaceChildren(...model.statusLines.map(text=>el('span',{class:'boss-status-line',text})));
  return model;
 }
@@ -35,7 +35,7 @@ function content(model){
  const mechanism=s=>el('section',{class:'boss-guide-mechanism'},el('h3',{text:s.title}),...s.paragraphs.map(text=>el('p',{text})));
  return el('section',{class:'boss-guide',dataset:{bossMechanic:model.mechanicId,preview:String(model.preview)}},
   ...model.sections.slice(0,2).map(mechanism),
-  el('section',{class:'boss-guide-current'},el('h3',{text:model.preview?'전투 안내':'현재 상태·과제'}),...model.statusLines.map(text=>el('p',{text}))),
+  model.statusLines.length&&el('section',{class:'boss-guide-current'},el('h3',{text:'현재 상태·과제'}),...model.statusLines.map(text=>el('p',{text}))),
   model.examples.length&&el('section',{class:'boss-guide-examples'},...model.examples.map(e=>el('div',{class:'boss-guide-example'},el('strong',{text:e.label}),el('p',{class:'boss-guide-pattern',text:e.pattern}),e.text&&el('blockquote',{text:e.text})))),
   ...model.sections.slice(2).map(mechanism),
   model.cautions.length&&el('section',{class:'boss-guide-cautions'},...model.cautions.map(text=>el('p',{text}))));

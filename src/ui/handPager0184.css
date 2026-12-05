@@ -1,0 +1,17 @@
+/* Pager controls share the title strip; only physical cards occupy the row. */
+html[data-portable] body[data-stage-theme] .responsive-battle .hand-page-row { display:block; }
+html[data-portable] body[data-stage-theme] .responsive-battle .card-pager { display:flex; align-items:center; gap:5px; margin-left:0; }
+html[data-portable] body[data-stage-theme] .responsive-battle .card-pager > span { display:flex; align-items:center; gap:8px; }
+html[data-portable] body[data-stage-theme] .responsive-battle .card-pager > button { flex:none; width:28px; min-width:28px; height:28px; min-height:28px; padding:0; font-size:22px; line-height:1; touch-action:none; }
+html[data-handheld=false] body[data-stage-theme] .responsive-battle .hand-cards { width:100%; }
+/* Keep portrait's six-card geometry and footer touch policy unchanged. */
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .game-shell.responsive-battle { --hand-height:101px; }
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle .hand-section { grid-template-rows:24px var(--hand-card-height); }
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle .hand-section { grid-template-columns:48px minmax(0,1fr) 48px; column-gap:4px; }
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle .card-pager { height:24px; line-height:24px; margin:0 112px 0 0; gap:3px; }
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle .card-pager > button { width:25px; min-width:25px; height:24px; min-height:24px; font-size:20px; }
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle .pager-hand-title { margin-right:3px; font-size:10px; }
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle .hand-cards { width:100%; gap:4px; }
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle .hand-cards .card-body { grid-template-columns:minmax(0,1fr); }
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle .hand-cards > .word-card { --card-w:var(--landscape-hand-card-width,68px); width:var(--card-w); min-width:var(--card-w); max-width:var(--card-w); flex:0 0 var(--card-w); }
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle .pile-button { width:48px; min-width:48px; padding-inline:2px; }

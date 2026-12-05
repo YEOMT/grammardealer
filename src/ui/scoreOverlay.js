@@ -16,6 +16,14 @@ export function scoreOverlayGeometry(root){
  if(guide?.height){const x=clamp(guide.left+guide.width/2,left+10,right-10),y=guide.bottom-17;
   return {x,y,rowTop:b.top,left,right,top:guide.top,bottom:guide.bottom,maxWidth:guide.width-16,maxHeight:Math.max(18,y-guide.top-2),labelMax:guide.width-12,portrait:true};
  }
+ // Landscape's rune/HP HUD now flanks the stage. Keep the current score and
+ // its label in the real central gap, immediately above the visible board.
+ if(doc.documentElement?.dataset.handheld==='true'){
+  const runes=root.querySelector('.enemy-tactics')?.getBoundingClientRect(),hp=root.querySelector('.enemy-info')?.getBoundingClientRect();
+  const centerLeft=Math.max(left,runes?.right??left)+4,centerRight=Math.min(right,hp?.left??right)-4,x=b.left+b.width/2;
+  const width=Math.max(60,2*Math.min(x-centerLeft,centerRight-x));
+  return {x,y:b.top-24,rowTop:b.top,left:centerLeft,right:centerRight,top:safeTop,bottom:b.top-2,maxWidth:width,maxHeight:60,labelMax:Math.min(260,width),landscape:true};
+ }
  const visible=[...root.querySelectorAll('.combat-sentence .word-card')].map(n=>n.getBoundingClientRect()).filter(r=>r.width&&r.bottom>b.top&&r.top<b.bottom);
  const rowTop=visible.length?Math.max(b.top,Math.min(...visible.map(r=>r.top))):b.top+12;
  const y=clamp(Math.min(rowTop-6,b.top+18),safeTop+22,(v?.offsetTop??0)+(v?.height??win.innerHeight)-28),x=clamp(b.left+b.width/2,left+10,right-10);
@@ -49,6 +57,7 @@ export function createScoreOverlay(root){
    geometry.y=geometry.bottom-label.getBoundingClientRect().height-3;
    geometry.maxHeight=Math.max(12,(geometry.y-geometry.top-3)/1.08);
   }
+  if(geometry.landscape){geometry.y=geometry.bottom-label.getBoundingClientRect().height-3;geometry.maxHeight=Math.max(12,Math.min(60,(geometry.y-geometry.top-3)/1.08));}
   Object.assign(host.style,{left:geometry.x+'px',top:geometry.y+'px'});host.dataset.anchor=geometry.portrait?'portrait-guide':'row-top';fit();
  }
  function viewport(){stopEffects();position();}

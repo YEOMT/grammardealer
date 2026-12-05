@@ -102,7 +102,7 @@ test('one synchronous fullscreen request preserves orientation freedom; rejectio
   doc.fullscreenEnabled=false;
   assert.equal(await enterLandscape(win,doc),'unavailable');
   assert.deepEqual(events,['request','unlock']);
-  assert.equal(lobbyAddress(),'https://yeomt.github.io/syntaxatlas/#lobby');
+  assert.equal(lobbyAddress(),'https://yeomt.github.io/SyntaxAtlas/#lobby');
 });
 
 test('a prefixed void request waits for the actual host and unlocks orientation once', async () => {

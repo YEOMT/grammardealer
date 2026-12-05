@@ -27,7 +27,7 @@ test('fullscreen alone never means installed; appinstalled and standalone are se
 });
 test('new public manifest resolves the approved identity and retains existing app resources',()=>{
  const manifest=JSON.parse(fs.readFileSync(new URL('../public/manifest.webmanifest',import.meta.url)));
- assert.equal(OFFICIAL_GAME_URL,'https://yeomt.github.io/syntaxatlas/');
+ assert.equal(OFFICIAL_GAME_URL,'https://yeomt.github.io/SyntaxAtlas/');
  assert.equal(manifest.id,PUBLIC_BASE_PATH);assert.equal(manifest.scope,PUBLIC_BASE_PATH);
  assert.equal(manifest.start_url,PUBLIC_BASE_PATH+'#lobby');assert.equal(manifest.display,'standalone');assert.equal(manifest.orientation,'any');
  for(const icon of manifest.icons){assert.equal(new URL(icon.src,new URL('manifest.webmanifest',OFFICIAL_GAME_URL)).pathname,PUBLIC_BASE_PATH+icon.src);assert.ok(fs.existsSync(new URL('../public/'+icon.src,import.meta.url)));}

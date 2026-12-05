@@ -1,10 +1,16 @@
+## 0.18.4 · Cross-device UX & Card Polish
+
+PC·태블릿 안내 버튼 겹침을 해소하고 행동 순서를 턴 넘기기→조합대 비우기→공격으로 맞췄습니다. 모바일 가로는 자원 아래 실제 룬, HP 아래 안내, 넓어진 8/10열 조합대와 가로 기본 10장 손패를 제공합니다. 카드 희귀도는 기존 프레임, 연마는 같은 모양의 별 개수로 구분합니다. 게임·저장·점수 정책은 유지합니다.
+
+현재 저장소는 [YEOMT/SyntaxAtlas](https://github.com/YEOMT/SyntaxAtlas), 공식 주소는 [Syntax Atlas](https://yeomt.github.io/SyntaxAtlas/)입니다. 경로 대소문자를 실제 HTTP 응답으로 확인했습니다. 이번 개발 브랜치는 main 병합·배포를 하지 않았습니다. [실제 검증·전후 화면·제한](docs/CROSS_DEVICE_CARD_POLISH_0.18.4_REPORT.md).
+
 ## 0.18.3 · Mobile UX & Final Identity
 
 세로 화면의 손패 페이지 계산과 카드 잘림을 보완하고, 카드 본문 회수와 형태 선택을 분리했습니다. 몬스터 좌우 HUD·통합 보너스/룬 행, 간결한 공략·선택창, 저장 왼쪽/진행 오른쪽 배치를 적용합니다. 설치는 선택 사항이며 원정 시작 시 전체화면을 자동 요청하지 않습니다.
 
-새 공식 주소는 [Syntax Atlas](https://yeomt.github.io/syntaxatlas/), 저장소 전환 대상은 [YEOMT/syntaxatlas](https://github.com/YEOMT/syntaxatlas)입니다. **이번 PR은 전환 준비이며, 실제 이름 변경·공개 배포는 승인 후 진행합니다.** 현재 개발 저장소는 `YEOMT/grammardealer`입니다. [전환 순서·저장 보존](docs/SYNTAXATLAS_ADDRESS_TRANSITION.md) · [실행 결과](docs/MOBILE_UX_FINAL_IDENTITY_0.18.3_REPORT.md).
+새 공식 주소는 [Syntax Atlas](https://yeomt.github.io/SyntaxAtlas/), 저장소 전환 대상은 [YEOMT/SyntaxAtlas](https://github.com/YEOMT/SyntaxAtlas)입니다. **이번 PR은 전환 준비이며, 실제 이름 변경·공개 배포는 승인 후 진행합니다.** 현재 개발 저장소는 `YEOMT/grammardealer`입니다. [전환 순서·저장 보존](docs/SYNTAXATLAS_ADDRESS_TRANSITION.md) · [실행 결과](docs/MOBILE_UX_FINAL_IDENTITY_0.18.3_REPORT.md).
 
-아래 버전 기록의 옛 주소·명령은 당시의 근거로 보존합니다. 현재 production 경로 검사는 `/syntaxatlas/`를 사용하며 IndexedDB `sentence-balatro-v0-1` 등 저장 식별자는 유지합니다.
+아래 버전 기록의 옛 주소·명령은 당시의 근거로 보존합니다. 현재 production 경로 검사는 `/SyntaxAtlas/`를 사용하며 IndexedDB `sentence-balatro-v0-1` 등 저장 식별자는 유지합니다.
 
 ## 0.18.2 · Portrait & Intuitive UI
 

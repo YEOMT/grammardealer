@@ -1,0 +1,79 @@
+/* v0.18.4: help controls have separate cells; no rule or card geometry changes. */
+html[data-handheld=false] .responsive-battle .battle-target-guide {
+  grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 6px;
+}
+html[data-handheld=false] .responsive-battle .battle-target-guide > :is(strong,.region-bonus) { grid-column:1/-1; }
+html[data-handheld=false] .responsive-battle .battle-target-guide > button { grid-column:auto; grid-row:auto; min-width:0; }
+html[data-handheld=false] .responsive-battle .battle-target-guide[data-has-bonus=false] { grid-template-rows:auto; }
+.responsive-battle .rune-slot.empty { font-size:0; }
+.responsive-battle .rune-slot.empty::before { content:'◇'; font-size:16px; opacity:.65; }
+
+/* Landscape only. Portrait keeps its existing information band and three rows. */
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .game-shell.responsive-battle {
+  --mobile-middle:138px; --mobile-action-rail:44px;
+}
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .enemy-area {
+  grid-template-columns:minmax(0,1fr) minmax(76px,.9fr) minmax(0,1fr);
+  column-gap:8px; padding:0 6px; position:relative;
+}
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle :is(.enemy-tactics,.enemy-info) {
+  position:relative; inset:auto; width:100%; max-width:250px; margin:0;
+  padding:3px 5px!important; align-self:center; max-height:100%; min-height:0;
+}
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .enemy-tactics {
+  display:flex; flex-direction:column; gap:3px; justify-self:end; overflow:visible;
+}
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .enemy-info {
+  display:flex; flex-direction:column; gap:3px; justify-self:start; overflow:auto;
+}
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .mobile-resources {
+  display:flex; flex-direction:row; justify-content:space-between; gap:4px; margin:0; padding:0;
+  font-size:10px; line-height:15px; border:0; background:none;
+}
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .mobile-resources > div { display:flex; gap:3px; align-items:center; white-space:nowrap; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .mobile-resources strong { font-size:12px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .monster-slot { grid-column:2; grid-row:1; width:100%; margin:0; inset:auto; transform:none; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .enemy-vitals { min-height:0; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .enemy-vitals h2 { font-size:13px; line-height:16px; margin:0; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .enemy-vitals .enemy-hp { margin:0; line-height:14px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .enemy-mechanics { min-height:0; max-height:none; overflow:visible; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .enemy-mechanics:empty { display:none; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .boss-status-compact { margin:0; gap:1px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .boss-status-compact p { font-size:9px; line-height:11px; margin:0; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .battle-target-guide {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto;
+  width:100%; min-width:0; height:auto; min-height:0; gap:2px 4px; padding:2px 0 0;
+  border:0; border-top:1px solid var(--battle-edge); border-radius:0; background:none;
+}
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .battle-target-guide > strong { grid-column:1/-1; font-size:9px; line-height:10px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .battle-target-guide .region-bonus { position:static; inset:auto; grid-column:1/-1; font-size:10px; line-height:12px; padding:0; margin:0; border:0; background:none; white-space:normal; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .battle-target-guide > button { grid-column:auto; grid-row:auto; width:100%; min-width:0; height:24px; min-height:24px; padding:1px 3px; font-size:10px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-panel {
+  display:grid; grid-template-columns:repeat(var(--rune-slots,4),minmax(0,1fr)); grid-template-rows:12px 42px;
+  width:100%; min-width:0; height:58px; min-height:58px; max-height:58px; gap:1px 2px; padding:1px 0;
+  overflow:visible; background:transparent; border:0; border-radius:0; box-shadow:none;
+}
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-title { grid-column:1/-1; height:12px; font-size:9px; line-height:12px; gap:3px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-title > span { margin-left:auto; font-size:9px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-help { height:12px; min-height:12px; width:12px; min-width:12px; padding:0; font-size:9px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-slot { grid-row:2; min-height:0; padding:0; border-radius:5px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-slot-head { display:flex; flex-direction:column; justify-content:center; gap:0; height:100%; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-slot .rune-order-toggle { position:relative; width:100%; min-width:0; height:28px; min-height:28px; flex:0 0 28px; padding:0; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-art-panel { --rune-art-size:28px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-toggle-number { position:absolute; top:0; left:1px; font-size:8px; line-height:9px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle :is(.rune-name,.rune-effect) { display:none; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-info { display:flex; justify-content:center; align-items:center; width:100%; min-height:14px; height:14px; padding:0; line-height:12px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-level { font-size:9px; line-height:12px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-seal-label { position:absolute; right:0; top:16px; font-size:8px; line-height:10px; padding:0 1px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-slot.empty { align-self:center; height:18px; min-height:18px; border:0; background:none; text-align:center; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-slot.rune-order-open .rune-order-controls { inset:auto auto 100% 0; height:38px; width:112px; z-index:30; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .rune-slot:nth-last-child(-n+2).rune-order-open .rune-order-controls { inset:auto 0 100% auto; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .combat-middle { grid-template-columns:minmax(0,1fr) 44px; gap:3px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .sentence-area { padding:0; gap:3px; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .combat-sentence { padding:0; }
+html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive-battle .mobile-attack-rail { grid-column:2; }
+/* Address bars can leave only 310px. Keep a complete row with explicit access
+   to all remaining words instead of shaving the monster and both rows. */
+@media(max-height:340px) {
+ html[data-handheld=true][data-portrait=false] body[data-stage-theme] .game-shell.responsive-battle { --mobile-middle:72px; }
+}

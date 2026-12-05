@@ -42,26 +42,32 @@ test('mobile board keeps a usable form target while scrolling the third row when
  assert.equal(three.formHeight, 28);
  assert.equal(mobileBoardLayout({width: 540, height: 200, count: 24}).overflow, false);
 });
-test('narrow touch rows preserve all 24 words in six columns without reacting to height',()=>{
- assert.equal(handheldBoardColumns(667),6);
- assert.equal(handheldBoardColumns(719),6);
- assert.equal(handheldBoardColumns(720),8);
- assert.equal(handheldBoardColumns(844),8);
- const columns=handheldBoardColumns(667);
- const layouts=[90,128,180].map(height=>mobileBoardLayout({width:432,height,count:24,columns}));
- for(const layout of layouts){
-  assert.equal(layout.columns,6);assert.equal(layout.lines,4);
-  assert.equal(layout.rowSlots,6);assert.equal(layout.formHeight,28);
-  assert.equal(layout.cardWidth,layouts[0].cardWidth);
-  assert.ok(layout.cardWidth*6+4*5<=432);
+// v0.18.4 reallocates the former rune rail to the sentence: 8–10 columns,
+// selected from the actual content width rather than the viewport width.
+test('landscape uses eight or ten readable columns and preserves every physical word',()=>{
+ assert.equal(handheldBoardColumns(540),8);
+ assert.equal(handheldBoardColumns(675),8);
+ assert.equal(handheldBoardColumns(676),10);
+ assert.equal(handheldBoardColumns(800),10);
+ assert.equal(handheldBoardColumns(NaN),8);
+ for(const width of [540,700]){
+  const columns=handheldBoardColumns(width);
+  const layouts=[66,132,200].map(height=>mobileBoardLayout({width,height,count:24,columns}));
+  for(const layout of layouts){
+   assert.equal(layout.columns,columns);assert.equal(layout.lines,3);
+   assert.equal(layout.rowSlots,columns);assert.equal(layout.formHeight,28);
+   assert.equal(layout.cardWidth,layouts[0].cardWidth);
+   assert.ok(layout.cardWidth*columns+4*(columns-1)<=width);
+  }
  }
  assert.deepEqual(sentenceRows(Array.from({length:24},(_,id)=>id)).flat(),Array.from({length:24},(_,id)=>id));
 });
+
 test('0.13 hand: measured pages keep copied IDs outside calculations and clamp after edits',()=>{
  const cards=Array.from({length:14},(_,i)=>'physical.'+i),before=[...cards];let page=0,seen=[];
  for(;;){const view=handPageWindow({count:cards.length,width:500,cardWidth:82,page,mobile:true});seen.push(...cards.slice(view.start,view.end));if(page===view.pages-1)break;page++;}
  assert.deepEqual(seen,before);assert.deepEqual(cards,before);
- assert.equal(handPageWindow({count:14,width:900,cardWidth:82,mobile:true}).size,7);
+ assert.equal(handPageWindow({count:14,width:900,cardWidth:82,mobile:true}).size,10);
  assert.equal(handPageWindow({count:14,width:900,cardWidth:82,mobile:false}).size,10);
  assert.equal(handPageWindow({count:5,width:500,cardWidth:82,page:2,mobile:true}).page,0);
  assert.deepEqual(handPageWindow({count:0,width:1,cardWidth:82,page:3,mobile:true}),{size:1,pages:1,page:0,start:0,end:0});

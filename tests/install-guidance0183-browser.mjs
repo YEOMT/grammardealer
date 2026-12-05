@@ -17,9 +17,9 @@ try{
   const dialog=page.locator('.install-guide-dialog'),picker=dialog.getByLabel('설치할 브라우저');
   const ids=await picker.locator('option').evaluateAll(ns=>ns.map(n=>n.value));assert.equal(ids.length,7);
   for(const id of ids){await picker.selectOption(id);await expect(dialog.locator('.install-guide-method')).toHaveAttribute('data-browser',id);const count=await dialog.locator('.install-guide-steps li').count();assert.ok(count>=3&&count<=4);}
-  await picker.selectOption('ios-safari');await dialog.getByRole('button',{name:'게임 주소 복사',exact:true}).tap();assert.equal(await page.evaluate(()=>copied),'https://yeomt.github.io/syntaxatlas/');
+  await picker.selectOption('ios-safari');await dialog.getByRole('button',{name:'게임 주소 복사',exact:true}).tap();assert.equal(await page.evaluate(()=>copied),'https://yeomt.github.io/SyntaxAtlas/');
   const rect=await dialog.boundingBox();assert.ok(rect.x>=0&&rect.y>=0&&rect.x+rect.width<=390&&rect.y+rect.height<=690);await page.screenshot({path:out+'/install-safari-guide-390x690.png'});
-  await dialog.getByRole('button',{name:'계속 플레이',exact:true}).tap();return{browserMethods:ids,copied:'https://yeomt.github.io/syntaxatlas/',rect};
+  await dialog.getByRole('button',{name:'계속 플레이',exact:true}).tap();return{browserMethods:ids,copied:'https://yeomt.github.io/SyntaxAtlas/',rect};
  });
  await check('install request consumes one event; cancellation/replayed event leaves play available',async()=>{
   await page.evaluate(()=>{window.installCalls=0;window.trustedInstall=false;const e=new Event('beforeinstallprompt',{cancelable:true});e.prompt=()=>{installCalls++;trustedInstall=navigator.userActivation.isActive;return Promise.resolve();};e.userChoice=Promise.resolve({outcome:'dismissed'});window.savedInstall=e;window.dispatchEvent(e);});

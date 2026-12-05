@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {RUNE_ART} from '../src/ui/runeArtManifest.js';
-const base=process.env.SB_PRODUCTION_URL||'http://127.0.0.1:5195/syntaxatlas/';
+const base=process.env.SB_PRODUCTION_URL||'http://127.0.0.1:5195/SyntaxAtlas/';
 const out=process.env.SB_PRODUCTION_OUT||'.local-validation/v0171/production';await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--proxy-server=direct://','--proxy-bypass-list=*']});
 const context=await browser.newContext({viewport:process.env.SB_PRODUCTION_PORTRAIT?{width:390,height:690}:{width:844,height:390},hasTouch:true,isMobile:true,deviceScaleFactor:1});
 const page=await context.newPage();page.setDefaultTimeout(12000);
-const report={scope:'Compiled production /syntaxatlas/; isolated fresh profile; trusted UI clicks/taps only, no state/debug injection',responses:[],errors:[],failed:[],notRun:['Physical iOS/Android','Actual listening','Natural 50-battle campaign']};
+const report={scope:'Compiled production /SyntaxAtlas/; isolated fresh profile; trusted UI clicks/taps only, no state/debug injection',responses:[],errors:[],failed:[],notRun:['Physical iOS/Android','Actual listening','Natural 50-battle campaign']};
 page.on('pageerror',error=>report.errors.push(error.message));
 report.rankingRequests=[];page.on('request',request=>{const url=request.url();if(new URL(url).origin!==new URL(base).origin&&/firestore|firebaseio|hall-of-fame|leaderboard/.test(url))report.rankingRequests.push(url);});
 page.on('requestfailed',request=>report.failed.push({url:request.url(),error:request.failure()?.errorText}));
@@ -23,7 +23,7 @@ try{
  }
  assert.equal(report.runeAssets.length,22);
 
- const manifest=await (await page.request.get(base+'manifest.webmanifest')).json();assert.equal(manifest.scope,'/syntaxatlas/');assert.equal(manifest.start_url,'/syntaxatlas/#lobby');assert.equal(manifest.display,'standalone');assert.equal(manifest.orientation,'any');for(const icon of manifest.icons){const r=await page.request.get(base+icon.src);assert.equal(r.status(),200);assert.ok(r.headers()['content-type'].includes('image/png'));}report.manifest={scope:manifest.scope,display:manifest.display,icons:manifest.icons.length};await page.locator('.lobby-install .app-install').tap();await expect(page.locator('.install-guide-dialog')).toBeVisible();await page.getByRole('button',{name:'계속 플레이',exact:true}).tap();
+ const manifest=await (await page.request.get(base+'manifest.webmanifest')).json();assert.equal(manifest.scope,'/SyntaxAtlas/');assert.equal(manifest.start_url,'/SyntaxAtlas/#lobby');assert.equal(manifest.display,'standalone');assert.equal(manifest.orientation,'any');for(const icon of manifest.icons){const r=await page.request.get(base+icon.src);assert.equal(r.status(),200);assert.ok(r.headers()['content-type'].includes('image/png'));}report.manifest={scope:manifest.scope,display:manifest.display,icons:manifest.icons.length};await page.locator('.lobby-install .app-install').tap();await expect(page.locator('.install-guide-dialog')).toBeVisible();await page.getByRole('button',{name:'계속 플레이',exact:true}).tap();
  await page.locator('#player-name').fill('Production UI QA');await page.locator('#start-run').tap();
  await page.locator('#start-battle').waitFor();await page.locator('#start-battle').tap();
  await page.locator('#guided-confirm').waitFor();await expect(page.locator('[data-tutorial-step="1"]')).toBeVisible();await page.locator('#guided-confirm').tap();

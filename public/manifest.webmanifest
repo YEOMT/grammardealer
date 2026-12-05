@@ -1,10 +1,10 @@
 {
-  "id": "/syntaxatlas/",
+  "id": "/SyntaxAtlas/",
   "name": "Syntax Atlas · 신택스 아틀라스",
   "short_name": "Syntax Atlas",
   "lang": "ko",
-  "start_url": "/syntaxatlas/#lobby",
-  "scope": "/syntaxatlas/",
+  "start_url": "/SyntaxAtlas/#lobby",
+  "scope": "/SyntaxAtlas/",
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#092623",

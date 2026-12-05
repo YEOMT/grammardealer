@@ -74,7 +74,9 @@ try{
    const status=await page.locator('[data-presentation="boss-status"] .boss-status-line').allTextContents();assert.ok(status.length>0&&status.length<=3);
    await page.evaluate(([s,i])=>bossQA.set(s,i,'preview'),[stage,index]);
    await page.getByRole('button',{name:'보스 공략',exact:true}).click();await expect(page.locator('.boss-guide')).toHaveAttribute('data-preview','true');await unchanged();
-   if(stage==='stage.final'&&index<2){await expect(page.locator('.boss-guide-current')).toContainText('전투 시작 후 과제 표시');await expect(page.locator('.boss-guide-current')).not.toContainText('현재완료');}
+   // v0.18.4: preview shows mechanisms, never invented or unknown current tasks.
+   await expect(page.locator('.boss-guide-current')).toHaveCount(0);
+   if(stage==='stage.final'&&index<2){await expect(page.locator('.boss-guide')).not.toContainText('전투 시작 후 과제 표시');await expect(page.locator('.boss-guide')).not.toContainText('현재완료');}
    await page.locator('.boss-guide-dialog').getByRole('button',{name:'확인',exact:true}).click();await unchanged();
    assert.equal(await page.evaluate(()=>bossQA.commandCount),0);
    return {...result,status,dialogBounds:bounds,commands:0};
@@ -86,7 +88,10 @@ try{
   await check(`${width}x${height} Deep confirmed release and retained guide refresh`,async()=>{
    await page.evaluate(()=>bossQA.set('stage.final',1));
    const result=await page.evaluate(async()=>{
-    const {registryForVersion,createSentenceSnapshot}=await import('/src/data/language/index.js'),{snapshotFromText,analyzeSentence}=await import('/src/engine/grammar/index.js'),{evaluateDeepRelease}=await import('/src/engine/finale.js'),{syncBossStatus}=await import('/src/ui/bossGuide.js');
+    // Vite HMR may give the mounted view a timestamped module URL. Import that
+    // same module so its display-only WeakMap is not duplicated by this harness.
+    const guideUrl=performance.getEntriesByType('resource').filter(e=>new URL(e.name).pathname==='/src/ui/bossGuide.js').at(-1)?.name??'/src/ui/bossGuide.js';
+    const {registryForVersion,createSentenceSnapshot}=await import('/src/data/language/index.js'),{snapshotFromText,analyzeSentence}=await import('/src/engine/grammar/index.js'),{evaluateDeepRelease}=await import('/src/engine/finale.js'),{syncBossStatus}=await import(guideUrl);
     const q=bossQA,registry=registryForVersion(q.state.version),source=snapshotFromText('I have seen you.',{registry});
     const cards=source.orderedTokens.map((t,i)=>({instanceId:'guide.release.'+i,cardDefId:t.cardDefId,polishLevel:0,specialEffectId:null})),snapshot=createSentenceSnapshot(cards.map((c,i)=>({cardInstanceId:c.instanceId,selection:source.orderedTokens[i].selectionId})),cards,{languageVersion:q.state.version});
     const release=evaluateDeepRelease(analyzeSentence(snapshot,registry),100,q.state.combat.enemyState.bossMechanic,{attackId:'guide.release',submittedCards:cards});
@@ -98,7 +103,7 @@ try{
     return {unsealedNow:release.unsealedNow,displayed,originalUnchanged,retained:avatar===q.root.querySelector('.enemy-avatar')};
    });
    assert.equal(result.unsealedNow,true);assert.equal(result.originalUnchanged,true);assert.equal(result.retained,true);
-   assert.deepEqual(result.displayed,['봉인 · 다음 턴 시작','해방 과제 · 다음 턴 표시','해방 진행도 1/2']);
+   assert.deepEqual(result.displayed,['다음 룬 봉인 · 다음 턴','해방 진행도 1/2']);
    await page.getByRole('button',{name:'보스 공략',exact:true}).click();await expect(page.locator('.boss-guide-current')).toContainText('해방 진행도 1/2');await expect(page.locator('.boss-guide-current')).not.toContainText('루비 룬');
    await page.locator('.boss-guide-dialog').getByRole('button',{name:'확인',exact:true}).click();await unchanged();return result;
   });

@@ -1,3 +1,9 @@
+# 0.18.4 Cross-device UX & Card Polish 인계
+
+기준 main `18042597e4190303e5cbf270f61e1c4c491946e1`, 브랜치 `codex/v0.18.4-cross-device-card-polish`. 앱0.18.4만 변경하며 원정·언어·점수·연마·저장 정책은 기존대로다. 실제 저장소 이름 `YEOMT/SyntaxAtlas`와 Pages `/SyntaxAtlas/` HTTP200을 확인해 공식 링크/manifest의 대소문자를 맞췄다. 소문자 경로는404였으며 이번 작업은 이름 변경·main 병합·배포를 수행하지 않는다.
+
+가로 휴대폰은 같은 runePanel을 자원 아래, 같은 guide를 HP 아래로 이동한다. 회전 시 기존 노드와 상태를 복원한다. `handPager0184.css`와 viewport의 실제 글꼴 폭 계산이 가로10/좁은화면·장문 fallback, PC최대14, 기존 세로5/6을 분리한다. `cardPolish0184.css`는 기존 카드 내부에 희귀도 금속선과 실제 연마 단계별 별만 표현한다. 목표 문법은 전체 정적 보너스 조건을 유지하고 보스 기믹은 기존 공략창에 모은다. [실행 결과·실측·미확인](CROSS_DEVICE_CARD_POLISH_0.18.4_REPORT.md).
+
 # 0.18.3 Mobile UX & Final Identity 인계
 
 기준 main `13ad8f72f3a399a9baf36c2bdd7e0a343a76c0fd`, 브랜치 `codex/v0.18.3-mobile-ux-final-identity`. 앱0.18.3·패키지명 syntax-atlas이며 게임/저장 정책은 변경하지 않는다. 현재 저장소는 grammardealer이고 공식 주소/manifest를 syntaxatlas로 준비했다. 실제 rename과 배포는 [승인 후 전환 순서](SYNTAXATLAS_ADDRESS_TRANSITION.md)를 따른다.

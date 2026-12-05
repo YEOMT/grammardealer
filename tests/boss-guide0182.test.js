@@ -40,7 +40,8 @@ test('0.18.2 preview reads no hidden future task/witness or RNG and does not mut
  for(const i of [10,11]){
   const enemy=structuredClone(allBosses[i]);
   for(const name of ['activeTask','taskPlan','orderedSealTargets'])Object.defineProperty(enemy.bossMechanic,name,{get(){throw Error('Future task inspected');}});
-  assert.match(describeBoss(enemy,{run,preview:true}).statusLines.join(' '),/전투 시작 후 과제 표시/);
+  // v0.18.4 omits unknown-task boilerplate, while still forbidding future reads.
+  assert.deepEqual(describeBoss(enemy,{run,preview:true}).statusLines,[]);
  }
  assert.equal(JSON.stringify(run),before);
 });
@@ -73,7 +74,7 @@ test('0.18.2 desert names the current physical sealed copy, not old or preview s
  const enemy=structuredClone(allBosses[4]);Object.assign(enemy.bossMechanic,{sealedCardId:'sealed',sealedForTurnIndex:2});
  const run={version,status:'BATTLE',combat:{turnIndex:2},cardInstances:{sealed:{instanceId:'sealed',cardDefId:'card.be',polishLevel:0,specialEffectId:null}}};
  assert.deepEqual(describeBoss(enemy,{run}).statusLines,['이번 턴 봉인 · be']);
- run.combat.turnIndex=3;assert.deepEqual(describeBoss(enemy,{run}).statusLines,['이번 턴 봉인 · 없음']);
+ run.combat.turnIndex=3;assert.deepEqual(describeBoss(enemy,{run}).statusLines,[]);
  assert.doesNotMatch(describeBoss(enemy,{run,preview:true}).statusLines.join(' '),/be/);
 });
 
@@ -97,7 +98,7 @@ test('0.18.2 library status consumes actual turn receipt, not edited sentence gu
  assert.equal(r.suppressed,true);
  const run={combat:{enemyState:enemy,libraryTurnEnds:[r]}};
  assert.deepEqual(describeBoss(enemy,{run}).statusLines,['턴 종료 회복 · 최대 1000','지난 턴 · 회복 저지']);
- assert.deepEqual(describeBoss(enemy,{run,preview:true}).statusLines,['턴 종료 회복 · 최대 1000']);
+ assert.deepEqual(describeBoss(enemy,{run,preview:true}).statusLines,[]);
 });
 
 test('0.18.2 Fate current and both legacy policies follow mechanic, never app version',()=>{
@@ -131,7 +132,7 @@ test('0.18.2 Deep shows real rune, current tense and actual count in three lines
  assert.equal(before.examples[0].text,'I have seen you.');
  const p=physical('I have seen you.'),release=evaluateDeepRelease(p.analysis,100,enemy.bossMechanic,{attackId:'guide.deep',submittedCards:p.cards});
  assert.equal(release.unsealedNow,true);
- assert.deepEqual(describeBoss({...enemy,bossMechanic:release.bossStateAfter},{run}).statusLines,['봉인 · 없음','해방 과제 · 없음','해방 진행도 1/1']);
+ assert.deepEqual(describeBoss({...enemy,bossMechanic:release.bossStateAfter},{run}).statusLines,['룬 해방 완료 1/1']);
  assert.match(text(before),new RegExp(`단어 카드 최대 ${FINALE_CONFIRMED.deep.handWordSealsPerTurn}장`));
  assert.match(text(before),/×1.25/);
 });
@@ -139,9 +140,9 @@ test('0.18.2 Deep shows real rune, current tense and actual count in three lines
 test('0.18.2 Deep pending/zero-target states never claim fictitious seals or fixed 2 target count',()=>{
  const enemy=structuredClone(allBosses[11]);
  Object.assign(enemy.bossMechanic,{orderedSealTargets:[],completedRuneSeals:0,sealedRuneInstanceId:null,activeTask:null,pendingNextRuneSeal:false});
- assert.deepEqual(describeBoss(enemy).statusLines,['봉인 · 없음','해방 과제 · 없음','해방 진행도 0/0']);
+ assert.deepEqual(describeBoss(enemy).statusLines,[]);
  enemy.bossMechanic.pendingNextRuneSeal=true;enemy.bossMechanic.orderedSealTargets=[{},{}];enemy.bossMechanic.completedRuneSeals=1;
- assert.deepEqual(describeBoss(enemy).statusLines,['봉인 · 다음 턴 시작','해방 과제 · 다음 턴 표시','해방 진행도 1/2']);
+ assert.deepEqual(describeBoss(enemy).statusLines,['다음 룬 봉인 · 다음 턴','해방 진행도 1/2']);
 });
 
 test('0.18.2 each Deep tense describes only its assigned main-clause structure',()=>{
