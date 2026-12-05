@@ -123,6 +123,12 @@ export class AudioManager {
     } catch {return false;}
   }
 
+  /** Presentation cue after an actual polish commit or positive card contribution. */
+  playPolish({level=1,kind='success'}={}) {
+    const l=clamp(Number(level)||1,1,3);
+    return this.playRune({level:l,rarity:l===3?'RARE':l===2?'UNCOMMON':'COMMON',kind:kind==='success'?'release':'add',sound:'metal',step:l-1});
+  }
+
   stopVoice(voice) {
     if (!voice || !this.voices.has(voice)) return;
     this.voices.delete(voice);

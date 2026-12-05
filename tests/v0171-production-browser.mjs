@@ -10,6 +10,7 @@ const context=await browser.newContext({viewport:{width:844,height:390},hasTouch
 const page=await context.newPage();page.setDefaultTimeout(12000);
 const report={scope:'Compiled production /grammardealer/; isolated fresh profile; trusted UI clicks/taps only, no state/debug injection',responses:[],errors:[],failed:[],notRun:['Physical iOS/Android','Actual listening','Natural 50-battle campaign']};
 page.on('pageerror',error=>report.errors.push(error.message));
+report.rankingRequests=[];page.on('request',request=>{const url=request.url();if(new URL(url).origin!==new URL(base).origin&&/firestore|firebaseio|hall-of-fame|leaderboard/.test(url))report.rankingRequests.push(url);});
 page.on('requestfailed',request=>report.failed.push({url:request.url(),error:request.failure()?.errorText}));
 page.on('response',response=>{if(response.url().startsWith(new URL(base).origin))report.responses.push({url:response.url(),status:response.status(),contentType:response.headers()['content-type']});});
 try{
@@ -43,5 +44,5 @@ try{
  assert.ok(resources.some(r=>r.url.endsWith('.js')));assert.ok(resources.some(r=>r.url.endsWith('.css')));
  for(const path of ['assets/lobby/background.png','assets/stages/stage-01/entry.png','assets/stages/stage-01/combat.png'])assert.ok(resources.some(r=>r.url.endsWith(path)&&r.status===200),path);
  assert.ok(resources.every(r=>r.status>=200&&r.status<300));assert.ok(resources.filter(r=>/\.(js|css)$/.test(r.url)).every(r=>!r.contentType?.includes('text/html')));assert.deepEqual(report.errors,[]);
- assert.deepEqual(report.failed.filter(r=>!r.error?.includes('ERR_ABORTED')),[]);report.status='PASS';
+ assert.deepEqual(report.failed.filter(r=>!r.error?.includes('ERR_ABORTED')),[]);assert.deepEqual(report.rankingRequests,[]);report.status='PASS';
 }catch(error){report.status='FAIL';report.error=error.stack;throw error;}finally{await fs.writeFile(out+'/report.json',JSON.stringify(report,null,2));await context.close();await browser.close();}

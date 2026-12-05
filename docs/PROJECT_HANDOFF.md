@@ -1,3 +1,9 @@
+# 0.18.1 Score Heat & Combat Polish 인계
+
+기준 main `ddfd8e0460685b925c8bd18e43acd16bf3d46c25`. 앱0.18.1, 기존 원정/언어0.14.0. 새 NEW_RUN만 `wordPolishPolicy: word-polish.0.18.1`을 top-level과 contentManifest에 기록한다. 필드 없는 기존 원정은 +5/단계이며 로드 승격하지 않는다. 카드 표시와 정산은 `data/wordPolishPolicy.js`를 공유한다. 새 기록의 `scorePolicyVersion`과 #47 재생 영수증에도 정책을 보존한다. Firestore 순위·구조는 무변경이므로 정책 간 순위 비교 한계가 남는다.
+
+`combatPolish0181.css`가 기존 카드 치수 위에서 자원/룬/버튼 정렬만 조절한다. 모바일 공격은 같은 DOM 버튼을 오른쪽 rail로 이동하며 viewport 복귀/cleanup을 처리한다. `scoreHeat0181.css`/scoreOverlay는 첫 카드 줄 위의 별도 표시이고 실제 after만 소비한다. 연마 성공 feedback은 전후 실물 카드와 영수증이 일치할 때만 잠깐 표시한다. [실제 검사·전후 측정·미확인](SCORE_HEAT_COMBAT_POLISH_0.18.1_REPORT.md).
+
 # 0.18.0 Rune & Regional Identity 인계
 
 기준 main `4f8af915fdd635ac80e928c0d2d3d6ebf75ef37b`, 앱만0.18.0. theme/regionalIdentity는 presentation region 및 실제 최종페이즈를 사용한다. runeArt는 원본22PNG를 ID로 읽고 구버전 이름·희귀도 불일치는 fallback한다. runeFX는 확정 이벤트/근거만 소비하며 자원 연출은 main의 성공한 전투 입장 뒤 resourceRuneCues로 제한한다. 게임·언어·저장·RNG·BGM/랭킹 정책 무변경. [실제 결과](RUNE_REGIONAL_IDENTITY_0.18.0_REPORT.md).

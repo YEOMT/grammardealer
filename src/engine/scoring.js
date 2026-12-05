@@ -1,3 +1,4 @@
+import {wordPolishBonus,wordCardScore,validateWordPolishId} from '../data/wordPolishPolicy.js';
 import {CLAUSE_INITIAL,PARTICIPIAL_LABELS} from '../data/clausePolicy.js';
 import {completeWordStructure} from './punctuation.js';
 import {corridorScoreEvidence} from './grammar/corridorEvidence.js';
@@ -50,8 +51,9 @@ export function mainFrameHit(analysis) {
  * @param {object[]} cards Submitted card-scoring snapshots
  * @param {{attackId?:string,balance?:object}} options
  */
-export function scoreAttack(analysis, cards, { attackId = 'attack.sandbox', balance = scoreBalanceForVersion(analysis.grammarVersion), eligibleAnalysis = analysis } = {}) {
+export function scoreAttack(analysis, cards, { attackId = 'attack.sandbox', balance = scoreBalanceForVersion(analysis.grammarVersion), eligibleAnalysis = analysis, wordPolishPolicy } = {}) {
   if (!attackableAnalysis(analysis)) throw new TypeError('Only supported, structurally valid analyses can score');
+  validateWordPolishId(wordPolishPolicy);
   const scoringCards = validateCardScoringSnapshot(cards, balance);
   const byId = new Map(scoringCards.map((card) => [card.instanceId, card]));
   const frameHit = (analysis.grammarHits??[]).find(h=>h.scope==='MAIN_CLAUSE')??mainFrameHit(analysis);
@@ -70,10 +72,11 @@ export function scoreAttack(analysis, cards, { attackId = 'attack.sandbox', bala
     const event = scoreEvent({ attackId, index: events.length, before: score, ...details });
     events.push(event); score = event.after;
   };
-  const contribution = (card) => safeInteger(card.baseScore + card.polishLevel * balance.polishPerLevel, 'card contribution', { min: 0 });
+  const contribution = (card) => wordCardScore(card.baseScore,card.polishLevel,wordPolishPolicy,balance.polishPerLevel);
   for (const card of scoringCards) emit({ phase: 'CARD_BASE', sourceType: 'CARD', sourceId: card.instanceId,
     labelKo: card.polishLevel ? `카드 점수 · 연마 +${card.polishLevel}` : '카드 점수', operation: 'ADD', operand: contribution(card),
-    evidenceRefs: [card.instanceId], highlightCardIds: [card.instanceId] });
+    evidenceRefs: [card.instanceId], highlightCardIds: [card.instanceId],
+    ...(wordPolishPolicy?{baseScore:card.baseScore,polishLevel:card.polishLevel,polishBonus:wordPolishBonus(card.polishLevel,wordPolishPolicy),wordPolishPolicy}:{}) });
   for (const id of excluded) emit({ phase: 'ACCURACY', sourceType: 'GRAMMAR', sourceId: 'UNLICENSED_CARD',
     labelKo: '수식 역할을 확인하세요 · 카드 기여 제외', operation: 'ADD', operand: -contribution(byId.get(id)),
     evidenceRefs: (analysis.issues ?? []).filter((issue) => issue.cardIds?.includes(id)).map((issue) => issue.id), highlightCardIds: [id] });
@@ -141,6 +144,6 @@ export function scoreAttack(analysis, cards, { attackId = 'attack.sandbox', bala
     emit({ phase: 'SIMPLE_MODIFIERS', sourceType: 'GRAMMAR', sourceId: hit.tag, labelKo: '전치사구!', operation: 'ADD', operand: balance.modifierAdds.PP,
       evidenceRefs: [hit.id], highlightCardIds: hit.cardIds ?? [] });
   }
-  return { schemaVersion: 1, balanceVersion: analysis.grammarVersion==='0.10.0'?'balance.0.10.0':analysis.grammarVersion==='0.8.0'?'balance.0.8.0':analysis.grammarVersion==='0.7.0'?'balance.0.7.0':['0.6.0','0.6.1','0.7.0','0.8.0'].includes(analysis.grammarVersion)?'balance.0.6.0':analysis.grammarVersion==='0.5.0'?'balance.0.5.0':analysis.grammarVersion==='0.4.0'?'balance.0.4.0':analysis.grammarVersion==='0.3.0'?'balance.0.3.0':BALANCE_VERSION, preRuneScore: score, events, scoreTimeline: events,
+  return { schemaVersion: 1, balanceVersion: wordPolishPolicy??(analysis.grammarVersion==='0.10.0'?'balance.0.10.0':analysis.grammarVersion==='0.8.0'?'balance.0.8.0':analysis.grammarVersion==='0.7.0'?'balance.0.7.0':['0.6.0','0.6.1','0.7.0','0.8.0'].includes(analysis.grammarVersion)?'balance.0.6.0':analysis.grammarVersion==='0.5.0'?'balance.0.5.0':analysis.grammarVersion==='0.4.0'?'balance.0.4.0':analysis.grammarVersion==='0.3.0'?'balance.0.3.0':BALANCE_VERSION), preRuneScore: score, events, scoreTimeline: events,
     contributingCardIds: scoringCards.map((card) => card.instanceId).filter((id) => !excluded.has(id)), excludedCardIds: [...excluded] };
 }

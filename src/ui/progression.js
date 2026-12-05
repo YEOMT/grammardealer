@@ -18,7 +18,7 @@ import { el, button, heading, modal, confirmDialog, toast } from './dom.js';
 import { renderCombat } from './combat.js';
 import { isMixedOffer } from '../game/rewards.js';
 import { wordCard } from './cards.js';
-import { cardModel, polishPreview, runeDescription as describeRuneForUI } from './models.js';
+import { cardModel, polishPreview, wordPolishSummary, runeDescription as describeRuneForUI } from './models.js';
 import {applyStageTheme} from './theme.js';
 import {hasPolishCampaign} from '../data/campaignFeatures.js';
 import { runeForVersion } from '../data/runes.js';
@@ -53,7 +53,7 @@ export function renderIntro(root, state, { onStart, onLobby, onDictionary, onSav
     let view;
     const content=cityChoice?renderWaterwaysChoice(state,cityChoice,value=>{view.close();onChooseWaterways?.(value);}):choice?el('section',{class:'panel stage4-connector-choice','aria-label':'무료 연결어 선택'},
       el('h2',{text:'연결어 한 장을 선택하세요'}),el('p',{text:'나머지 연결어는 보상과 상점에서 얻을 수 있습니다.'}),
-      el('div',{class:'reward-choices'},choice.cardDefIds.map(cardDefId=>{const model=cardModel({instanceId:'preview.'+cardDefId,cardDefId,polishLevel:0},null,state.version);return el('section',{class:'reward-choice'},wordCard(model,{readonly:true,compact:true}),el('p',{text:{'card.and':'그리고 · 단어와 절을 이어 줍니다.','card.but':'그러나 · 대조되는 절을 이어 줍니다.','card.because':'왜냐하면 · 이유를 나타내는 절을 이어 줍니다.'}[cardDefId]}),button(`${model.surface} 선택`,()=>{view.close();onChooseConnector?.({choiceId:choice.choiceId,entryId:choice.entryId,cardDefId});},'primary',{id:'choose-stage4-'+cardDefId.slice(5)}));})),
+      el('div',{class:'reward-choices'},choice.cardDefIds.map(cardDefId=>{const model=cardModel({instanceId:'preview.'+cardDefId,cardDefId,polishLevel:0},null,state.version,state.wordPolishPolicy);return el('section',{class:'reward-choice'},wordCard(model,{readonly:true,compact:true}),el('p',{text:{'card.and':'그리고 · 단어와 절을 이어 줍니다.','card.but':'그러나 · 대조되는 절을 이어 줍니다.','card.because':'왜냐하면 · 이유를 나타내는 절을 이어 줍니다.'}[cardDefId]}),button(`${model.surface} 선택`,()=>{view.close();onChooseConnector?.({choiceId:choice.choiceId,entryId:choice.entryId,cardDefId});},'primary',{id:'choose-stage4-'+cardDefId.slice(5)}));})),
       el('p',{class:'helper',text:'선택 전에는 카드를 받지 않습니다. 나중에 돌아와 이어서 선택할 수 있습니다.'})):null;
     view=modal(cityChoice?'입장 카드 선택':'입장 연결어 선택',content,{wide:true});
     view.dialog.classList.add('entry-choice-dialog');
@@ -89,7 +89,7 @@ function renderLegacyReward(root, state, { command, onSaves, onDictionary, onLob
   const titles = { CARD_COMMON: '새로운 단어를 발견했습니다', CARD_UNCOMMON: '고급 단어를 발견했습니다', CARD_RARE: '희귀 단어를 발견했습니다',
     CARD_ENHANCE: '한 장의 카드를 연마하세요', CARD_REMOVE: '덱에서 한 장을 제거하세요', RUNE: offer.firstRuneIntro ? '첫 룬을 선택하세요' : '당신의 문장에 룬을 더하세요' };
   const description = { CARD_COMMON: '동일 등급의 후보 중 카드 한 장을 덱에 추가합니다.', CARD_UNCOMMON: '현재 판정 가능한 기본 용법으로 사용할 수 있는 카드입니다.', CARD_RARE: '카드에 등록된 현재 지원 용법으로 사용할 수 있습니다.',
-    CARD_ENHANCE: '연마 단계마다 카드 기본 점수가 +5 증가합니다. 최대 +3까지 강화합니다.', CARD_REMOVE: '선택한 실제 카드 한 장을 덱에서 제거합니다. 원정 사전에는 남습니다.',
+    CARD_ENHANCE: state.wordPolishPolicy?wordPolishSummary(state.wordPolishPolicy):'연마 단계마다 카드 기본 점수가 +5 증가합니다. 최대 +3까지 강화합니다.', CARD_REMOVE: '선택한 실제 카드 한 장을 덱에서 제거합니다. 원정 사전에는 남습니다.',
     RUNE: offer.firstRuneIntro ? '수정은 정확한 문장, 호박은 짧은 문장, 구리는 교환 횟수를 돕습니다.' : '같은 룬은 레벨이 오릅니다. 다른 룬은 빈 슬롯에 장착하거나 기존 룬과 교체합니다.' };
   let pending = false;
   const choose = async (choiceId, options = {}) => {
@@ -128,7 +128,7 @@ function renderLegacyReward(root, state, { command, onSaves, onDictionary, onLob
     }
     const instance = choice.cardInstanceId ? state.cardInstances[choice.cardInstanceId] : { instanceId: `preview.${choice.choiceId}`, cardDefId: choice.cardDefId, polishLevel: 0, specialEffectId: null };
     if (!instance) return el('section', { class: 'reward-target' }, el('p', { text: '현재 덱에 없는 카드입니다.' }));
-    const model = cardModel(instance,null,state.version);
+    const model = cardModel(instance,null,state.version,state.wordPolishPolicy);
     const action = offer.type === 'CARD_ENHANCE' ? (choice.disabled ? '연마 최대 +3' : `연마 +${model.polish + 1}`) : offer.type === 'CARD_REMOVE' ? '이 카드 제거' : '이 카드 선택';
     return el('section', { class: isTargets ? 'reward-target' : 'reward-choice', dataset: { choiceId: choice.choiceId, cardInstanceId: instance.instanceId } },
       wordCard(model, { readonly: true, compact: isTargets }), !isTargets && el('p', { text: model.glossKo }),
@@ -204,8 +204,8 @@ export function renderReward(root,state,handlers={}){
   function runeCard(choice,action){const def=runeForVersion(choice.runeId,state.version);return el('section',{class:'reward-choice',style:`--rune-color:${def.color}`,dataset:{choiceId:choice.choiceId,runeId:choice.runeId}},runeArt(def,{size:'offer'}),el('h3',{text:def.nameKo}),el('small',{text:choice.ownedLevel?`Lv.${choice.ownedLevel} → Lv.${choice.offeredLevel}`:'Lv.1 · 새 룬'}),el('p',{text:runeDescription(def,choice.offeredLevel)}),el('small',{text:runeReadiness(choice.runeId,state)}),button('이 룬 선택',action,'primary'));}
   function showReplacement(choice){modal('교체할 룬을 선택하세요',[el('p',{text:'취소하면 세 후보와 기존 룬이 그대로 유지됩니다.'}),el('div',{class:'reward-choices'},state.runes.orderedInstanceIds.map(id=>{const r=state.runes.instances[id],def=runeForVersion(r.runeId,state.version);return el('section',{class:'reward-choice'},runeArt(def,{size:'offer'}),el('h3',{text:`${def.nameKo} Lv.${r.level}`}),el('p',{text:runeDescription(def,r.level)}),button('이 룬과 교체',()=>choose(choice,{replaceRuneInstanceId:id}),'primary'));})),button('교체 취소',showChoices,'secondary')],{wide:true,onClose:()=>{}});}
   function showTargets(choice){const polish=choice.serviceKind==='POLISH';modal(polish?'연마할 카드 한 장 선택':'제거할 카드 한 장 선택',[
-    el('p',{text:polish?(hasPolishCampaign(state)?'단어는 단계마다 기본 점수 +5, 최대 +3. 운영은 효과를 강화하며 최대 +1입니다.':'연마 단계 +1 · 기본 10점에 단계마다 +5점. 최대 +3.'):'선택한 실제 카드만 제거합니다. 기본 문장 경로를 잃으면 추가 확인을 요청합니다.'}),
-    el('div',{class:'reward-target-grid'},choice.targetCardIds.map(id=>{const instance=state.cardInstances[id],model=cardModel(instance,null,state.version);return el('section',{class:'reward-target',dataset:{targetId:id}},wordCard(model,{readonly:true,compact:true}),polish&&el('p',{text:polishPreview(model)}),button(polish?`+${model.polish} → +${model.polish+1}`:'이 카드 제거',()=>choose(choice,{targetCardInstanceId:id}),'primary'));})),
+    el('p',{text:polish?(state.wordPolishPolicy?wordPolishSummary(state.wordPolishPolicy)+' 운영은 효과를 강화하며 최대 +1입니다.':hasPolishCampaign(state)?'단어는 단계마다 기본 점수 +5, 최대 +3. 운영은 효과를 강화하며 최대 +1입니다.':'연마 단계 +1 · 기본 10점에 단계마다 +5점. 최대 +3.'):'선택한 실제 카드만 제거합니다. 기본 문장 경로를 잃으면 추가 확인을 요청합니다.'}),
+    el('div',{class:'reward-target-grid'},choice.targetCardIds.map(id=>{const instance=state.cardInstances[id],model=cardModel(instance,null,state.version,state.wordPolishPolicy);return el('section',{class:'reward-target',dataset:{targetId:id}},wordCard(model,{readonly:true,compact:true}),polish&&el('p',{text:polishPreview(model)}),button(polish?`+${model.polish} → +${model.polish+1}`:'이 카드 제거',()=>choose(choice,{targetCardInstanceId:id}),'primary'));})),
     button('대상 선택 취소 · 원래 보상',showChoices,'secondary',{id:'cancel-reward-target'})],{wide:true});}
   function showChoices(){const summary=state.combat.victorySummary;
     modal(offer.firstRuneIntro?'첫 룬을 선택하세요':'전투 승리 · 보상 하나를 선택하세요',[
@@ -214,7 +214,7 @@ export function renderReward(root,state,handlers={}){
       el('div',{class:'reward-choices mixed-rewards'},offer.choices.map(choice=>{
         if(choice.kind==='RUNE')return runeCard(choice,()=>choose(choice));
         if(choice.kind==='SERVICE')return el('section',{class:'reward-choice service-choice',dataset:{choiceId:choice.choiceId,serviceKind:choice.serviceKind}},el('div',{class:'service-symbol',text:choice.serviceKind==='POLISH'?'✦':'−'}),el('h3',{text:choice.serviceKind==='POLISH'?'카드 연마':'카드 제거'}),el('p',{text:choice.serviceKind==='POLISH'?'보유 카드 한 장을 +1 연마합니다.':'보유 카드 한 장을 덱에서 제거합니다.'}),button('대상 선택',()=>showTargets(choice),'primary'));
-        const model=cardModel({instanceId:choice.choiceId,cardDefId:choice.cardDefId,polishLevel:0},null,state.version);return el('section',{class:'reward-choice',dataset:{choiceId:choice.choiceId}},wordCard(model,{readonly:true}),el('p',{text:model.descriptionKo??model.glossKo}),button('이 카드 선택',()=>choose(choice),'primary'));
+        const model=cardModel({instanceId:choice.choiceId,cardDefId:choice.cardDefId,polishLevel:0},null,state.version,state.wordPolishPolicy);return el('section',{class:'reward-choice',dataset:{choiceId:choice.choiceId}},wordCard(model,{readonly:true}),el('p',{text:model.descriptionKo??model.glossKo}),button('이 카드 선택',()=>choose(choice),'primary'));
       })),
       el('div',{class:'reward-footer'},button(`건너뛰기 · +${offer.skipGold} 골드`,()=>choose('SKIP'),'secondary',{id:'skip-reward'}),button('저장',onSaves,'quiet'),button('사전',onDictionary,'quiet'))],{wide:true});
   }
@@ -223,5 +223,5 @@ export function renderReward(root,state,handlers={}){
 
 function renderWaterwaysChoice(state,offer,onChoose){
  const submit=(choice,confirmNone=false)=>onChoose?.({offerId:offer.offerId,choice,confirmNone});
- return el('section',{class:'panel waterways-entry-choice','aria-label':'수로도시 입장 선택'},el('h2',{text:'관계사 한 장을 선택하세요'}),el('p',{text:'이미 가지고 있어도 한 장 더 선택할 수 있습니다. 받지 않아도 보상이나 골드를 대신 지급하지 않습니다.'}),el('div',{class:'reward-choices'},...['WHO','WHICH'].map(choice=>{const lemma=choice.toLowerCase(),model=cardModel({instanceId:'preview.'+lemma,cardDefId:'card.'+lemma,polishLevel:0},null,state.version);return el('section',{class:'reward-choice'},wordCard(model,{readonly:true,compact:true}),el('p',{text:'현재 보유 '+offer.ownedCounts[lemma]+'장'}),button(lemma+' 선택',()=>submit(choice),'primary',{id:'choose-stage8-'+lemma}));}),el('section',{class:'reward-choice'},el('h3',{text:'받지 않기'}),el('p',{text:'현재 that '+offer.ownedCounts.that+'장 · 기존 덱으로 진행합니다.'}),button('받지 않기',()=>offer.needsNoneConfirmation?confirmDialog('관계사 없이 진행할까요?','현재 who·which·that이 없습니다. 고대 수호대장은 한 문장 안의 주격·목적격 관계절을 요구하며, 보스 입장 시 카드를 대신 지급하지 않습니다.','그대로 진행',()=>submit('NONE',true)):submit('NONE'),'secondary',{id:'choose-stage8-none'}))));
+ return el('section',{class:'panel waterways-entry-choice','aria-label':'수로도시 입장 선택'},el('h2',{text:'관계사 한 장을 선택하세요'}),el('p',{text:'이미 가지고 있어도 한 장 더 선택할 수 있습니다. 받지 않아도 보상이나 골드를 대신 지급하지 않습니다.'}),el('div',{class:'reward-choices'},...['WHO','WHICH'].map(choice=>{const lemma=choice.toLowerCase(),model=cardModel({instanceId:'preview.'+lemma,cardDefId:'card.'+lemma,polishLevel:0},null,state.version,state.wordPolishPolicy);return el('section',{class:'reward-choice'},wordCard(model,{readonly:true,compact:true}),el('p',{text:'현재 보유 '+offer.ownedCounts[lemma]+'장'}),button(lemma+' 선택',()=>submit(choice),'primary',{id:'choose-stage8-'+lemma}));}),el('section',{class:'reward-choice'},el('h3',{text:'받지 않기'}),el('p',{text:'현재 that '+offer.ownedCounts.that+'장 · 기존 덱으로 진행합니다.'}),button('받지 않기',()=>offer.needsNoneConfirmation?confirmDialog('관계사 없이 진행할까요?','현재 who·which·that이 없습니다. 고대 수호대장은 한 문장 안의 주격·목적격 관계절을 요구하며, 보스 입장 시 카드를 대신 지급하지 않습니다.','그대로 진행',()=>submit('NONE',true)):submit('NONE'),'secondary',{id:'choose-stage8-none'}))));
 }

@@ -1,3 +1,4 @@
+import {validateWordPolishPolicy} from '../data/wordPolishPolicy.js';
 import {validatePlayFeedbackPolicy,hasPlayFeedback,PLAY_FEEDBACK_RULESET} from '../data/playFeedbackPolicy.js';
 import {validateClauseThreadsRun} from '../game/clauseThreadsState.js';
 import {validateCommaTool} from '../game/commaTool.js';
@@ -122,7 +123,7 @@ export function validateRunState(run,registry) {
   record(run,'저장');
   if(!registry?.cardById||!registry?.formById)fail('단어 데이터가 준비되지 않았습니다.');
   if(!supportedVersion(run.version))fail('지원하지 않는 저장 버전입니다.');
-  validatePlayFeedbackPolicy(run);registry=registryForVersion(run.version);validateTutorial(run);validateCommaTool(run);
+  validateWordPolishPolicy(run);validatePlayFeedbackPolicy(run);registry=registryForVersion(run.version);validateTutorial(run);validateCommaTool(run);
   const finale=hasFinaleCampaign(run),corridor=hasCorridorCampaign(run),library=hasLibraryCampaign(run),waterways=hasWaterwaysCampaign(run),ember=hasEmberCampaign(run),snow=hasSnowCampaign(run),desert=hasDesertCampaign(run),sky=hasSkyCampaign(run),currentCampaign=isCurrentCampaign(run),time=hasTimeCampaign(run);
   const runeInScope=id=>Boolean(runeForVersion(id,run.version)?.runtimeReady)&&(!currentCampaign||run.contentManifest?.runeIds?.includes(id))&&(['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)||id!=='rune.svoo'||currentCampaign&&[...(run.eligibility?.runStartUnlockBaseline??[]),...(run.eligibility?.runOwnUnlocks??[])].includes(id));
   if(typeof run.runId!=='string'||!run.runId||run.runId.length>200)fail('원정 ID가 없습니다.');

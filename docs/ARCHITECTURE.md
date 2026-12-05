@@ -1,3 +1,10 @@
+# 0.18.1 연마 정책과 표시 경계
+
+- `wordPolishPolicy`는 새 원정 시에만 선택한다. top-level/contentManifest/공격의 balance/최고 공격 정책 간 일치를 검증하고 정책 없는 구저장을 기존 값으로 읽는다. 새 WORD 기여는 단일 `wordCardScore`/`wordPolishBonus`가 계산한다. 문법·룬·보스 수식은 그대로다.
+- `RunController`가 정산하고 `transactionFeedback`는 성공 전후 카드와 영수증을 검증해 표시만 한다. 구 공격의 연마 표시도 확정된 snapshot에서만 읽고 기록에 쓰지 않는다. 게임 RNG나 상태를 다시 변경하지 않는다.
+- scoreOverlay는 실제 조합대 첫 줄/가시 영역에 독립 배치하고 after값을 heat tier에 적용한다. 기존 runeFX 예산·cleanup/SFX 버스를 공유하며 BGM과 분리한다. 새 모바일 공격 rail은 동일 버튼 노드를 이동한다.
+- Firestore 정책/스키마는 그대로이며 구/신 점수의 경쟁 조건 차이는 [보고서](SCORE_HEAT_COMBAT_POLISH_0.18.1_REPORT.md)에 남긴다.
+
 # 0.16.1 Firestore Top50 경계
 
 - `hallOfFame`는 실제 DEFEAT/CONTENT_COMPLETE에서 로컬 최고 기록과 종료 근거를 먼저 저장한다. 네트워크는 결과/엔딩 표시를 기다리게 하지 않는다. 기존 전투·보상 상태 커밋은 계속 RunController만 수행한다.

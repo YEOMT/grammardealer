@@ -43,7 +43,7 @@ export function openDeck(state, kind = 'all') {
   const ids = [...(isDraw ? state.combat?.drawIds ?? [] : isDiscard ? state.combat?.discardIds ?? [] : isExhausted ? state.combat?.exhaustedIds??[] : state.activeCardIds)];
   const models = ids.filter(id => state.cardInstances[id]).map(id => {
     const selection = state.combat?.sentenceSlots.find(slot => slot.cardInstanceId === id)?.selection;
-    return cardModel(state.cardInstances[id], selection,state.version);
+    return cardModel(state.cardInstances[id], selection,state.version,state.wordPolishPolicy);
   });
   if (!isDiscard) models.sort((a, b) => (a.lexeme?.lemma??a.surface).localeCompare(b.lexeme?.lemma??b.surface, 'en') || b.polish - a.polish);
   const countByLexeme = new Map();
@@ -242,6 +242,6 @@ export function openSaves({ store, profile, state, onLoad }) {
 }
 
 function operationSection(state){
- const models=(state?.activeCardIds??[]).map(id=>cardModel(state.cardInstances[id],null,state.version)).filter(m=>m.cardKind==='OPERATION');
+ const models=(state?.activeCardIds??[]).map(id=>cardModel(state.cardInstances[id],null,state.version,state.wordPolishPolicy)).filter(m=>m.cardKind==='OPERATION');
  if(!models.length)return null;return el('section',{class:'operation-deck-section'},el('h3',{text:'운영 카드 · 단어 사전과 별도'}),small(['0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(state.version)?'손패의 사용 버튼으로 사용합니다. 턴·교환을 소모하지 않습니다. 영구 운영은 최대 +1이며 카드에 표시한 획득 수와 사용 후 이동을 따릅니다.':'손패의 사용 버튼으로 사용합니다. 턴·교환을 소모하지 않으며 다음 전투에 돌아옵니다. 운영 카드는 연마할 수 없습니다.'),el('div',{class:'deck-grid'},models.map(m=>el('div',{},wordCard(m,{readonly:true}),small(zoneOf(state,m.id))))));
 }

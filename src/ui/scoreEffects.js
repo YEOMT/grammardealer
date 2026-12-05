@@ -10,7 +10,8 @@ export function createScoreEffects(root,display=()=>({})){
  const release=n=>{particles.delete(n);n.remove();if(pool.length<48&&!pool.includes(n))pool.push(n);};
  const animate=(node,frames,options)=>{
   if(!node?.animate||settings.effectsOff||settings.reducedMotion)return;
-  const a=node.animate(frames,{duration:280,easing:'ease-out',...options});animations.add(a);
+  const timing={duration:280,easing:'ease-out',...options};timing.duration/=settings.speed??1;if(timing.delay)timing.delay/=settings.speed??1;
+  const a=node.animate(frames,timing);animations.add(a);
   a.finished.catch(()=>{}).finally(()=>{animations.delete(a);a.cancel();});return a;
  };
  const clear=()=>{for(const a of animations)a.cancel();animations.clear();for(const n of particles)n.remove();particles.clear();root.querySelectorAll('.evidence-static,.combo-static').forEach(n=>n.classList.remove('evidence-static','combo-static'));root.querySelectorAll('[data-feedback]').forEach(n=>{delete n.dataset.feedback;delete n.dataset.comboTier;n.style.removeProperty('color');n.style.removeProperty('text-shadow');});};
@@ -36,6 +37,20 @@ export function createScoreEffects(root,display=()=>({})){
     animate(visual,[{transform:'translateY(0) scale(1) rotate(0)'},{transform:'translateY(1px) scale(.97)',offset:.18},{transform:`translateY(${meaningful?-4:-2}px) scale(${meaningful?1.045:1.02}) rotate(${meaningful?(i%2?1.2:-1.2):0}deg)`,offset:.46},{transform:'translateY(1px) scale(.99) rotate(0)',offset:.72},{transform:'translateY(0) scale(1) rotate(0)'}],{delay:Math.min(90,i*18)});
    });
    const summary=root.querySelector('[data-presentation="sentence-summary"]');if(hidden&&summary){summary.classList.add('evidence-static');summary.dataset.evidenceCount=String(hidden);}
+   // Only a positive, committed physical WORD contribution can produce polish feedback.
+   if(event.phase==='CARD_BASE'&&event.polishLevel>0&&event.polishBonus>0&&event.after>event.before){
+    const level=Math.min(3,event.polishLevel),target=score?.getBoundingClientRect();
+    for(const id of ids){const card=[...root.querySelectorAll('.combat-sentence [data-card-id]')].find(n=>n.dataset.cardId===id);if(!card)continue;
+     const badge=card.querySelector('.polish-badge'),visual=card.querySelector('.card-motion')??card;
+     animate(visual,[{filter:'brightness(1)'},{filter:`brightness(${1.2+level*.12})`,boxShadow:`0 0 ${6+level*3}px #e8c579`,offset:.4},{filter:'brightness(1)'}],{duration:240});
+     animate(badge,[{filter:'brightness(1)'},{filter:'brightness(1.8)',textShadow:'0 0 6px #f5d78d',offset:.4},{filter:'brightness(1)'}],{duration:260});
+     if(!target||settings.effectsOff||settings.reducedMotion)continue;
+     const from=card.getBoundingClientRect(),limit=runeFxBudget(root.ownerDocument),available=Math.min(level,Math.max(0,limit-document.querySelectorAll('.combo-particle,.rune-fx-node').length));
+     for(let i=0;i<available;i++){const n=pool.pop()??document.createElement('i');n.className='combo-particle polish-score-particle';n.dataset.cardId=id;n.setAttribute('aria-hidden','true');n.style.left=(from.left+from.width/2)+'px';n.style.top=(from.top+6)+'px';n.style.background='#ead091';(document.fullscreenElement??document.body).append(n);particles.add(n);
+      const dx=target.left+target.width/2-from.left-from.width/2,dy=target.top+target.height/2-from.top-6,a=animate(n,[{opacity:.8,transform:'translate(0,0) scale(1)'},{opacity:0,transform:`translate(${dx+i*3}px,${dy}px) scale(.3)`}],{duration:260});if(a)a.finished.catch(()=>{}).finally(()=>release(n));else release(n);
+     }
+    }
+   }
    if(!meaningful||settings.effectsOff||settings.reducedMotion||!score)return;
    const limit=runeFxBudget(root.ownerDocument),rect=score.getBoundingClientRect();
    const available=Math.min(feel.particles,Math.max(0,limit-document.querySelectorAll('.combo-particle,.rune-fx-node').length));

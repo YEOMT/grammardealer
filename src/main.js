@@ -31,6 +31,9 @@ import './ui/battleRefinement.css';
 import './ui/regionalIdentity.css';
 import './ui/runeArt.css';
 import './ui/runeFX.css';
+import './ui/polishFeedback0181.css';
+import './ui/combatPolish0181.css';
+import './ui/scoreHeat0181.css';
 import {resourceRuneCues} from './ui/resourceRuneCues.js';
 import {playResourceRune} from './ui/runeFX.js';
 import {createFirstPreparationGate,firstPreparationContext} from './ui/firstPreparation.js';
@@ -157,7 +160,7 @@ async function runCommand(command){
   if(['CLEAR_SENTENCE','ADD_CARD','RETURN_CARD','SET_FORM','SWAP_CARDS','REORDER_SENTENCE','EXCHANGE','UNDO'].includes(command.type))audio.play('card');
   if(result.rewardEffect||['SHOP_BUY','SHOP_SERVICE'].includes(command.type)){
     document.querySelectorAll('dialog.app-dialog').forEach(d=>d.close());
-    render();showTransactionFeedback(root,before,after,result,command);return result;
+    render();const feedback=showTransactionFeedback(root,before,after,result,command,{...settings(),audio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});const prior=cleanup;cleanup=()=>{feedback();prior();};return result;
   }
   if(result.cardMovement){
     const epoch=++presentationEpoch,owner=controller;presenting=true;presentationAbort=new AbortController();
