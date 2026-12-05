@@ -1,3 +1,4 @@
+import {runeArt} from './runeArt.js';
 import {resolvePresentationRegion} from '../services/presentationRegion.js';
 import {regionBonusSummary} from './targetGrammar.js';
 import {preparationGuide,battleLearningGuide} from '../data/battleLearningGuide.js';
@@ -106,7 +107,7 @@ function renderLegacyReward(root, state, { command, onSaves, onDictionary, onLob
     const replacementCards = state.runes.orderedInstanceIds.map((instanceId) => {
       const instance = state.runes.instances[instanceId], definition = runeForVersion(instance.runeId,state.version);
       return el('section', { class: 'reward-choice', style: `--rune-color:${definition.color}` },
-        el('div', { class: 'reward-gem', text: '◆' }), el('h3', { text: definition.nameKo }),
+        runeArt(definition,{size:'offer'}), el('h3', { text: definition.nameKo }),
         el('p', { text: `Lv.${instance.level} · ${runeDescription(definition, instance.level)}` }),
         button('이 룬과 교체', () => { dialog.close(); choose(choiceId, { replaceRuneInstanceId: instanceId }); }, 'primary', { 'aria-label': `${definition.nameKo}와 교체` }));
     });
@@ -120,7 +121,7 @@ function renderLegacyReward(root, state, { command, onSaves, onDictionary, onLob
       const old = state.runes.orderedInstanceIds.map((id) => state.runes.instances[id]).find((entry) => entry.runeId === choice.runeId);
       const level = (old?.level ?? 0) + 1;
       return el('section', { class: 'reward-choice', style: `--rune-color:${definition.color}`, dataset: { choiceId: choice.choiceId, runeId: choice.runeId } },
-        el('div', { class: 'reward-gem', text: '◆' }), el('h3', { text: definition.nameKo }),
+        runeArt(definition,{size:'offer'}), el('h3', { text: definition.nameKo }),
         el('small', { text: old ? `Lv.${old.level} → Lv.${level}` : 'Lv.1 · 새 룬' }),
         el('p', { text: runeDescription(definition, level) }),
         button(old ? '레벨 올리기' : '이 룬 선택', () => choose(choice.choiceId), 'primary', { 'aria-label': `${definition.nameKo} 선택`, disabled: choice.disabled }));
@@ -200,8 +201,8 @@ export function renderReward(root,state,handlers={}){
       else if(!result?.ok&&result?.message)toast(result.message);
     }finally{pending=false;}
   }
-  function runeCard(choice,action){const def=runeForVersion(choice.runeId,state.version);return el('section',{class:'reward-choice',style:`--rune-color:${def.color}`,dataset:{choiceId:choice.choiceId,runeId:choice.runeId}},el('div',{class:'reward-gem'+(def.id==='rune.longSentence'&&def.rarity==='RARE'?' diamond-gem':''),text:'◆'}),el('h3',{text:def.nameKo}),el('small',{text:choice.ownedLevel?`Lv.${choice.ownedLevel} → Lv.${choice.offeredLevel}`:'Lv.1 · 새 룬'}),el('p',{text:runeDescription(def,choice.offeredLevel)}),el('small',{text:runeReadiness(choice.runeId,state)}),button('이 룬 선택',action,'primary'));}
-  function showReplacement(choice){modal('교체할 룬을 선택하세요',[el('p',{text:'취소하면 세 후보와 기존 룬이 그대로 유지됩니다.'}),el('div',{class:'reward-choices'},state.runes.orderedInstanceIds.map(id=>{const r=state.runes.instances[id],def=runeForVersion(r.runeId,state.version);return el('section',{class:'reward-choice'},el('h3',{text:`${def.nameKo} Lv.${r.level}`}),el('p',{text:runeDescription(def,r.level)}),button('이 룬과 교체',()=>choose(choice,{replaceRuneInstanceId:id}),'primary'));})),button('교체 취소',showChoices,'secondary')],{wide:true,onClose:()=>{}});}
+  function runeCard(choice,action){const def=runeForVersion(choice.runeId,state.version);return el('section',{class:'reward-choice',style:`--rune-color:${def.color}`,dataset:{choiceId:choice.choiceId,runeId:choice.runeId}},runeArt(def,{size:'offer'}),el('h3',{text:def.nameKo}),el('small',{text:choice.ownedLevel?`Lv.${choice.ownedLevel} → Lv.${choice.offeredLevel}`:'Lv.1 · 새 룬'}),el('p',{text:runeDescription(def,choice.offeredLevel)}),el('small',{text:runeReadiness(choice.runeId,state)}),button('이 룬 선택',action,'primary'));}
+  function showReplacement(choice){modal('교체할 룬을 선택하세요',[el('p',{text:'취소하면 세 후보와 기존 룬이 그대로 유지됩니다.'}),el('div',{class:'reward-choices'},state.runes.orderedInstanceIds.map(id=>{const r=state.runes.instances[id],def=runeForVersion(r.runeId,state.version);return el('section',{class:'reward-choice'},runeArt(def,{size:'offer'}),el('h3',{text:`${def.nameKo} Lv.${r.level}`}),el('p',{text:runeDescription(def,r.level)}),button('이 룬과 교체',()=>choose(choice,{replaceRuneInstanceId:id}),'primary'));})),button('교체 취소',showChoices,'secondary')],{wide:true,onClose:()=>{}});}
   function showTargets(choice){const polish=choice.serviceKind==='POLISH';modal(polish?'연마할 카드 한 장 선택':'제거할 카드 한 장 선택',[
     el('p',{text:polish?(hasPolishCampaign(state)?'단어는 단계마다 기본 점수 +5, 최대 +3. 운영은 효과를 강화하며 최대 +1입니다.':'연마 단계 +1 · 기본 10점에 단계마다 +5점. 최대 +3.'):'선택한 실제 카드만 제거합니다. 기본 문장 경로를 잃으면 추가 확인을 요청합니다.'}),
     el('div',{class:'reward-target-grid'},choice.targetCardIds.map(id=>{const instance=state.cardInstances[id],model=cardModel(instance,null,state.version);return el('section',{class:'reward-target',dataset:{targetId:id}},wordCard(model,{readonly:true,compact:true}),polish&&el('p',{text:polishPreview(model)}),button(polish?`+${model.polish} → +${model.polish+1}`:'이 카드 제거',()=>choose(choice,{targetCardInstanceId:id}),'primary'));})),

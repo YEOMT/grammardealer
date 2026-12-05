@@ -1,3 +1,4 @@
+import {runeArt} from './runeArt.js';
 import {resolvePresentationRegion} from '../services/presentationRegion.js';
 import {sceneBackdrop} from '../services/sceneAssets.js';
 import {stageForRun} from '../data/stages.js';
@@ -47,7 +48,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
       el('p',{text:'구매는 교체 대상을 확정한 뒤 한 번만 처리합니다. 취소하면 룬·골드·상품이 그대로 유지됩니다.'}),
       el('div',{class:'reward-choices'},state.runes.orderedInstanceIds.map(id=>{
         const rune=state.runes.instances[id],def=runeForVersion(rune.runeId,state.version);
-        return el('section',{class:'reward-choice',style:`--rune-color:${def.color}`},el('h3',{text:`${def.nameKo} Lv.${rune.level}`}),
+        return el('section',{class:'reward-choice',style:`--rune-color:${def.color}`},runeArt(def,{size:'offer'}),el('h3',{text:`${def.nameKo} Lv.${rune.level}`}),
           el('p',{text:runeDescription(def,rune.level)}),button('이 룬과 교체',()=>buy(item,{replaceRuneInstanceId:id}),'primary',{'aria-label':`${def.nameKo}와 교체`}));
       })),button('교체 취소',()=>view.close(),'secondary',{id:'cancel-shop-replacement'})],{wide:true});
   }
@@ -77,7 +78,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
     if(item.kind==='RUNE'){
       const def=runeForVersion(item.runeId,state.version),owned=state.runes.orderedInstanceIds.map(id=>state.runes.instances[id]).find(r=>r.runeId===item.runeId);
       const level=owned?.level??0,nextLevel=Math.min(3,level+1);
-      detail=[el('div',{class:'reward-gem'+(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(state.version)&&def.id==='rune.longSentence'?' diamond-gem':''),text:'◆',style:`color:${def.color}`}),el('h2',{text:def.nameKo}),
+      detail=[runeArt(def,{size:'offer'}),el('h2',{text:def.nameKo}),
         el('strong',{text:item.purchased?`구매한 룬 · Lv.${item.offeredLevel}`:level?`Lv.${level} → Lv.${nextLevel}`:'새 룬 · Lv.1'}),
         !item.purchased&&level>0&&el('small',{text:`현재: ${runeDescription(def,level)}`}),el('p',{text:`${item.purchased?'구매 효과':'획득 후'}: ${runeDescription(def,item.purchased?item.offeredLevel:nextLevel)}`}),el('small',{text:runeReadiness(item.runeId,state)})];
     }else{

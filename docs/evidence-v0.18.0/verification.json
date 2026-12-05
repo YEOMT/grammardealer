@@ -1,0 +1,77 @@
+{
+  "unit": {
+    "command": "npm.cmd test",
+    "exitCode": 0,
+    "pass": 2103,
+    "fail": 0,
+    "skip": 0
+  },
+  "data": {
+    "command": "npm.cmd run validate:data",
+    "exitCode": 0,
+    "checks": 3668
+  },
+  "build": {
+    "command": "npm.cmd run build",
+    "exitCode": 0
+  },
+  "themes": {
+    "status": "PASS",
+    "combatContexts": 13,
+    "hallRequests": 0
+  },
+  "art": {
+    "status": "PASS",
+    "decodedImages": 22
+  },
+  "fx": {
+    "status": "PASS",
+    "parserScoreGroups": 57,
+    "resourceRunes": 3,
+    "stress": [
+      {
+        "kind": "display stress replay of actual committed event values; not natural play",
+        "frames": 31,
+        "p95ms": 33.400000000001455,
+        "peak": 24,
+        "remaining": 0
+      },
+      {
+        "kind": "display stress replay of actual committed event values; not natural play",
+        "frames": 22,
+        "p95ms": 66.70000000000073,
+        "peak": 24,
+        "remaining": 0
+      }
+    ]
+  },
+  "layout": {
+    "status": "PASS",
+    "identicalBeforeAfterViewports": 11
+  },
+  "tutorial": {
+    "firstExitCode": 1,
+    "firstFailure": "cue4 to5 timeout; not reproduced, cause unconfirmed",
+    "unchangedRecheckExitCode": 0,
+    "checks": 54,
+    "focusedReplays": 6
+  },
+  "boss": {
+    "scope": "Designated registered deck and piles; current RunController resumes a 0.12.1 policy run. Actual Deep SUBMIT, presentation, FINISH; not a natural campaign.",
+    "status": "PASS",
+    "finalPower": 2287,
+    "hpBefore": 6000,
+    "hpAfter": 3713,
+    "turnsBefore": 6,
+    "turnsAfter": 5,
+    "impacts": 1,
+    "peak": 36,
+    "remaining": 0,
+    "stateUnchangedByPresentation": true,
+    "duplicateSubmitUnchanged": true,
+    "duplicateFinishUnchanged": true,
+    "ownedUnchanged": true
+  },
+  "physicalDevices": "NOT RUN",
+  "humanListening": "NOT RUN"
+}

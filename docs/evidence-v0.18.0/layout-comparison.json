@@ -1,0 +1,379 @@
+{
+  "baseline": "4f8af915fdd635ac80e928c0d2d3d6ebf75ef37b",
+  "rows": [
+    {
+      "screen": "pc1920",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "hand": {
+        "x": 350.796875,
+        "y": 968,
+        "w": 114.640625,
+        "h": 102,
+        "right": 465.4375,
+        "bottom": 1070
+      },
+      "board": {
+        "x": 387.78125,
+        "y": 675,
+        "w": 91.703125,
+        "h": 98,
+        "right": 479.484375,
+        "bottom": 773
+      },
+      "stage": {
+        "x": 12,
+        "y": 52,
+        "w": 1896,
+        "h": 585,
+        "right": 1908,
+        "bottom": 637
+      },
+      "gap": 10,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "pc1440",
+      "viewport": [
+        1440,
+        900
+      ],
+      "hand": {
+        "x": 228.453125,
+        "y": 788,
+        "w": 91.109375,
+        "h": 102,
+        "right": 319.5625,
+        "bottom": 890
+      },
+      "board": {
+        "x": 260.640625,
+        "y": 495,
+        "w": 72.890625,
+        "h": 98,
+        "right": 333.53125,
+        "bottom": 593
+      },
+      "stage": {
+        "x": 12,
+        "y": 52,
+        "w": 1416,
+        "h": 405,
+        "right": 1428,
+        "bottom": 457
+      },
+      "gap": 10,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "pc1280",
+      "viewport": [
+        1280,
+        720
+      ],
+      "hand": {
+        "x": 187.59375,
+        "y": 608,
+        "w": 83.28125,
+        "h": 102,
+        "right": 270.875,
+        "bottom": 710
+      },
+      "board": {
+        "x": 218.25,
+        "y": 325,
+        "w": 66.625,
+        "h": 98,
+        "right": 284.875,
+        "bottom": 423
+      },
+      "stage": {
+        "x": 12,
+        "y": 41,
+        "w": 1256,
+        "h": 250,
+        "right": 1268,
+        "bottom": 291
+      },
+      "gap": 10,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "tablet1366",
+      "viewport": [
+        1366,
+        1024
+      ],
+      "hand": {
+        "x": 223.078125,
+        "y": 920,
+        "w": 87.484375,
+        "h": 96,
+        "right": 310.5625,
+        "bottom": 1016
+      },
+      "board": {
+        "x": 252.078125,
+        "y": 661,
+        "w": 69.984375,
+        "h": 86,
+        "right": 322.0625,
+        "bottom": 747
+      },
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "w": 1342,
+        "h": 595,
+        "right": 1354,
+        "bottom": 627
+      },
+      "gap": 8,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "tablet1180",
+      "viewport": [
+        1180,
+        820
+      ],
+      "hand": {
+        "x": 175.625,
+        "y": 716,
+        "w": 78.375,
+        "h": 96,
+        "right": 254,
+        "bottom": 812
+      },
+      "board": {
+        "x": 189.546875,
+        "y": 457,
+        "w": 62.703125,
+        "h": 86,
+        "right": 252.25,
+        "bottom": 543
+      },
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "w": 1156,
+        "h": 391,
+        "right": 1168,
+        "bottom": 423
+      },
+      "gap": 8,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "tablet1024",
+      "viewport": [
+        1024,
+        768
+      ],
+      "hand": {
+        "x": 143.25,
+        "y": 664,
+        "w": 77.5,
+        "h": 96,
+        "right": 220.75,
+        "bottom": 760
+      },
+      "board": {
+        "x": 123,
+        "y": 405,
+        "w": 62,
+        "h": 86,
+        "right": 185,
+        "bottom": 491
+      },
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "w": 1000,
+        "h": 339,
+        "right": 1012,
+        "bottom": 371
+      },
+      "gap": 8,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "tablet600",
+      "viewport": [
+        1024,
+        600
+      ],
+      "hand": {
+        "x": 143.25,
+        "y": 496,
+        "w": 77.5,
+        "h": 96,
+        "right": 220.75,
+        "bottom": 592
+      },
+      "board": {
+        "x": 123,
+        "y": 237,
+        "w": 62,
+        "h": 86,
+        "right": 185,
+        "bottom": 323
+      },
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "w": 1000,
+        "h": 171,
+        "right": 1012,
+        "bottom": 203
+      },
+      "gap": 8,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "phone844",
+      "viewport": [
+        844,
+        390
+      ],
+      "hand": {
+        "x": 118,
+        "y": 306,
+        "w": 88,
+        "h": 76,
+        "right": 206,
+        "bottom": 382
+      },
+      "board": {
+        "x": 85.21875,
+        "y": 155,
+        "w": 73.84375,
+        "h": 64,
+        "right": 159.0625,
+        "bottom": 219
+      },
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "w": 832,
+        "h": 123,
+        "right": 838,
+        "bottom": 149
+      },
+      "gap": 8,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "phone310",
+      "viewport": [
+        844,
+        310
+      ],
+      "hand": {
+        "x": 118,
+        "y": 226,
+        "w": 88,
+        "h": 76,
+        "right": 206,
+        "bottom": 302
+      },
+      "board": {
+        "x": 85.21875,
+        "y": 106,
+        "w": 73.84375,
+        "h": 64,
+        "right": 159.0625,
+        "bottom": 170
+      },
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "w": 832,
+        "h": 74,
+        "right": 838,
+        "bottom": 100
+      },
+      "gap": 8,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "phone932",
+      "viewport": [
+        932,
+        430
+      ],
+      "hand": {
+        "x": 116,
+        "y": 346,
+        "w": 88,
+        "h": 76,
+        "right": 204,
+        "bottom": 422
+      },
+      "board": {
+        "x": 92,
+        "y": 195,
+        "w": 84,
+        "h": 64,
+        "right": 176,
+        "bottom": 259
+      },
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "w": 920,
+        "h": 163,
+        "right": 926,
+        "bottom": 189
+      },
+      "gap": 8,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    },
+    {
+      "screen": "phone667",
+      "viewport": [
+        667,
+        375
+      ],
+      "hand": {
+        "x": 121.5,
+        "y": 291,
+        "w": 88,
+        "h": 76,
+        "right": 209.5,
+        "bottom": 367
+      },
+      "board": {
+        "x": 78.046875,
+        "y": 140,
+        "w": 71.484375,
+        "h": 64,
+        "right": 149.53125,
+        "bottom": 204
+      },
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "w": 655,
+        "h": 108,
+        "right": 661,
+        "bottom": 134
+      },
+      "gap": 8,
+      "unchangedCardWidthsHeightsFontsScales": true,
+      "unchangedStageMiddleBoardHandBounds": true
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "source": "Syntax_Atlas_Rune_Icons.zip",
+  "sourceSha256": "e21f1d0aa3460222317836f9b78bc1be4dbeda170cf0cede0a5125794c9b0e11",
+  "files": [
+    {
+      "id": "rune.short",
+      "nameKo": "호박 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.short.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "905c54a9703aa0813254d35edfa232e18604da9a392d6e7a7b9627c62269f135"
+    },
+    {
+      "id": "rune.sv",
+      "nameKo": "루비 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.sv.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "1d8699497cf17277a82f7e231ae74f2019a2ccddd3753416d9bd574037f08674"
+    },
+    {
+      "id": "rune.svc",
+      "nameKo": "사파이어 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.svc.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "5bb85967d9591f270f7a1ee23285d31acd844a2fea979f322c56b1e997d098e4"
+    },
+    {
+      "id": "rune.svo",
+      "nameKo": "에메랄드 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.svo.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "8f3b2a89a7aeddb7849d93b3a4720c13f0d589b6a9485cb1e02189e58a89f507"
+    },
+    {
+      "id": "rune.perfectSentence",
+      "nameKo": "수정 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.perfectSentence.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "e0d3d7cde3839166bed2de6f47e249074fa10a3bb2aef55c81a8b37692fa3fbc"
+    },
+    {
+      "id": "rune.adverbs",
+      "nameKo": "비취 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.adverbs.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "c313f42d26a4f5e417c63a8e179ff881001459f696daaac7eaf114843149d35e"
+    },
+    {
+      "id": "rune.polished",
+      "nameKo": "철 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.polished.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "4d0a58d3eb51830529b389ca7b81bf39bc18d818e1bfc3a50eff10b352a5aceb"
+    },
+    {
+      "id": "rune.openingHand",
+      "nameKo": "금빛 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.openingHand.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "360e7367891e757c7edd80e0aab04a1a6cdffc3fda2d16e1498ff84004204ac4"
+    },
+    {
+      "id": "rune.handSize",
+      "nameKo": "옥 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.handSize.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "43aaf317720666755564ef9a1704dd85397e79484950732a4701b195ee0ada94"
+    },
+    {
+      "id": "rune.discards",
+      "nameKo": "구리 룬",
+      "rarity": "UNCOMMON",
+      "file": "assets/runes/rune.discards.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "9852d3fcfc5dd63728bcb0d3fcabed0179b24672d6f427cf5e5655b9abea2145"
+    },
+    {
+      "id": "rune.svoo",
+      "nameKo": "토파즈 룬",
+      "rarity": "UNCOMMON",
+      "file": "assets/runes/rune.svoo.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "add35507f77ecadf9c92adf046b37d9f5441aac337cc968f79b34c6bd65596e7"
+    },
+    {
+      "id": "rune.longSentence",
+      "nameKo": "다이아몬드 룬",
+      "rarity": "RARE",
+      "file": "assets/runes/rune.longSentence.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "eb5405b4f67787a09dbf3dd7c06328333406e536203df65c9abab268cbf5d9b2"
+    },
+    {
+      "id": "rune.past",
+      "nameKo": "화석 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.past.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "2a1c6a60219d0cb5d1b52a2ad82bfb68219d8f9bcd4a98e521853712b48cda63"
+    },
+    {
+      "id": "rune.progressive",
+      "nameKo": "석영 룬",
+      "rarity": "COMMON",
+      "file": "assets/runes/rune.progressive.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "919a681db60cb7a2f6d0c8214e79428489b3026c1c67a0fe3bf9dc142d55e4a2"
+    },
+    {
+      "id": "rune.svoc",
+      "nameKo": "가넷 룬",
+      "rarity": "UNCOMMON",
+      "file": "assets/runes/rune.svoc.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "a0941ee1de7a1fb54763441cc843c95f72c11030db9759ee1f1ee999dc2a39e9"
+    },
+    {
+      "id": "rune.presentPerfect",
+      "nameKo": "백금 룬",
+      "rarity": "UNCOMMON",
+      "file": "assets/runes/rune.presentPerfect.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "da2f05cc8ad8eb9730e60aa9c83b879f99ff2f786b882abd0199acfb54a7b7ec"
+    },
+    {
+      "id": "rune.clauseLink",
+      "nameKo": "라피스 룬",
+      "rarity": "UNCOMMON",
+      "file": "assets/runes/rune.clauseLink.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "006f31323922c7fffcfea34054501afdc5ec16a9c5323bf152a4cd9442269c8b"
+    },
+    {
+      "id": "rune.infinitive",
+      "nameKo": "아쿠아마린 룬",
+      "rarity": "UNCOMMON",
+      "file": "assets/runes/rune.infinitive.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "17d7b592e684822b1f242a7e80cc91e6f36565d00429d04df4124b13d2a558ac"
+    },
+    {
+      "id": "rune.gerund",
+      "nameKo": "자수정 룬",
+      "rarity": "UNCOMMON",
+      "file": "assets/runes/rune.gerund.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "ed027cbde05be8259ddb465c98856f0fd6e994779c5b853abea530b04eb32809"
+    },
+    {
+      "id": "rune.passive",
+      "nameKo": "흑요석 룬",
+      "rarity": "RARE",
+      "file": "assets/runes/rune.passive.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "2c6ebc13d385472cc5887bb3c607fbefb993ca8007a3ce42da7dd52048532b9d"
+    },
+    {
+      "id": "rune.relative",
+      "nameKo": "아다만티움 룬",
+      "rarity": "RARE",
+      "file": "assets/runes/rune.relative.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "fc6139a39ee15e5d24d5dc1f1a854cc51062a245c9c8910e2c77936c2e01354e"
+    },
+    {
+      "id": "rune.unrealPresent",
+      "nameKo": "미스릴 룬",
+      "rarity": "RARE",
+      "file": "assets/runes/rune.unrealPresent.png",
+      "width": 120,
+      "height": 120,
+      "mode": "RGBA",
+      "sha256": "0362386849062ec2b31cc9d55ddd951992faf977f0f1ad745446733e0362c1b3"
+    }
+  ]
+}

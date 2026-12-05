@@ -13,6 +13,14 @@ const TYPES = Object.freeze({
 });
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
+/** Display-only voicing. One bounded chord follows one committed rune cue. */
+export function runeVoicePlan({rarity='COMMON',level=1,kind='multiply',sound='gem',step=0}={}){
+  const note=[0,2,4,7,9][Math.max(0,Math.floor(step))%5],pitch=Math.pow(2,note/12),l=clamp(Number(level)||1,1,3);
+  const base=(kind==='release'?740:kind==='resource'?680:kind==='add'?560:sound==='deep'?220:sound==='metal'?480:620)*pitch;
+  const ratios=rarity==='RARE'?[.5,1,2.5]:rarity==='UNCOMMON'?[1,1.5]:[1];
+  return ratios.map((ratio,i)=>({frequency:base*ratio,wave:sound==='metal'?'triangle':'sine',duration:kind==='add'?.14:kind==='resource'?.16:kind==='release'?.32:.20+(i===0&&rarity==='RARE'?.08:0),delay:i*.012,gain:(.075+.006*(l-1))/ratios.length,endRatio:kind==='add'?1.02:kind==='release'?1.5:1.12}));
+}
+
 /** One AudioContext / Master / SFX bus, bounded synthesis, and an independent persistent BGM bus. */
 export class AudioManager {
   /** @param {{contextFactory?: Function, maxVoices?: number}} [options] */
@@ -95,6 +103,24 @@ export class AudioManager {
       oscillator.start(now); oscillator.stop(now + spec.duration + .01);
       return true;
     } catch { return false; }
+  }
+
+  /** Uses the existing SFX bus, mute/unlock and global voice budget. BGM is untouched. */
+  playRune(options={}) {
+    if(this.muted||this.volume===0||!this.context||this.context.state!=='running'||!this.sfx)return false;
+    try {
+      const context=this.context;
+      for(const tone of runeVoicePlan(options)){
+        while(this.voices.size>=this.maxVoices)this.stopVoice(this.voices.values().next().value);
+        const oscillator=context.createOscillator(),gain=context.createGain(),now=context.currentTime+tone.delay;
+        oscillator.type=tone.wave;oscillator.frequency.setValueAtTime(tone.frequency,now);
+        oscillator.frequency.exponentialRampToValueAtTime(tone.frequency*tone.endRatio,now+tone.duration);
+        gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(tone.gain,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+tone.duration);
+        oscillator.connect(gain);gain.connect(this.sfx);const voice={oscillator,gain};this.voices.add(voice);
+        oscillator.onended=()=>this.stopVoice(voice);oscillator.start(now);oscillator.stop(now+tone.duration+.01);
+      }
+      return true;
+    } catch {return false;}
   }
 
   stopVoice(voice) {

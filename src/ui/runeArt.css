@@ -1,0 +1,18 @@
+/* Original transparent PNGs carry their own metal frame; no permanent glow. */
+.rune-art{display:inline-grid;place-items:center;width:var(--rune-art-size,32px);height:var(--rune-art-size,32px);flex:none;vertical-align:middle;line-height:1;pointer-events:none}
+.rune-art img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.rune-art-fallback{color:var(--rune-color);font-size:calc(var(--rune-art-size,32px) * .7)}
+.rune-art-offer{--rune-art-size:72px;align-self:center;justify-self:center}
+.rune-art-detail{--rune-art-size:108px;display:grid;margin:0 auto 8px}
+.rune-art-catalog{--rune-art-size:96px;float:right;margin:0 0 6px 8px}
+.rune-catalog-entry{display:flow-root}
+.rune-slot .rune-order-toggle{position:relative;display:flex;align-items:center;justify-content:center;padding:0;min-width:32px;min-height:32px;width:32px;height:32px;flex:0 0 32px}
+.rune-order-toggle .rune-art{position:absolute;inset:50% auto auto 50%;translate:-50% -50%}
+.rune-toggle-number{position:absolute;left:-2px;bottom:-2px;z-index:1;font-size:9px;line-height:12px;padding:0 2px;border-radius:3px;background:#12202ee8;color:#fff3d9;pointer-events:none}
+.rune-slot.rune-sealed .rune-art{filter:grayscale(.85) brightness(.55)}
+/* Keep v0.17.1's control box/row budgets; art is an independent fixed paint box. */
+html[data-portable=true] .rune-art-panel{--rune-art-size:28px}
+html[data-handheld=true] .rune-art-panel{--rune-art-size:24px}
+html[data-handheld=true] .rune-slot .rune-order-toggle{display:flex;grid-template:none}
+html[data-portable=true] .rune-art-offer{--rune-art-size:64px}
+@media(max-height:450px){html[data-portable=true] .responsive-shop .rune-art-offer{--rune-art-size:48px}}
