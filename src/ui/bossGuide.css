@@ -1,0 +1,15 @@
+.boss-status-compact{display:grid;gap:2px;min-width:0;font-size:12px;line-height:1.25;color:var(--text,#f4edda)}
+.boss-status-line{display:block;overflow-wrap:anywhere}
+.boss-guide{display:grid;gap:16px;line-height:1.55}
+.boss-guide p,.boss-guide h3,.boss-guide blockquote{margin:0}
+.boss-guide h3{font-size:15px;color:var(--gold,#e8c982);margin-bottom:5px}
+.boss-guide section p+p{margin-top:6px}
+.boss-guide-key{font-weight:700;font-size:16px}
+.boss-guide-current{padding:10px 12px;border:1px solid #c9b37950;border-radius:8px;background:#080e1a66}
+.boss-guide-example+.boss-guide-example{margin-top:12px}
+.boss-guide-pattern,.boss-guide-examples small{color:var(--muted,#bec9cc)}
+.boss-guide-example blockquote{padding:5px 0 5px 10px;border-left:2px solid #c9b37980;color:var(--text,#f4edda);font-size:17px}
+.boss-guide-examples small{display:block;margin-top:10px;font-size:12px}
+.boss-guide-cautions{padding-top:10px;border-top:1px solid #c9b37935}
+.boss-guide .dialog-actions{margin-top:0}
+@media(max-width:600px){.boss-guide{gap:13px}.boss-guide-key{font-size:15px}.boss-guide h3{font-size:14px}.boss-guide-dialog .dialog-header h2{font-size:17px}}

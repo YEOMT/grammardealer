@@ -8,3 +8,8 @@ export function portableInput(win) {
   return win.navigator?.maxTouchPoints > 0 &&
     (win.matchMedia?.('(pointer: coarse)').matches || win.matchMedia?.('(any-pointer: coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(win.navigator.userAgent));
 }
+
+/** A narrow, taller window is playable in portrait, regardless of device name. */
+export function portraitLayout({width,height}) {
+  return width > 0 && width <= 1100 && height > width;
+}

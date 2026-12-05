@@ -52,7 +52,7 @@ function requestWebKitFullscreen(doc) {
   });
 }
 
-/** Called directly in the activating handler. Orientation is a separate, best-effort request. */
+/** Called directly in the activating handler; never forces a playable screen direction. */
 export function enterLandscape(win=window, doc=document) {
   if (pending.has(doc)) return pending.get(doc);
   const request = async () => {
@@ -69,9 +69,9 @@ export function enterLandscape(win=window, doc=document) {
       if (!fullscreenHost(doc)) return 'unavailable';
     }
     try {
-      await win.screen.orientation?.lock?.('landscape');
+      win.screen?.orientation?.unlock?.();
     } catch {
-      // The browser can grant fullscreen while declining orientation lock.
+      // Browsers may refuse unlock; fullscreen remains independently usable.
     }
     return fullscreenHost(doc) ? 'active' : 'unavailable';
   };
@@ -83,7 +83,7 @@ export function enterLandscape(win=window, doc=document) {
 export function startImmersiveFromGesture(event) {
   const data = document.documentElement.dataset;
   if (!event.isTrusted || navigator.userActivation?.isActive === false || startAttempted || data.portable !== 'true' || data.displayMode !== 'browser' ||
-      fullscreenHost(document) || !window.matchMedia('(orientation: landscape)').matches) return;
+      fullscreenHost(document)) return;
   startAttempted = true;
   void enterLandscape().then(result => {
     if (result !== 'active' && !showedRestriction) {
@@ -124,7 +124,7 @@ export function linkSettings() {
 }
 
 // A failed explicit request offers help without trapping input or replacing another dialog.
-function showHelp(trigger, {title='전체화면 안내', message='이 브라우저에서는 전체화면이 제한됩니다. 가로로 돌려 현재 화면에서 계속 플레이할 수 있습니다.'}={}) {
+function showHelp(trigger, {title='전체화면 안내', message='이 브라우저에서는 전체화면이 제한됩니다. 현재 방향과 화면에서 계속 플레이할 수 있습니다.'}={}) {
   if (closeHelp) { closeHelp(); return; }
   const help = el('aside',{class:'fullscreen-help',role:'region','aria-label':title});
   function close(restoreFocus=false) {

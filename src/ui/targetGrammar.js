@@ -21,7 +21,7 @@ export function openTargetGrammar(state){
  const g=battleLearningGuide(state),p=preparationGuide(state);
  const hint={'stage.02':STAGE2_VEIL_HINT,'stage.03':TIME_GOLEM_HINT,'stage.04':SKY_SHIELD_HINT,'stage.05':TURN_HAND_SEAL_HINT,'stage.06':FROST_HINT,'stage.07':EMBER_HINT,'stage.08':WATERWAYS_HINT}[state.progress.stageId];
  return modal('목표 문법',[
-  el('div',{class:'target-heading'},el('h3',{text:p.targetLabel}),el('span',{class:'target-multiplier',text:'지역 점수 보너스 · '+regionBonusSummary(g)})),
+  el('div',{class:'target-heading'},el('h3',{text:p.targetLabel}),el('span',{class:'target-multiplier',text:'지역 보너스 · '+regionBonusSummary(g)})),
   p.patternKo&&el('div',{class:'target-pattern'},...p.patternKo.split(' + ').map((text,i)=>el('span',{text:(i?'+ ':'')+text}))),
   p.meaningKo&&el('p',{class:'target-meaning',text:p.meaningKo}),
   p.example&&el('blockquote',{class:'target-example',text:p.example}),

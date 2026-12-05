@@ -83,39 +83,39 @@ test('invalid samples and pinch zoom retain the last layout; keyboard changes on
   } finally {cleanup();}
 });
 
-test('one synchronous fullscreen request precedes optional orientation lock; rejection is independent', async () => {
+test('one synchronous fullscreen request preserves orientation freedom; rejection is independent', async () => {
   const events = [];
   let granted;
   const doc = {fullscreenEnabled:true,fullscreenElement:null,documentElement:{
     requestFullscreen() { events.push('request');return new Promise(resolve => {granted=resolve;}); }
   }};
-  const win = {screen:{orientation:{lock:async mode => {events.push(mode);throw Error('denied');}}}};
+  const win = {screen:{orientation:{lock:async mode => {events.push(mode);throw Error('must not lock');},unlock:()=>events.push('unlock')}}};
   const first = enterLandscape(win,doc);
   assert.deepEqual(events,['request']);
   assert.equal(first,enterLandscape(win,doc));
   doc.fullscreenElement=doc.documentElement;granted();
   assert.equal(await first,'active');
-  assert.deepEqual(events,['request','landscape']);
+  assert.deepEqual(events,['request','unlock']);
   doc.fullscreenElement=null;
   doc.documentElement.requestFullscreen=async () => {throw Error('permission');};
   assert.equal(await enterLandscape(win,doc),'denied');
   doc.fullscreenEnabled=false;
   assert.equal(await enterLandscape(win,doc),'unavailable');
-  assert.deepEqual(events,['request','landscape']);
+  assert.deepEqual(events,['request','unlock']);
   assert.equal(lobbyAddress(),'https://yeomt.github.io/grammardealer/#lobby');
 });
 
-test('a prefixed void request waits for the actual host and calls landscape lock once', async () => {
+test('a prefixed void request waits for the actual host and unlocks orientation once', async () => {
   const doc = new EventTarget();
   const calls = [];
   doc.documentElement = {webkitRequestFullscreen() {calls.push('enter');}};
-  const win = {screen:{orientation:{lock:async mode => calls.push(mode)}}};
+  const win = {screen:{orientation:{lock:async mode => calls.push(mode),unlock:()=>calls.push('unlock')}}};
   const pending = enterLandscape(win,doc);
   assert.deepEqual(calls,['enter']);
   doc.webkitFullscreenElement = doc.documentElement;
   doc.dispatchEvent(new Event('webkitfullscreenchange'));
   assert.equal(await pending,'active');
-  assert.deepEqual(calls,['enter','landscape']);
+  assert.deepEqual(calls,['enter','unlock']);
 });
 
 test('fullscreen capability uses an enabled document API, including a WebKit-only root', async () => {

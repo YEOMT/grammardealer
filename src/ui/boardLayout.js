@@ -11,6 +11,13 @@ const MOBILE_COLUMNS = 8;
 const MOBILE_GAP = 4;
 /** Narrow touch windows trade a further internal row for readable physical words. */
 export function handheldBoardColumns(layoutWidth){return layoutWidth<720?6:MOBILE_COLUMNS;}
+export function portraitBoardColumns(width){return width>=404?6:5;}
+/** Ordered packing; long words may use a second visual column, never another card. */
+export function portraitRows(items,columns){
+ const rows=[];let row=[],used=0;
+ for(const item of items){const span=Math.max(1,Math.min(columns,item.span??1));if(used+span>columns&&row.length){rows.push(row);row=[];used=0;}row.push(item);used+=span;}
+ if(row.length)rows.push(row);return rows;
+}
 
 /** Handheld CSS lays the physical cards out continuously across the desktop row wrappers. */
 export function mobileBoardLayout({width, height, count, columns=MOBILE_COLUMNS, columnGap=MOBILE_GAP}) {
@@ -32,7 +39,7 @@ export function mobileBoardLayout({width, height, count, columns=MOBILE_COLUMNS,
 export function observeBoard(zone){
  const cards=[...zone.children].filter(n=>n.classList.contains('word-card'));
  const shell=zone.closest('.responsive-battle'),hand=shell?.querySelector('.hand-cards');
- let disposed=false,frame=0;
+ let disposed=false,frame=0,layoutKey='desktop';
  const fitWords=()=>{
   frame=0;if(disposed)return;
   const words=shell?.querySelectorAll('.word-card .card-word')??[];
@@ -68,6 +75,21 @@ export function observeBoard(zone){
   cards.forEach(card=>card.style.removeProperty('--mobile-card-width'));
   const commaSpace=parseFloat(getComputedStyle(zone).getPropertyValue('--comma-space'))||0;
   const hasComma=card=>card.classList.contains('comma-anchor-after')||card.classList.contains('comma-anchor-before');
+  if(document.documentElement.dataset.portrait==='true'){
+   const css=getComputedStyle(zone),width=zone.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+   const columns=portraitBoardColumns(width),gap=4,base=(width-gap*(columns-1))/columns;
+   const context=document.createElement('canvas').getContext('2d');
+   const items=cards.map(card=>{const word=card.querySelector('.card-word'),style=getComputedStyle(word);context.font=`${style.fontWeight} 14px ${style.fontFamily}`;const span=context.measureText(word.textContent).width+10>base?2:1;return {card,span};});
+   const groups=portraitRows(items,columns),key='portrait:'+groups.map(group=>group.map(({card})=>card.dataset.cardId).join(',')).join('|');
+   if(key!==layoutKey&&cards.length){const scroll=zone.scrollTop;zone.replaceChildren(...groups.map(group=>{const row=el('div',{class:'sentence-row'});row.append(...group.map(({card})=>card));return row;}));zone.scrollTop=scroll;}layoutKey=key;
+   for(const group of groups){const reserve=group.some(({card})=>hasComma(card))?commaSpace:0;const units=group.reduce((n,item)=>n+item.span,0);for(const {card,span} of group)card.style.setProperty('--portrait-card-width',`${base*span+gap*(span-1)-reserve*span/units}px`);}
+   const overflow=groups.length>Number(css.getPropertyValue('--portrait-visible-rows')||3);
+   zone.dataset.columns=String(columns);zone.dataset.rows=String(groups.length);zone.dataset.portraitOverflow=String(overflow);
+   controls.hidden=true;zone.dataset.mobileScrollControls='false';zone.dataset.mobileOverflow=String(overflow);
+   fitWords();return;
+  }
+  delete zone.dataset.portraitOverflow;cards.forEach(card=>card.style.removeProperty('--portrait-card-width'));
+  if(layoutKey!=='desktop'&&cards.length){zone.replaceChildren(...sentenceRows(cards).map(group=>el('div',{class:'sentence-row'},...group)));layoutKey='desktop';}
   if(document.documentElement.dataset.handheld==='true'){
    const columns=handheldBoardColumns(document.documentElement.clientWidth||window.innerWidth);
    const css = getComputedStyle(zone);

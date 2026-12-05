@@ -1,5 +1,5 @@
 import {el} from './dom.js';
-import {cardModel,cardDisplayScore,polishPreview} from './models.js';
+import {cardModel,cardDisplayScore,operationText} from './models.js';
 import {wordCard} from './cards.js';
 
 const receipts=new WeakMap(),active=new WeakMap();
@@ -29,14 +29,14 @@ export function showTransactionFeedback(root,before,after,result,command,options
  active.set(root,cleanup);doc.addEventListener('atlas:viewport',cleanup);doc.addEventListener('visibilitychange',hide);doc.addEventListener('fullscreenchange',cleanup);
  const flash=node=>{if(!node)return;node.classList.add('purchase-feedback');if(quiet)node.style.animation='none';restore.push(()=>{node.classList.remove('purchase-feedback');if(quiet)node.style.animation='';});later(()=>node.classList.remove('purchase-feedback'),700);};
  const spent=before.economy.gold-after.economy.gold;
- if(spent>0){const gold=root.querySelector('[data-shop-gold]');if(gold){const delta=el('small',{class:'gold-change',role:'status',text:`${before.economy.gold} → ${after.economy.gold} 골드 (−${spent})`});gold.style.visibility='hidden';gold.after(delta);nodes.add(delta);flash(delta);restore.push(()=>{gold.style.visibility='';});later(()=>{delta.remove();gold.style.visibility='';},3200);}}
+ if(spent>0){const gold=root.querySelector('[data-shop-gold]');if(gold){gold.textContent=`${after.economy.gold} 골드`;gold.setAttribute('aria-live','polite');flash(gold);}}
  if(command.type==='SHOP_BUY')flash([...root.querySelectorAll('[data-item-id]')].find(n=>n.dataset.itemId===command.itemId));
  const receipt=polishFeedbackReceipt(before,after,result);
  if(receipt){
   const {effect:e,before:model,after:next}=receipt;
   const note=el('div',{class:'polish-feedback polish-success',role:'status',dataset:{polishedCardId:e.cardInstanceId,level:e.afterLevel},'aria-live':'polite'});
   const copy=wordCard(next,{readonly:true,compact:true}),copyValue=copy.querySelector('.card-value');copy.removeAttribute('data-card-id');copy.dataset.feedbackCopy=e.cardInstanceId;copy.setAttribute('aria-hidden','true');
-  const score=next.cardKind==='WORD'?`${e.beforeScore} → ${e.afterScore}`:polishPreview(model);
+  const score=next.cardKind==='WORD'?`${e.afterScore}점`:operationText(next).effect+' · '+operationText(next).limit;
   note.append(copy,el('div',{class:'polish-success-text'},el('strong',{text:`${model.surface} · 연마 +${e.afterLevel}`}),el('span',{class:'polish-success-score',text:score}),el('small',{text:next.cardKind==='WORD'?'카드 점수':'운영 효과'})));
   note.dataset.static=String(!!quiet);(doc.fullscreenElement??doc.body).append(note);nodes.add(note);
   const r=root.getBoundingClientRect(),v=win.visualViewport,left=Math.max(r.left,v?.offsetLeft??0),right=Math.min(r.right,(v?.offsetLeft??0)+(v?.width??win.innerWidth)),bottom=Math.min(r.bottom,(v?.offsetTop??0)+(v?.height??win.innerHeight));

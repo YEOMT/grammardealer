@@ -10,6 +10,12 @@ export function scoreOverlayGeometry(root){
  const b=board??legacy;if(!b)return null;
  const left=Math.max(v?.offsetLeft??0,app?.left??0)+6,right=Math.min((v?.offsetLeft??0)+(v?.width??win.innerWidth),app?.right??win.innerWidth)-6,top=Math.max(v?.offsetTop??0,app?.top??0)+4;
  const header=root.querySelector('.game-header')?.getBoundingClientRect(),safeTop=Math.max(top,header?.bottom??top)+4;
+ // Portrait temporarily borrows the existing bonus strip. Monster/HP, rune
+ // art and the first card row remain unobscured; no extra layout row is created.
+ const guide=doc.documentElement?.dataset.portrait==='true'&&root.querySelector('.battle-target-guide')?.getBoundingClientRect();
+ if(guide?.height){const x=clamp(guide.left+guide.width/2,left+10,right-10),y=guide.bottom-17;
+  return {x,y,rowTop:b.top,left,right,top:guide.top,maxWidth:guide.width-16,maxHeight:Math.max(18,y-guide.top-2),labelMax:guide.width-12,portrait:true};
+ }
  const visible=[...root.querySelectorAll('.combat-sentence .word-card')].map(n=>n.getBoundingClientRect()).filter(r=>r.width&&r.bottom>b.top&&r.top<b.bottom);
  const rowTop=visible.length?Math.max(b.top,Math.min(...visible.map(r=>r.top))):b.top+12;
  const y=clamp(Math.min(rowTop-6,b.top+18),safeTop+22,(v?.offsetTop??0)+(v?.height??win.innerHeight)-28),x=clamp(b.left+b.width/2,left+10,right-10);
@@ -36,7 +42,7 @@ export function createScoreOverlay(root){
  }
  function position(){if(!host)return;if(!root.isConnected){clear();return;}geometry=scoreOverlayGeometry(root);if(!geometry)return;
   const parent=doc.fullscreenElement??doc.body;if(host.parentNode!==parent)parent.append(host);
-  Object.assign(host.style,{left:geometry.x+'px',top:geometry.y+'px'});host.style.setProperty('--heat-label-max',geometry.labelMax+'px');host.dataset.anchor='row-top';fit();
+  Object.assign(host.style,{left:geometry.x+'px',top:geometry.y+'px'});host.style.setProperty('--heat-label-max',geometry.labelMax+'px');host.dataset.anchor=geometry.portrait?'portrait-guide':'row-top';fit();
  }
  function viewport(){stopEffects();position();}
  function hide(){if(doc.hidden)stopEffects();}

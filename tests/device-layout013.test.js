@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installViewport} from '../src/ui/visualViewport.js';
-import {handheldLayout,portableInput} from '../src/ui/deviceLayout.js';
+import {handheldLayout,portableInput,portraitLayout} from '../src/ui/deviceLayout.js';
 import {handPageForLayout} from '../src/ui/viewport.js';
 import {installOrientationGate} from '../src/ui/orientation.js';
 
@@ -75,51 +75,22 @@ test('view classification cancels an in-flight drag before layout change and pub
  assert.equal(f.doc.documentElement.dataset.handheld,'false');assert.equal(f.pending(),0);
 });
 
-function orientationFixture(t){
- const f=viewportFixture(),primary=new EventTarget(),escape=new EventTarget(),status={textContent:''},gate=new EventTarget(),observers=[];
- Object.assign(gate,{open:false,isConnected:true,setAttribute(){},querySelector:s=>s==='button'?primary:s==='.rotation-continue'?escape:status,showModal(){this.open=true;},close(){this.open=false;},contains:n=>[gate,primary,escape,status].includes(n),remove(){this.isConnected=false;this.open=false;}});
- f.doc.createElement=()=>gate;f.doc.body={append(){}};f.doc.querySelector=()=>({});
- let restores=0,requests=0,locks=0;
- f.doc.activeElement={isConnected:true,focus(){restores++;}};
- f.doc.documentElement.requestFullscreen=async()=>{requests++;throw new Error('Unavailable in this browser');};
- f.orientation.lock=async()=>{locks++;};
- const previous=globalThis.MutationObserver;
- globalThis.MutationObserver=class{constructor(fn){this.fn=fn;this.disconnected=false;observers.push(this);}observe(){}disconnect(){this.disconnected=true;}};
- t.after(()=>{globalThis.MutationObserver=previous;});
- const cleanup=installOrientationGate(f.win,f.doc);t.after(cleanup);
- return {...f,gate,primary,escape,status,cleanup,observers,counts:()=>({restores,requests,locks})};
-}
-
-test('orientation escape survives screen rendering, then rearms only after a landscape rotation',t=>{
- const f=orientationFixture(t);f.flush();assert.equal(f.gate.open,true);
- assert.deepEqual(f.counts(),{restores:0,requests:0,locks:0});
- const cancel=new Event('cancel',{cancelable:true});f.gate.dispatchEvent(cancel);
- assert.equal(cancel.defaultPrevented,true);assert.equal(f.gate.open,false);assert.equal(f.counts().restores,1);
- f.observers[0].fn([{addedNodes:[]}]);f.doc.dispatchEvent(new Event('atlas:viewport'));f.flush();assert.equal(f.gate.open,false);
- f.orientation.type='landscape-primary';f.orientation.dispatchEvent(new Event('change'));f.flush();assert.equal(f.gate.open,false);
- f.orientation.type='portrait-primary';f.orientation.dispatchEvent(new Event('change'));f.flush();assert.equal(f.gate.open,true);
- f.escape.dispatchEvent(new Event('click'));assert.equal(f.gate.open,false);
- f.win.dispatchEvent(new Event('resize'));f.flush();assert.equal(f.gate.open,false);
- assert.equal(f.counts().requests,0);
-});
-
-test('refused orientation request leaves manual continuation and does not repeat fullscreen requests',async t=>{
- const f=orientationFixture(t);f.flush();f.primary.dispatchEvent(new Event('click'));
- await new Promise(resolve=>setImmediate(resolve));f.flush();
- assert.equal(f.gate.open,true);assert.equal(f.counts().requests,1);assert.equal(f.counts().locks,0);
- assert.match(f.status.textContent,/직접|기기를 가로/);
- f.doc.dispatchEvent(new Event('atlas:viewport'));f.flush();assert.equal(f.counts().requests,1);
- f.escape.dispatchEvent(new Event('click'));assert.equal(f.gate.open,false);
-});
-
-test('orientation guard protects underlying controls but leaves trusted gate events available to audio listeners',t=>{
- const f=orientationFixture(t);f.flush();let delivered=0;
+// v0.18.2 replaces the compulsory landscape gate with playable portrait.
+test('portrait never installs an input-blocking rotation dialog or automatic request',()=>{
+ const f=viewportFixture();let created=0,requests=0,delivered=0;
+ f.doc.createElement=()=>{created++;throw Error('portrait must not block input');};
+ f.doc.documentElement.requestFullscreen=()=>{requests++;};
+ const cleanup=installOrientationGate(f.win,f.doc);
  f.doc.addEventListener('pointerup',()=>delivered++);
- const fire=target=>{const e=new Event('pointerup',{cancelable:true});Object.defineProperty(e,'target',{value:target});f.doc.dispatchEvent(e);return e;};
- assert.equal(fire({}).defaultPrevented,true);assert.equal(delivered,0);
- assert.equal(fire(f.escape).defaultPrevented,false);assert.equal(delivered,1);
- f.escape.dispatchEvent(new Event('click'));
- assert.equal(fire({}).defaultPrevented,false);assert.equal(delivered,2);
- f.win.dispatchEvent(new Event('resize'));f.cleanup();f.flush();
- assert.equal(f.gate.isConnected,false);assert.ok(f.observers.every(o=>o.disconnected));assert.equal(f.pending(),0);
+ for(const type of ['resize','orientationchange'])f.win.dispatchEvent(new Event(type));
+ const event=new Event('pointerup',{cancelable:true});f.doc.dispatchEvent(event);f.flush();cleanup();cleanup();
+ assert.equal(created,0);assert.equal(requests,0);assert.equal(delivered,1);assert.equal(event.defaultPrevented,false);
+});
+test('portrait follows available window dimensions, including tablet split views and keyboard retention',()=>{
+ for(const [width,height] of [[320,480],[360,600],[390,690],[430,760],[768,1024],[1024,1366]])assert.equal(portraitLayout({width,height}),true);
+ for(const [width,height] of [[844,390],[1024,768],[1920,1080]])assert.equal(portraitLayout({width,height}),false);
+ const f=viewportFixture();const cleanup=installViewport(f.win,f.doc);
+ assert.equal(f.doc.documentElement.dataset.portrait,'true');
+ f.doc.activeElement={matches:()=>true};f.win.innerHeight=270;f.win.dispatchEvent(new Event('resize'));f.flush();assert.equal(f.doc.documentElement.dataset.portrait,'true');
+ f.doc.activeElement=null;f.win.innerWidth=844;f.win.innerHeight=390;f.win.dispatchEvent(new Event('resize'));f.flush();assert.equal(f.doc.documentElement.dataset.portrait,'false');cleanup();
 });

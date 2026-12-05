@@ -1,0 +1,13 @@
+/* Paint only: preserve card geometry, type colors, text and physical controls.
+   Frost/obstacles/operations retain their distinct established materials. */
+.word-card[class*="pos-"]:not(.frost-card){background-image:linear-gradient(155deg,#fffaf238,transparent 48%,#b5a27b0d)}
+.word-card.rarity-UNCOMMON:not(.frost-card){border-inline-color:#96a7b3}
+.word-card.rarity-UNCOMMON:not(.frost-card):not(.drop-before):not(.drop-after):not(.drop-replace):not(.comma-drop-before)::before{
+  border-inline-width:1px;border-inline-style:solid;border-inline-color:#b7c4cc;
+  background:linear-gradient(130deg,#ffffff66,transparent 14%,transparent 86%,#81929d20);
+}
+.word-card.rarity-RARE:not(.frost-card):not(.drop-before):not(.drop-after):not(.drop-replace):not(.comma-drop-before)::before{
+  border-inline-width:1px;border-inline-style:solid;border-inline-color:#c9a55c;
+  background:linear-gradient(130deg,#fff2c52b,transparent 16%,transparent 86%,#ba96351a);
+}
+.word-card[class*="pos-"] .polish-badge{text-shadow:0 1px #fff8;line-height:1.2}

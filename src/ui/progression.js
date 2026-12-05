@@ -1,6 +1,7 @@
 import {runeArt} from './runeArt.js';
 import {resolvePresentationRegion} from '../services/presentationRegion.js';
 import {regionBonusSummary} from './targetGrammar.js';
+import {openBossGuide} from './bossGuide.js';
 import {preparationGuide,battleLearningGuide} from '../data/battleLearningGuide.js';
 import {panoramaPreview} from './panoramaPreview.js';
 import './panorama.css';
@@ -18,7 +19,7 @@ import { el, button, heading, modal, confirmDialog, toast } from './dom.js';
 import { renderCombat } from './combat.js';
 import { isMixedOffer } from '../game/rewards.js';
 import { wordCard } from './cards.js';
-import { cardModel, polishPreview, wordPolishSummary, runeDescription as describeRuneForUI } from './models.js';
+import { cardModel, operationText, runeDescription as describeRuneForUI } from './models.js';
 import {applyStageTheme} from './theme.js';
 import {hasPolishCampaign} from '../data/campaignFeatures.js';
 import { runeForVersion } from '../data/runes.js';
@@ -89,7 +90,7 @@ function renderLegacyReward(root, state, { command, onSaves, onDictionary, onLob
   const titles = { CARD_COMMON: '새로운 단어를 발견했습니다', CARD_UNCOMMON: '고급 단어를 발견했습니다', CARD_RARE: '희귀 단어를 발견했습니다',
     CARD_ENHANCE: '한 장의 카드를 연마하세요', CARD_REMOVE: '덱에서 한 장을 제거하세요', RUNE: offer.firstRuneIntro ? '첫 룬을 선택하세요' : '당신의 문장에 룬을 더하세요' };
   const description = { CARD_COMMON: '동일 등급의 후보 중 카드 한 장을 덱에 추가합니다.', CARD_UNCOMMON: '현재 판정 가능한 기본 용법으로 사용할 수 있는 카드입니다.', CARD_RARE: '카드에 등록된 현재 지원 용법으로 사용할 수 있습니다.',
-    CARD_ENHANCE: state.wordPolishPolicy?wordPolishSummary(state.wordPolishPolicy):'연마 단계마다 카드 기본 점수가 +5 증가합니다. 최대 +3까지 강화합니다.', CARD_REMOVE: '선택한 실제 카드 한 장을 덱에서 제거합니다. 원정 사전에는 남습니다.',
+    CARD_ENHANCE: '실제 강화 후 카드를 확인하고 한 장을 선택하세요. 최대 +3까지 강화합니다.', CARD_REMOVE: '선택한 실제 카드 한 장을 덱에서 제거합니다. 원정 사전에는 남습니다.',
     RUNE: offer.firstRuneIntro ? '수정은 정확한 문장, 호박은 짧은 문장, 구리는 교환 횟수를 돕습니다.' : '같은 룬은 레벨이 오릅니다. 다른 룬은 빈 슬롯에 장착하거나 기존 룬과 교체합니다.' };
   let pending = false;
   const choose = async (choiceId, options = {}) => {
@@ -122,16 +123,17 @@ function renderLegacyReward(root, state, { command, onSaves, onDictionary, onLob
       const level = (old?.level ?? 0) + 1;
       return el('section', { class: 'reward-choice', style: `--rune-color:${definition.color}`, dataset: { choiceId: choice.choiceId, runeId: choice.runeId } },
         runeArt(definition,{size:'offer'}), el('h3', { text: definition.nameKo }),
-        el('small', { text: old ? `Lv.${old.level} → Lv.${level}` : 'Lv.1 · 새 룬' }),
+        el('small', { text: old ? `강화 후 Lv.${level}` : 'Lv.1 · 새 룬' }),
         el('p', { text: runeDescription(definition, level) }),
         button(old ? '레벨 올리기' : '이 룬 선택', () => choose(choice.choiceId), 'primary', { 'aria-label': `${definition.nameKo} 선택`, disabled: choice.disabled }));
     }
     const instance = choice.cardInstanceId ? state.cardInstances[choice.cardInstanceId] : { instanceId: `preview.${choice.choiceId}`, cardDefId: choice.cardDefId, polishLevel: 0, specialEffectId: null };
     if (!instance) return el('section', { class: 'reward-target' }, el('p', { text: '현재 덱에 없는 카드입니다.' }));
-    const model = cardModel(instance,null,state.version,state.wordPolishPolicy);
-    const action = offer.type === 'CARD_ENHANCE' ? (choice.disabled ? '연마 최대 +3' : `연마 +${model.polish + 1}`) : offer.type === 'CARD_REMOVE' ? '이 카드 제거' : '이 카드 선택';
+    const polish=offer.type==='CARD_ENHANCE'&&!choice.disabled;
+    const model = cardModel(polish?{...instance,polishLevel:(instance.polishLevel??0)+1}:instance,null,state.version,state.wordPolishPolicy);
+    const action = offer.type === 'CARD_ENHANCE' ? (choice.disabled ? '강화 완료' : '연마') : offer.type === 'CARD_REMOVE' ? '이 카드 제거' : '이 카드 선택';
     return el('section', { class: isTargets ? 'reward-target' : 'reward-choice', dataset: { choiceId: choice.choiceId, cardInstanceId: instance.instanceId } },
-      wordCard(model, { readonly: true, compact: isTargets }), !isTargets && el('p', { text: model.glossKo }),
+      wordCard(model, { readonly: true, compact: isTargets }), polish&&el('small',{class:'polish-preview-label',text:'연마 후 미리보기'}), !isTargets && el('p', { text: model.glossKo }),
       choice.reasonKo && el('small', { text: choice.reasonKo }),
       button(action, () => choose(choice.choiceId), choice.disabled ? 'secondary' : 'primary', { disabled: choice.disabled, 'aria-label': `${model.surface} ${action}` }));
   });
@@ -152,13 +154,13 @@ export function renderBetween(root, state, { onNext, onSaves, onDictionary, onSe
   const g=preparationGuide(preview),panorama=panoramaPreview(state.progress.stageId,next,enemyDisplayName(next));
   const top=nav({onLobby,onSaves,onDictionary,onSettings});top.classList.add('preparation-topbar');
   top.querySelector('.brand-small').classList.add('eyebrow');
-  top.querySelector('.brand-small').textContent=`${stageDisplayName(stageForRun(state))} · ${first?'전투 준비':'다음 전투'}`;
+  top.querySelector('.brand-small').textContent=state.progress.stageId==='stage.final'?`FINAL BOSS - ${encounterIndex+1} / ${stageDisplayName(stageForRun(state))}`:`${stageDisplayName(stageForRun(state))} · ${first?'전투 준비':'다음 전투'}`;
   root.replaceChildren(top,el('main',{class:'intro-page battle-preparation panorama-preparation'},panorama.element,
     el('div',{class:'preparation-scroll'},el('div',{class:'preparation-identity'},el('h1',{text:enemyDisplayName(next)}),enemyEnglishName(next)&&el('small',{text:enemyEnglishName(next)}),el('small',{class:next.kind==='NORMAL'?'':'preparation-boss-badge',text:next.kind==='NORMAL'?'일반 전투':'BOSS'})),el('section',{class:'preparation-guide'},
       el('strong',{text:'목표 문법: '+g.targetLabel}),el('p',{text:'형태: '+g.patternKo}),g.meaningKo&&el('p',{text:'뜻: '+g.meaningKo}),
-      g.example&&el('p',{class:'preparation-example',text:'예문: '+g.example}),el('p',{class:'preparation-effect',text:'지역 점수 보너스: '+regionBonusSummary(battleLearningGuide(preview))}),
+      g.example&&el('p',{class:'preparation-example',text:'예문: '+g.example}),el('p',{class:'preparation-effect',text:'지역 보너스: '+regionBonusSummary(battleLearningGuide(preview))}),
       g.noticeKo&&el('small',{class:'preparation-notice',text:g.noticeKo}),
-      g.boss.length>0&&el('details',{class:'preparation-boss'},el('summary',{text:g.boss[0].split(/[.!?。]\s*/)[0]+' · 공략 상세'}),...g.boss.map(text=>el('small',{class:'boss-rule',text})))),
+      next.kind!=='NORMAL'&&button('보스 공략',()=>openBossGuide(next,{run:state,preview:true}),'secondary preparation-boss')),
       el('p',{class:'preparation-resources',text:`덱 ${state.activeCardIds.length}장 · 룬 ${state.runes.orderedInstanceIds.length}개 · ${state.economy.gold} 골드`})),
     el('div',{class:'reward-footer preparation-actions'},onBack&&button('지역 입장으로',onBack,'secondary',{id:'preparation-back'}),button(first?'전투 시작':'다음 전투',onNext,'primary',{id:first?'first-battle-start':'next-battle'}),button('저장',onSaves,'secondary'))));
   const cleanup=()=>{panorama.cleanup();if(preparationViews.get(root)===cleanup)preparationViews.delete(root);};
@@ -201,15 +203,15 @@ export function renderReward(root,state,handlers={}){
       else if(!result?.ok&&result?.message)toast(result.message);
     }finally{pending=false;}
   }
-  function runeCard(choice,action){const def=runeForVersion(choice.runeId,state.version);return el('section',{class:'reward-choice',style:`--rune-color:${def.color}`,dataset:{choiceId:choice.choiceId,runeId:choice.runeId}},runeArt(def,{size:'offer'}),el('h3',{text:def.nameKo}),el('small',{text:choice.ownedLevel?`Lv.${choice.ownedLevel} → Lv.${choice.offeredLevel}`:'Lv.1 · 새 룬'}),el('p',{text:runeDescription(def,choice.offeredLevel)}),el('small',{text:runeReadiness(choice.runeId,state)}),button('이 룬 선택',action,'primary'));}
+  function runeCard(choice,action){const def=runeForVersion(choice.runeId,state.version);return el('section',{class:'reward-choice',style:`--rune-color:${def.color}`,dataset:{choiceId:choice.choiceId,runeId:choice.runeId}},runeArt(def,{size:'offer'}),el('h3',{text:def.nameKo}),el('small',{text:choice.ownedLevel?`강화 후 Lv.${choice.offeredLevel}`:'Lv.1 · 새 룬'}),el('p',{text:runeDescription(def,choice.offeredLevel)}),el('small',{text:runeReadiness(choice.runeId,state)}),button('이 룬 선택',action,'primary'));}
   function showReplacement(choice){modal('교체할 룬을 선택하세요',[el('p',{text:'취소하면 세 후보와 기존 룬이 그대로 유지됩니다.'}),el('div',{class:'reward-choices'},state.runes.orderedInstanceIds.map(id=>{const r=state.runes.instances[id],def=runeForVersion(r.runeId,state.version);return el('section',{class:'reward-choice'},runeArt(def,{size:'offer'}),el('h3',{text:`${def.nameKo} Lv.${r.level}`}),el('p',{text:runeDescription(def,r.level)}),button('이 룬과 교체',()=>choose(choice,{replaceRuneInstanceId:id}),'primary'));})),button('교체 취소',showChoices,'secondary')],{wide:true,onClose:()=>{}});}
-  function showTargets(choice){const polish=choice.serviceKind==='POLISH';modal(polish?'연마할 카드 한 장 선택':'제거할 카드 한 장 선택',[
-    el('p',{text:polish?(state.wordPolishPolicy?wordPolishSummary(state.wordPolishPolicy)+' 운영은 효과를 강화하며 최대 +1입니다.':hasPolishCampaign(state)?'단어는 단계마다 기본 점수 +5, 최대 +3. 운영은 효과를 강화하며 최대 +1입니다.':'연마 단계 +1 · 기본 10점에 단계마다 +5점. 최대 +3.'):'선택한 실제 카드만 제거합니다. 기본 문장 경로를 잃으면 추가 확인을 요청합니다.'}),
-    el('div',{class:'reward-target-grid'},choice.targetCardIds.map(id=>{const instance=state.cardInstances[id],model=cardModel(instance,null,state.version,state.wordPolishPolicy);return el('section',{class:'reward-target',dataset:{targetId:id}},wordCard(model,{readonly:true,compact:true}),polish&&el('p',{text:polishPreview(model)}),button(polish?`+${model.polish} → +${model.polish+1}`:'이 카드 제거',()=>choose(choice,{targetCardInstanceId:id}),'primary'));})),
-    button('대상 선택 취소 · 원래 보상',showChoices,'secondary',{id:'cancel-reward-target'})],{wide:true});}
+  function showTargets(choice){const polish=choice.serviceKind==='POLISH';modal(polish?'카드 연마':'카드 제거',[
+    el('p',{text:polish?(hasPolishCampaign(state)?'단어 최대 +3 · 영구 운영 최대 +1':'카드 최대 +3'):'선택한 실제 카드만 제거합니다. 기본 문장 경로를 잃으면 추가 확인을 요청합니다.'}),
+    el('div',{class:'reward-target-grid'},choice.targetCardIds.map(id=>{const instance=state.cardInstances[id],model=cardModel(polish?{...instance,polishLevel:(instance.polishLevel??0)+1}:instance,null,state.version,state.wordPolishPolicy);return el('section',{class:'reward-target',dataset:{targetId:id,polishPreview:polish?'after':undefined}},wordCard(model,{readonly:true,compact:true}),polish&&el('small',{class:'polish-preview-label',text:'연마 후 미리보기'}),polish&&model.cardKind==='OPERATION'&&el('p',{text:operationText(model).effect+' · '+operationText(model).limit}),button(polish?'연마':'이 카드 제거',()=>choose(choice,{targetCardInstanceId:id}),'primary'));})),
+    button('취소',showChoices,'secondary',{id:'cancel-reward-target'})],{wide:true});}
   function showChoices(){const summary=state.combat.victorySummary;
     modal(offer.firstRuneIntro?'첫 룬을 선택하세요':'전투 승리 · 보상 하나를 선택하세요',[
-      el('p',{class:'victory-summary',text:summary?`기본 골드 +${summary.baseGold} · 남은 턴 ${summary.turnsRemaining} × 1 = +${summary.turnBonusGold} · 총 +${summary.totalGold} 정산 완료`:'승리 골드 정산 완료'}),
+      el('p',{class:'victory-summary',text:summary?`획득 골드 +${summary.totalGold}`:'승리 골드 정산 완료'}),
       el('p',{class:'helper',text:offer.firstRuneIntro?'수정은 완벽한 문장, 호박은 짧은 문장, 구리는 교환 횟수를 돕습니다.':'세 후보 중 하나만 받습니다. 연마·제거는 보유 카드 선택 후 확정됩니다.'}),
       el('div',{class:'reward-choices mixed-rewards'},offer.choices.map(choice=>{
         if(choice.kind==='RUNE')return runeCard(choice,()=>choose(choice));
