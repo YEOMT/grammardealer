@@ -1,3 +1,7 @@
+## v0.18.4 표시 계층
+
+`combat.js`는 PC/세로/가로에서 동일 행동 버튼·룬·안내 노드를 옮기며 Controller 명령을 추가하지 않는다. `viewport.js`의 손패 페이지는 유한한 실제 폭과 cardInstanceId anchor로 계산하며 게임 handLimit은 변경하지 않는다. `targetGrammarModel`은 기존 지역 문법/bonusHelp와 확정된 현재 보스 과제만 읽는다. 카드 renderer의 `data-rarity`/`data-polish`는 같은 cardModel의 표시 속성이다. Score Heat의 가로 표시 위치는 실제 HUD 사이 및 보드 위 공간에서 측정하며 엔진 이벤트 after는 그대로 사용한다.
+
 # 0.18.3 모바일 UI와 공개 주소 경계
 
 - `viewport`의 손패 페이지 계산은 유한한 컨테이너·카드 실측을 사용하고, 카드 열 수/물리 ID/원정 상태와 분리한다. 회전 시 첫 가시 사본을 가능한 한 보존한다.

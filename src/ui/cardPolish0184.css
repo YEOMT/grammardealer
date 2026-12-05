@@ -1,0 +1,70 @@
+/* Shared, paint-only card finish. Rarity owns the metal; polish owns its intensity.
+   No border widths, outer dimensions, font families or scoring values change. */
+.word-card[data-rarity] {
+ --card-metal:#b3a488; --card-metal-light:#e5d8b7; --card-metal-dark:#9a8a70;
+ --card-star:#947d4e; --card-inner-opacity:0; --card-corner-opacity:0;
+}
+.word-card[data-rarity=UNCOMMON] {
+ --card-metal:#9eafbf; --card-metal-light:#edf4fa; --card-metal-dark:#718799;
+ --card-star:#6e889e; --card-inner-opacity:.55;
+}
+.word-card[data-rarity=RARE] {
+ --card-metal:#c4a05a; --card-metal-light:#fff0b0; --card-metal-dark:#a7792e;
+ --card-star:#ad812a; --card-inner-opacity:.65;
+}
+.word-card[data-polish="1"] { --card-corner-opacity:.45; }
+.word-card[data-polish="2"] { --card-inner-opacity:.65; --card-corner-opacity:.7; }
+.word-card[data-polish="3"] { --card-inner-opacity:.9; --card-corner-opacity:1; }
+.word-card[data-rarity]:not(.frost-card) { border-inline-color:var(--card-metal); border-bottom-color:var(--card-metal-dark); }
+/* Use our separate inert layer, leaving INSERT/SWAP/comma and selected hooks free. */
+.word-card[data-rarity]:not(.frost-card):not(.drop-before):not(.drop-after):not(.drop-replace):not(.comma-drop-before)::before { content:none; }
+.card-frame-polish { position:absolute; inset:1px; border-radius:6px; pointer-events:none; z-index:2; }
+.card-frame-polish::before { content:""; position:absolute; inset:2px 1px 1px; border:1px solid var(--card-metal); border-radius:4px; opacity:var(--card-inner-opacity); pointer-events:none; }
+.card-frame-polish::after {
+ content:""; position:absolute; inset:1px 0 0; border-radius:5px; pointer-events:none; opacity:var(--card-corner-opacity);
+ background:linear-gradient(var(--card-metal-light),var(--card-metal-light)) left top/9px 1px no-repeat,
+ linear-gradient(var(--card-metal-light),var(--card-metal-light)) right top/9px 1px no-repeat,
+ linear-gradient(var(--card-metal-light),var(--card-metal-light)) left bottom/12px 1px no-repeat,
+ linear-gradient(var(--card-metal-light),var(--card-metal-light)) right bottom/12px 1px no-repeat,
+ linear-gradient(var(--card-metal-light),var(--card-metal-dark)) left center/1px 100% no-repeat,
+ linear-gradient(var(--card-metal-light),var(--card-metal-dark)) right center/1px 100% no-repeat;
+}
+.frost-card .card-frame-polish { display:none; }
+.word-card[data-polish="3"] .card-body { box-shadow:none; }
+.word-card .card-polish-mark,
+.word-card[class*="pos-"] .card-polish-mark {
+ display:inline-flex; align-items:center; justify-content:flex-start; flex:none; gap:1px;
+ padding:0; margin:0; border:0; border-radius:0; background:none; color:var(--card-star);
+ font-size:10px; line-height:10px; min-height:1em; text-shadow:0 1px var(--card-metal-light); pointer-events:none;
+}
+.word-card .polish-star { display:inline-block; width:1em; height:1em; font-family:Arial,sans-serif; font-size:inherit; line-height:1; font-weight:400; }
+.word-card .card-type-badge:empty { display:none; }
+.word-card .card-footline:has(.card-polish-mark) { justify-content:flex-start; }
+.word-card .card-type-badge:not(:empty) + .card-polish-mark { margin-left:auto; }
+.word-card[data-polish="0"] .card-polish-mark { min-width:0; }
+.responsive-battle .combat-sentence .card-polish-mark { font-size:8px; line-height:8px; }
+html[data-handheld=true]:not([data-portrait=true]) .responsive-battle .hand-cards .card-polish-mark { font-size:8px; line-height:8px; }
+html[data-portrait=true][data-handheld=true] .responsive-battle .hand-cards .card-polish-mark { font-size:7px; line-height:7px; gap:0; }
+/* Short phone tiles cannot reserve another body row without shrinking English.
+   Use the existing control row's top inset; the inert mark never intercepts it. */
+html[data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .card-body > .card-footline:has(.polish-badge) {
+ display:flex; position:absolute; top:auto; bottom:-7px; left:2px; right:2px; height:6px; min-height:0; padding:0; margin:0;
+ justify-content:center; pointer-events:none; z-index:1;
+}
+html[data-handheld=true] .responsive-battle .combat-sentence .card-polish-mark { font-size:6px; line-height:6px; }
+html[data-portrait][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .form-button { padding-top:7px; padding-bottom:0; }
+html[data-handheld=true] .responsive-battle .combat-sentence .word-card:has(.card-info) .card-body > .card-footline:has(.polish-badge) { right:30px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .card-body > .card-footline:has(.polish-badge) { right:23px; }
+
+/* A portable hand must keep the detail hit target outside its move body.
+   The existing footer has two independent controls; stars remain part of detail,
+   above its glyph, so +3 and the unchanged selection target do not overlap. */
+html[data-portable=true][data-portrait=false] body[data-stage-theme] .responsive-battle .hand-cards .card-footer-detail {
+ position:static; inset:auto; display:flex; flex-direction:column; justify-content:center; align-items:center;
+ width:100%; min-width:0; height:28px; min-height:28px; padding:0; margin:0;
+ gap:0; font-size:12px; line-height:12px;
+}
+html[data-portable=true][data-portrait=false] body[data-stage-theme] .responsive-battle .hand-cards .card-footer-detail .card-detail-metadata {
+ display:flex; justify-content:center; align-items:center; gap:0; min-width:0; max-width:100%; line-height:10px;
+}
+html[data-portable=true][data-portrait=false] body[data-stage-theme] .responsive-battle .hand-cards .card-footer-detail > span[aria-hidden] { line-height:12px; }

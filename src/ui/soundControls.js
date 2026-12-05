@@ -4,9 +4,13 @@ import {button,el,modal} from './dom.js';
 let read=()=>({sfxVolume:45,bgmVolume:100,muted:false}),write=()=>{},timer=null,dirty=false;
 const flush=()=>{clearTimeout(timer);if(dirty){dirty=false;void write({},true);}};
 export function configureSoundControls(getSettings,updateSettings){read=getSettings;write=updateSettings;}
-const label=()=>audio.muted?'음소거':audio.context?.state==='running'?'소리':'소리 켜기';
-audio.subscribe(()=>(globalThis.document?.querySelectorAll('.sound-toggle')??[]).forEach(n=>{n.textContent=label();n.setAttribute('aria-label',`${label()} · 오디오 설정`);}));
-export function soundButton(){return button(label(),()=>{void audio.unlock();openSoundControls();},'quiet sound-toggle',{'aria-label':`${label()} · 오디오 설정`});}
+export function soundButtonState(manager=audio){
+ const muted=!!manager.muted,running=manager.context?.state==='running';
+ return {icon:muted?'🔇':running?'🔊':'🔈',label:`소리 설정 열기 · ${muted?'음소거 중':running?'음소거 해제':'음소거 해제 · 재생 시작 필요'}`};
+}
+function refreshSoundButton(node){const state=soundButtonState();node.replaceChildren(el('span',{'aria-hidden':'true',text:state.icon}));node.setAttribute('aria-label',state.label);node.title=state.label;}
+audio.subscribe(()=>(globalThis.document?.querySelectorAll('.sound-toggle')??[]).forEach(refreshSoundButton));
+export function soundButton(){const node=button('',()=>{void audio.unlock();openSoundControls();},'quiet sound-toggle');refreshSoundButton(node);return node;}
 function openSoundControls(){
  const s=read(),status=el('p',{class:'sound-status',role:'status'}),notice=el('p',{class:'sound-notice',role:'status'});
  const change=patch=>{void write(patch,false);dirty=true;clearTimeout(timer);timer=setTimeout(flush,400);};

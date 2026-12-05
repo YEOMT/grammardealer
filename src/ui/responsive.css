@@ -249,7 +249,7 @@ body[data-stage-theme] .responsive-battle :is(.status-panel,.sentence-area,.rune
 .responsive-battle .score-number[data-feedback=grammar-loss]{text-shadow:0 0 9px #e86c3b66}
 
 /* Shared audio overlay: no reflow of the battle or a second header row. */
-.sound-toggle{width:76px;white-space:nowrap}
+.sound-toggle{width:40px;min-width:40px;padding-inline:8px;white-space:nowrap;font-size:19px}
 .sound-dialog{width:min(360px,calc(100vw - 24px))}
 .sound-controls{display:grid;gap:12px}
 .sound-range{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}
@@ -259,4 +259,4 @@ body[data-stage-theme] .responsive-battle :is(.status-panel,.sentence-area,.rune
 .sound-status,.sound-notice{font-size:13px;line-height:1.5;margin:0;color:#d4dfdc}
 .sound-controls button{min-height:40px}
 .fullscreen-help input{width:100%}
-@media(pointer:coarse){.header-actions .sound-toggle{min-width:64px}}
+@media(pointer:coarse){.header-actions .sound-toggle{min-width:40px}}

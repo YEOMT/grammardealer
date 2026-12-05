@@ -1,0 +1,1832 @@
+{
+  "baseSha": "18042597e4190303e5cbf270f61e1c4c491946e1",
+  "app": "0.18.4",
+  "scope": "Chromium assigned-state display/physical-card flows; no physical-device or natural campaign claim",
+  "measurements": [
+    {
+      "phase": "before",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "stage": {
+        "x": 12,
+        "y": 52,
+        "width": 1896,
+        "height": 585
+      },
+      "monster": {
+        "left": 774.711,
+        "top": 239.088,
+        "width": 383.289,
+        "height": 389.644
+      },
+      "board": {
+        "x": 383.719,
+        "y": 671,
+        "width": 1152.562,
+        "height": 208
+      },
+      "hand": {
+        "x": 12,
+        "y": 935,
+        "width": 1896,
+        "height": 135
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 350.797,
+        "y": 968,
+        "width": 114.641,
+        "height": 102
+      },
+      "wordFont": "23px",
+      "boardCard": {
+        "x": 724.719,
+        "y": 713.75,
+        "width": 114.641,
+        "height": 121
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        1440,
+        900
+      ],
+      "stage": {
+        "x": 12,
+        "y": 52,
+        "width": 1416,
+        "height": 405
+      },
+      "monster": {
+        "left": 569.771,
+        "top": 132.975,
+        "width": 310.747,
+        "height": 315.9
+      },
+      "board": {
+        "x": 256.609,
+        "y": 491,
+        "width": 926.766,
+        "height": 208
+      },
+      "hand": {
+        "x": 12,
+        "y": 755,
+        "width": 1416,
+        "height": 135
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 228.453,
+        "y": 788,
+        "width": 91.109,
+        "height": 102
+      },
+      "wordFont": "23px",
+      "boardCard": {
+        "x": 531.766,
+        "y": 533.75,
+        "width": 91.109,
+        "height": 121
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        1280,
+        720
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1256,
+        "height": 291
+      },
+      "monster": {
+        "left": 511.313,
+        "top": 44.052,
+        "width": 266.186,
+        "height": 270.6
+      },
+      "board": {
+        "x": 214.25,
+        "y": 353,
+        "width": 851.5,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 583,
+        "width": 1256,
+        "height": 129
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 201.094,
+        "y": 616,
+        "width": 83.281,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 470.438,
+        "y": 395.75,
+        "width": 83.281,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        1366,
+        1024
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1342,
+        "height": 595
+      },
+      "monster": {
+        "left": 538.009,
+        "top": 313.998,
+        "width": 299.928,
+        "height": 304.902
+      },
+      "board": {
+        "x": 237.016,
+        "y": 657,
+        "width": 891.953,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 887,
+        "width": 1342,
+        "height": 129
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 223.078,
+        "y": 920,
+        "width": 87.484,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 505.016,
+        "y": 699.75,
+        "width": 87.484,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        1180,
+        820
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1156,
+        "height": 391
+      },
+      "monster": {
+        "left": 464.982,
+        "top": 151.964,
+        "width": 258.596,
+        "height": 262.884
+      },
+      "board": {
+        "x": 174.531,
+        "y": 453,
+        "width": 804.469,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 683,
+        "width": 1156,
+        "height": 129
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 175.625,
+        "y": 716,
+        "width": 78.375,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 417.016,
+        "y": 495.75,
+        "width": 78.375,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        1024,
+        768
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1000,
+        "height": 339
+      },
+      "monster": {
+        "left": 404.5,
+        "top": 136.837,
+        "width": 222.375,
+        "height": 226.063
+      },
+      "board": {
+        "x": 115,
+        "y": 401,
+        "width": 782,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 631,
+        "width": 1000,
+        "height": 129
+      },
+      "visibleHand": 9,
+      "handCard": {
+        "x": 143.25,
+        "y": 664,
+        "width": 77.5,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 348,
+        "y": 443.75,
+        "width": 77.5,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        1024,
+        600
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1000,
+        "height": 171
+      },
+      "monster": {
+        "left": 438.292,
+        "top": 39.921,
+        "width": 152.472,
+        "height": 155.0
+      },
+      "board": {
+        "x": 115,
+        "y": 233,
+        "width": 782,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 463,
+        "width": 1000,
+        "height": 129
+      },
+      "visibleHand": 9,
+      "handCard": {
+        "x": 143.25,
+        "y": 496,
+        "width": 77.5,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 348,
+        "y": 275.75,
+        "width": 77.5,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        932,
+        430
+      ],
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 920,
+        "height": 167
+      },
+      "monster": {
+        "left": 394.187,
+        "top": 33.911,
+        "width": 148.537,
+        "height": 151.0
+      },
+      "board": {
+        "x": 56,
+        "y": 196,
+        "width": 687,
+        "height": 132
+      },
+      "hand": {
+        "x": 6,
+        "y": 331,
+        "width": 920,
+        "height": 91
+      },
+      "visibleHand": 7,
+      "handCard": {
+        "x": 116,
+        "y": 346,
+        "width": 88,
+        "height": 76
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 217.5,
+        "y": 228,
+        "width": 88,
+        "height": 68
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        844,
+        390
+      ],
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 832,
+        "height": 127
+      },
+      "monster": {
+        "left": 369.208,
+        "top": 33.888,
+        "width": 109.189,
+        "height": 111.0
+      },
+      "board": {
+        "x": 56,
+        "y": 156,
+        "width": 599,
+        "height": 132
+      },
+      "hand": {
+        "x": 6,
+        "y": 291,
+        "width": 832,
+        "height": 91
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 118,
+        "y": 306,
+        "width": 88,
+        "height": 76
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 173.5,
+        "y": 188,
+        "width": 88,
+        "height": 68
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        844,
+        310
+      ],
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 832,
+        "height": 76
+      },
+      "monster": {
+        "left": 393.46,
+        "top": 33.875,
+        "width": 59.021,
+        "height": 60.0
+      },
+      "board": {
+        "x": 56,
+        "y": 105,
+        "width": 599,
+        "height": 103
+      },
+      "hand": {
+        "x": 6,
+        "y": 211,
+        "width": 832,
+        "height": 91
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 118,
+        "y": 226,
+        "width": 88,
+        "height": 76
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 173.5,
+        "y": 122.5,
+        "width": 88,
+        "height": 68
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        667,
+        375
+      ],
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 655,
+        "height": 112
+      },
+      "monster": {
+        "left": 287.841,
+        "top": 33.875,
+        "width": 94.434,
+        "height": 96.0
+      },
+      "board": {
+        "x": 56,
+        "y": 141,
+        "width": 422,
+        "height": 132
+      },
+      "hand": {
+        "x": 6,
+        "y": 276,
+        "width": 655,
+        "height": 91
+      },
+      "visibleHand": 4,
+      "handCard": {
+        "x": 121.5,
+        "y": 291,
+        "width": 88,
+        "height": 76
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 85,
+        "y": 173,
+        "width": 88,
+        "height": 68
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        320,
+        480
+      ],
+      "stage": {
+        "x": 4,
+        "y": 31,
+        "width": 312,
+        "height": 90
+      },
+      "monster": {
+        "left": 121.957,
+        "top": 38.834,
+        "width": 78.695,
+        "height": 80.0
+      },
+      "board": {
+        "x": 8,
+        "y": 210,
+        "width": 304,
+        "height": 119
+      },
+      "hand": {
+        "x": 4,
+        "y": 334,
+        "width": 312,
+        "height": 94
+      },
+      "visibleHand": 5,
+      "handCard": {
+        "x": 5,
+        "y": 366,
+        "width": 58.797,
+        "height": 60
+      },
+      "wordFont": "17.2px",
+      "boardCard": {
+        "x": 41.219,
+        "y": 241.5,
+        "width": 56.391,
+        "height": 56
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        360,
+        600
+      ],
+      "stage": {
+        "x": 4,
+        "y": 32,
+        "width": 352,
+        "height": 135
+      },
+      "monster": {
+        "left": 120.558,
+        "top": 39.862,
+        "width": 122.961,
+        "height": 125.0
+      },
+      "board": {
+        "x": 8,
+        "y": 258,
+        "width": 344,
+        "height": 185
+      },
+      "hand": {
+        "x": 4,
+        "y": 449,
+        "width": 352,
+        "height": 98
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 5,
+        "y": 481,
+        "width": 55,
+        "height": 64
+      },
+      "wordFont": "15.8px",
+      "boardCard": {
+        "x": 45.219,
+        "y": 321.5,
+        "width": 64.391,
+        "height": 58
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        390,
+        690
+      ],
+      "stage": {
+        "x": 4,
+        "y": 37,
+        "width": 382,
+        "height": 188
+      },
+      "monster": {
+        "left": 113.117,
+        "top": 50.708,
+        "width": 169.383,
+        "height": 172.191
+      },
+      "board": {
+        "x": 8,
+        "y": 318,
+        "width": 374,
+        "height": 203
+      },
+      "hand": {
+        "x": 4,
+        "y": 528,
+        "width": 382,
+        "height": 108
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 5,
+        "y": 560,
+        "width": 60,
+        "height": 74
+      },
+      "wordFont": "17.5px",
+      "boardCard": {
+        "x": 48.219,
+        "y": 387.5,
+        "width": 70.391,
+        "height": 64
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        412,
+        740
+      ],
+      "stage": {
+        "x": 4,
+        "y": 37,
+        "width": 404,
+        "height": 238
+      },
+      "monster": {
+        "left": 118.97,
+        "top": 89.896,
+        "width": 180.03,
+        "height": 183.015
+      },
+      "board": {
+        "x": 8,
+        "y": 368,
+        "width": 396,
+        "height": 203
+      },
+      "hand": {
+        "x": 4,
+        "y": 578,
+        "width": 404,
+        "height": 108
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 5.031,
+        "y": 610,
+        "width": 63.656,
+        "height": 74
+      },
+      "wordFont": "18.9px",
+      "boardCard": {
+        "x": 50.406,
+        "y": 437.5,
+        "width": 74.797,
+        "height": 64
+      }
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        430,
+        760
+      ],
+      "stage": {
+        "x": 4,
+        "y": 37,
+        "width": 422,
+        "height": 258
+      },
+      "monster": {
+        "left": 123.759,
+        "top": 101.04,
+        "width": 188.741,
+        "height": 191.87
+      },
+      "board": {
+        "x": 8,
+        "y": 388,
+        "width": 414,
+        "height": 203
+      },
+      "hand": {
+        "x": 4,
+        "y": 598,
+        "width": 422,
+        "height": 108
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 5.031,
+        "y": 630,
+        "width": 66.656,
+        "height": 74
+      },
+      "wordFont": "19.9px",
+      "boardCard": {
+        "x": 79.688,
+        "y": 457.5,
+        "width": 64.656,
+        "height": 64
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "stage": {
+        "x": 12,
+        "y": 52,
+        "width": 1896,
+        "height": 585
+      },
+      "monster": {
+        "left": 774.711,
+        "top": 239.255,
+        "width": 383.289,
+        "height": 389.644
+      },
+      "board": {
+        "x": 383.719,
+        "y": 671,
+        "width": 1152.562,
+        "height": 208
+      },
+      "hand": {
+        "x": 12,
+        "y": 935,
+        "width": 1896,
+        "height": 135
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 350.797,
+        "y": 968,
+        "width": 114.641,
+        "height": 102
+      },
+      "wordFont": "23px",
+      "boardCard": {
+        "x": 724.719,
+        "y": 713.75,
+        "width": 114.641,
+        "height": 121
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        1440,
+        900
+      ],
+      "stage": {
+        "x": 12,
+        "y": 52,
+        "width": 1416,
+        "height": 405
+      },
+      "monster": {
+        "left": 569.771,
+        "top": 132.975,
+        "width": 310.747,
+        "height": 315.9
+      },
+      "board": {
+        "x": 256.609,
+        "y": 491,
+        "width": 926.766,
+        "height": 208
+      },
+      "hand": {
+        "x": 12,
+        "y": 755,
+        "width": 1416,
+        "height": 135
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 228.453,
+        "y": 788,
+        "width": 91.109,
+        "height": 102
+      },
+      "wordFont": "23px",
+      "boardCard": {
+        "x": 531.766,
+        "y": 533.75,
+        "width": 91.109,
+        "height": 121
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        1280,
+        720
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1256,
+        "height": 291
+      },
+      "monster": {
+        "left": 511.313,
+        "top": 44.219,
+        "width": 266.186,
+        "height": 270.6
+      },
+      "board": {
+        "x": 214.25,
+        "y": 353,
+        "width": 851.5,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 583,
+        "width": 1256,
+        "height": 129
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 201.094,
+        "y": 616,
+        "width": 83.281,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 470.438,
+        "y": 395.75,
+        "width": 83.281,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        1366,
+        1024
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1342,
+        "height": 595
+      },
+      "monster": {
+        "left": 538.009,
+        "top": 314.019,
+        "width": 299.928,
+        "height": 304.902
+      },
+      "board": {
+        "x": 237.016,
+        "y": 657,
+        "width": 891.953,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 887,
+        "width": 1342,
+        "height": 129
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 223.078,
+        "y": 920,
+        "width": 87.484,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 505.016,
+        "y": 699.75,
+        "width": 87.484,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        1180,
+        820
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1156,
+        "height": 391
+      },
+      "monster": {
+        "left": 464.982,
+        "top": 151.991,
+        "width": 258.596,
+        "height": 262.884
+      },
+      "board": {
+        "x": 174.531,
+        "y": 453,
+        "width": 804.469,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 683,
+        "width": 1156,
+        "height": 129
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 175.625,
+        "y": 716,
+        "width": 78.375,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 417.016,
+        "y": 495.75,
+        "width": 78.375,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        1024,
+        768
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1000,
+        "height": 339
+      },
+      "monster": {
+        "left": 404.5,
+        "top": 136.848,
+        "width": 222.375,
+        "height": 226.063
+      },
+      "board": {
+        "x": 115,
+        "y": 401,
+        "width": 782,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 631,
+        "width": 1000,
+        "height": 129
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 102,
+        "y": 664,
+        "width": 77.5,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 348,
+        "y": 443.75,
+        "width": 77.5,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        1024,
+        600
+      ],
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1000,
+        "height": 171
+      },
+      "monster": {
+        "left": 438.292,
+        "top": 39.888,
+        "width": 152.472,
+        "height": 155.0
+      },
+      "board": {
+        "x": 115,
+        "y": 233,
+        "width": 782,
+        "height": 184
+      },
+      "hand": {
+        "x": 12,
+        "y": 463,
+        "width": 1000,
+        "height": 129
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 102,
+        "y": 496,
+        "width": 77.5,
+        "height": 96
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 348,
+        "y": 275.75,
+        "width": 77.5,
+        "height": 98.5
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        932,
+        430
+      ],
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 920,
+        "height": 157
+      },
+      "monster": {
+        "left": 394.187,
+        "top": 28.9,
+        "width": 148.537,
+        "height": 151.0
+      },
+      "board": {
+        "x": 54,
+        "y": 184,
+        "width": 824,
+        "height": 136
+      },
+      "hand": {
+        "x": 6,
+        "y": 321,
+        "width": 920,
+        "height": 101
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 58,
+        "y": 346,
+        "width": 78,
+        "height": 76
+      },
+      "wordFont": "22px",
+      "boardCard": {
+        "x": 284,
+        "y": 218,
+        "width": 88,
+        "height": 68
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        844,
+        390
+      ],
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 832,
+        "height": 117
+      },
+      "monster": {
+        "left": 369.208,
+        "top": 28.931,
+        "width": 109.189,
+        "height": 111.0
+      },
+      "board": {
+        "x": 54,
+        "y": 144,
+        "width": 736,
+        "height": 136
+      },
+      "hand": {
+        "x": 6,
+        "y": 281,
+        "width": 832,
+        "height": 101
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 58.062,
+        "y": 306,
+        "width": 69.188,
+        "height": 76
+      },
+      "wordFont": "19.9px",
+      "boardCard": {
+        "x": 240,
+        "y": 178,
+        "width": 88,
+        "height": 68
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        844,
+        310
+      ],
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 832,
+        "height": 103
+      },
+      "monster": {
+        "left": 375.865,
+        "top": 28.948,
+        "width": 95.418,
+        "height": 97.0
+      },
+      "board": {
+        "x": 54,
+        "y": 130,
+        "width": 736,
+        "height": 70
+      },
+      "hand": {
+        "x": 6,
+        "y": 201,
+        "width": 832,
+        "height": 101
+      },
+      "visibleHand": 10,
+      "handCard": {
+        "x": 58.062,
+        "y": 226,
+        "width": 69.188,
+        "height": 76
+      },
+      "wordFont": "19.9px",
+      "boardCard": {
+        "x": 240,
+        "y": 131,
+        "width": 88,
+        "height": 68
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        667,
+        375
+      ],
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 655,
+        "height": 102
+      },
+      "monster": {
+        "left": 287.841,
+        "top": 28.948,
+        "width": 94.434,
+        "height": 96.0
+      },
+      "board": {
+        "x": 54,
+        "y": 129,
+        "width": 559,
+        "height": 136
+      },
+      "hand": {
+        "x": 6,
+        "y": 266,
+        "width": 655,
+        "height": 101
+      },
+      "visibleHand": 8,
+      "handCard": {
+        "x": 58,
+        "y": 291,
+        "width": 65.375,
+        "height": 76
+      },
+      "wordFont": "18.6px",
+      "boardCard": {
+        "x": 151.5,
+        "y": 163,
+        "width": 88,
+        "height": 68
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        320,
+        480
+      ],
+      "stage": {
+        "x": 4,
+        "y": 31,
+        "width": 312,
+        "height": 90
+      },
+      "monster": {
+        "left": 121.957,
+        "top": 38.948,
+        "width": 78.695,
+        "height": 80.0
+      },
+      "board": {
+        "x": 8,
+        "y": 210,
+        "width": 304,
+        "height": 119
+      },
+      "hand": {
+        "x": 4,
+        "y": 334,
+        "width": 312,
+        "height": 94
+      },
+      "visibleHand": 5,
+      "handCard": {
+        "x": 5,
+        "y": 366,
+        "width": 58.797,
+        "height": 60
+      },
+      "wordFont": "17.2px",
+      "boardCard": {
+        "x": 41.219,
+        "y": 241.5,
+        "width": 56.391,
+        "height": 56
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        360,
+        600
+      ],
+      "stage": {
+        "x": 4,
+        "y": 32,
+        "width": 352,
+        "height": 135
+      },
+      "monster": {
+        "left": 120.558,
+        "top": 39.948,
+        "width": 122.961,
+        "height": 125.0
+      },
+      "board": {
+        "x": 8,
+        "y": 258,
+        "width": 344,
+        "height": 185
+      },
+      "hand": {
+        "x": 4,
+        "y": 449,
+        "width": 352,
+        "height": 98
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 5,
+        "y": 481,
+        "width": 55,
+        "height": 64
+      },
+      "wordFont": "15.8px",
+      "boardCard": {
+        "x": 45.219,
+        "y": 321.5,
+        "width": 64.391,
+        "height": 58
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        390,
+        690
+      ],
+      "stage": {
+        "x": 4,
+        "y": 37,
+        "width": 382,
+        "height": 188
+      },
+      "monster": {
+        "left": 113.117,
+        "top": 50.749,
+        "width": 169.383,
+        "height": 172.191
+      },
+      "board": {
+        "x": 8,
+        "y": 318,
+        "width": 374,
+        "height": 203
+      },
+      "hand": {
+        "x": 4,
+        "y": 528,
+        "width": 382,
+        "height": 108
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 5,
+        "y": 560,
+        "width": 60,
+        "height": 74
+      },
+      "wordFont": "17.5px",
+      "boardCard": {
+        "x": 48.219,
+        "y": 387.5,
+        "width": 70.391,
+        "height": 64
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        412,
+        740
+      ],
+      "stage": {
+        "x": 4,
+        "y": 37,
+        "width": 404,
+        "height": 238
+      },
+      "monster": {
+        "left": 118.97,
+        "top": 89.941,
+        "width": 180.03,
+        "height": 183.015
+      },
+      "board": {
+        "x": 8,
+        "y": 368,
+        "width": 396,
+        "height": 203
+      },
+      "hand": {
+        "x": 4,
+        "y": 578,
+        "width": 404,
+        "height": 108
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 5.031,
+        "y": 610,
+        "width": 63.656,
+        "height": 74
+      },
+      "wordFont": "18.9px",
+      "boardCard": {
+        "x": 50.406,
+        "y": 437.5,
+        "width": 74.797,
+        "height": 64
+      }
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        430,
+        760
+      ],
+      "stage": {
+        "x": 4,
+        "y": 37,
+        "width": 422,
+        "height": 258
+      },
+      "monster": {
+        "left": 123.759,
+        "top": 101.07,
+        "width": 188.741,
+        "height": 191.87
+      },
+      "board": {
+        "x": 8,
+        "y": 388,
+        "width": 414,
+        "height": 203
+      },
+      "hand": {
+        "x": 4,
+        "y": 598,
+        "width": 422,
+        "height": 108
+      },
+      "visibleHand": 6,
+      "handCard": {
+        "x": 5.031,
+        "y": 630,
+        "width": 66.656,
+        "height": 74
+      },
+      "wordFont": "19.9px",
+      "boardCard": {
+        "x": 79.688,
+        "y": 457.5,
+        "width": 64.656,
+        "height": 64
+      }
+    }
+  ],
+  "landscapeComparison": [
+    {
+      "size": "932x430",
+      "stageBefore": 167,
+      "stageAfter": 157,
+      "bodyBefore": 150.9999981991222,
+      "bodyAfter": 150.9999981991222,
+      "boardWidthBefore": 687,
+      "boardWidthAfter": 824,
+      "columns": 10,
+      "completeRows": 2,
+      "handVisible": 10
+    },
+    {
+      "size": "844x390",
+      "stageBefore": 127,
+      "stageAfter": 117,
+      "bodyBefore": 111.00000163052451,
+      "bodyAfter": 111.00000163052451,
+      "boardWidthBefore": 599,
+      "boardWidthAfter": 736,
+      "columns": 10,
+      "completeRows": 2,
+      "handVisible": 10
+    },
+    {
+      "size": "844x310",
+      "stageBefore": 76,
+      "stageAfter": 103,
+      "bodyBefore": 59.99999970188171,
+      "bodyAfter": 97.00001155968869,
+      "boardWidthBefore": 599,
+      "boardWidthAfter": 736,
+      "columns": 10,
+      "completeRows": 1,
+      "handVisible": 10
+    },
+    {
+      "size": "667x375",
+      "stageBefore": 112,
+      "stageAfter": 102,
+      "bodyBefore": 95.99999564382259,
+      "bodyAfter": 95.99999564382259,
+      "boardWidthBefore": 422,
+      "boardWidthAfter": 559,
+      "columns": 8,
+      "completeRows": 2,
+      "handVisible": 8
+    }
+  ],
+  "commands": {
+    "unit-final-r3": {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "startedAt": "2026-12-05T13:36:46.053685+00:00",
+      "finishedAt": "2026-12-05T13:38:21.402033+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/unit-final-r3/command.log",
+      "logSha256": "53bc11e418342b63dd2a4410369b2a8792875273ecaed2b6542b7cbb3bb026dd"
+    },
+    "data-final": {
+      "command": [
+        "npm.cmd",
+        "run",
+        "validate:data"
+      ],
+      "startedAt": "2026-12-05T13:20:18.793720+00:00",
+      "finishedAt": "2026-12-05T13:20:22.184916+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/data-final/command.log",
+      "logSha256": "fe863fa2aa2e92a1df6948ff75978f0394ae299daec6240e9484a9deeb550bd8"
+    },
+    "build-final-r3": {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "startedAt": "2026-12-05T13:35:02.998035+00:00",
+      "finishedAt": "2026-12-05T13:35:09.522802+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/build-final-r3/command.log",
+      "logSha256": "24d3fbbd0e919c656357b4bd9517554577adb75db4b1171db1fd540c885e490a"
+    },
+    "pager-a": {
+      "command": [
+        "node",
+        "tests/hand-pager0184-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T13:13:32.433767+00:00",
+      "finishedAt": "2026-12-05T13:15:03.449422+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/pager-a/command.log",
+      "logSha256": "058163e543108ad3b8a87b9d5491d94673c7cc0ba34c0482c74ae0a42558b0ef"
+    },
+    "effects-c-run": {
+      "command": [
+        "node",
+        "tests/landscape-effects0184-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T13:19:14.891447+00:00",
+      "finishedAt": "2026-12-05T13:19:35.186691+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/effects-c-run/command.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heat-final-r2-run": {
+      "command": [
+        "node",
+        "tests/score-heat0181-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T13:36:21.304653+00:00",
+      "finishedAt": "2026-12-05T13:36:46.392383+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/heat-final-r2-run/command.log",
+      "logSha256": "f868b4ec4d281c2daf3455893586b089b504218dd879af413c7cae417251a6ea"
+    },
+    "portrait-heat-run": {
+      "command": [
+        "node",
+        "tests/portrait-heat0182-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T13:20:27.678569+00:00",
+      "finishedAt": "2026-12-05T13:20:53.513004+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/portrait-heat-run/command.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "production-ui-final-run": {
+      "command": [
+        "node",
+        "tests/v0171-production-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T13:35:47.891435+00:00",
+      "finishedAt": "2026-12-05T13:35:59.667040+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/production-ui-final-run/command.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "public-identity-run": {
+      "command": [
+        "node",
+        "tests/public-identity0183-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T13:26:02.407953+00:00",
+      "finishedAt": "2026-12-05T13:26:58.104027+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/public-identity-run/command.log",
+      "logSha256": "005cde1fef5135515a8ef90e4f16306da6e66ae51c6335722a8a2d99320c22ea"
+    },
+    "install-run": {
+      "command": [
+        "node",
+        "tests/install-guidance0183-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T13:27:49.721440+00:00",
+      "finishedAt": "2026-12-05T13:28:10.418723+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/install-run/command.log",
+      "logSha256": "ace1918e1eeafdc03204bd7618d29ad06558482000177d698815491303b11c9f"
+    },
+    "common-flows-final": {
+      "command": [
+        "node",
+        "tests/common-flows0183-browser.mjs"
+      ],
+      "startedAt": "2026-12-05T13:24:48.363310+00:00",
+      "finishedAt": "2026-12-05T13:25:03.226188+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0184/common-flows-final/command.log",
+      "logSha256": "ad2849a29560ae22c3efb9beddd29cf391b8a264790eeff62ddec5530a9dc879"
+    }
+  },
+  "reportReferences": [
+    {
+      "name": "hand-pager",
+      "source": ".local-validation/v0184/hand-pager/report.json",
+      "sha256": "56a389008c49707172a5f679c4db2c545b6400431848e8d9c2441ba170d788e8",
+      "status": "PASS",
+      "scope": "Assigned physical cards with real hand-rune limit14; input/page-only state equality",
+      "viewsCount": 17,
+      "errorsCount": 0,
+      "rankingRequestsCount": 0
+    },
+    {
+      "name": "cards-final",
+      "source": ".local-validation/v0184/cards-final/report.json",
+      "sha256": "2376f881f0f1b6bc23a9afa18fba8fc8d8e12784eecb4aec1407d15bffb2c63b",
+      "status": "PASS",
+      "scope": "Shared renderer fixture and assigned physical controller states",
+      "checksCount": 11,
+      "errorsCount": 0
+    },
+    {
+      "name": "battle-landscape-final-d",
+      "source": ".local-validation/v0184/battle-landscape-final-d/report.json",
+      "sha256": "abf5dcfd2a6656335e8674369598b223ac2d2b1b388182de5e439a84f54c7447",
+      "status": "PASS",
+      "scope": "Registered physical cards in designated combat; live controller commands and actual hit targets.",
+      "rowsCount": 4,
+      "errorsCount": 0,
+      "rankingRequestsCount": 0
+    },
+    {
+      "name": "guides-final-r2",
+      "source": ".local-validation/v0184/guides-final-r2/report.json",
+      "sha256": "b911574fba73529b73708aa09a70551cf88d8d662cb1ead004be95085110c982",
+      "status": "PASS",
+      "scope": "Assigned read-only UI states and native clicks/keyboard; physical touch/audio NOT RUN",
+      "checksCount": 8,
+      "errorsCount": 0,
+      "rankingRequestsCount": 0
+    },
+    {
+      "name": "boss-regression-final-r2",
+      "source": ".local-validation/v0184/boss-regression-final-r2/report.json",
+      "sha256": "aa3f05ce79a349093b1b8097ab7291a0157452a8c45c49b58b75edf896d60455",
+      "status": "PASS",
+      "scope": "Chromium assigned display states and actual pure resolver; no natural campaign, physical touch/audio NOT RUN",
+      "checksCount": 30,
+      "errorsCount": 0
+    },
+    {
+      "name": "effects-c",
+      "source": ".local-validation/v0184/effects-c/report.json",
+      "sha256": "772ff7ae9e98acf7e97f3221d4285954c55a3a715e7ebb48ee86f545df164794",
+      "status": "PASS",
+      "scope": "Assigned physical-card attack and actual scoreTimeline, not a natural high score",
+      "errorsCount": 0
+    },
+    {
+      "name": "heat-final-r2",
+      "source": ".local-validation/v0184/heat-final-r2/report.json",
+      "sha256": "a979f5a0180987ea20c4266ae0bc2d7e46bbb6d73ca603cc150b00ae3007642f",
+      "status": "PASS",
+      "scope": "Display-only heat fixtures are separate from assigned physical-card controller attacks. Neither is natural campaign play.",
+      "checksCount": 7,
+      "errorsCount": 0
+    },
+    {
+      "name": "portrait-heat",
+      "source": ".local-validation/v0184/portrait-heat/report.json",
+      "sha256": "c32273afa2b7b2deaa38e566e6e56b27cd5b4162488ac374e22db02ac3928014",
+      "status": "PASS",
+      "scope": "Displayed heat fixtures and one assigned physical-card controller attack; not natural expedition results",
+      "checksCount": 3,
+      "errorsCount": 0
+    },
+    {
+      "name": "production-ui-final",
+      "source": ".local-validation/v0184/production-ui-final/report.json",
+      "sha256": "7ea13b85c362264326ce3e1a614bccea369e0f878d6cdc3f4105cb39632432c9",
+      "status": "PASS",
+      "scope": "Compiled production /SyntaxAtlas/; isolated fresh profile; trusted UI clicks/taps only, no state/debug injection",
+      "errorsCount": 0,
+      "rankingRequestsCount": 0
+    },
+    {
+      "name": "public-identity",
+      "source": ".local-validation/v0184/public-identity/report.json",
+      "sha256": "b9a0b474b20910af4fabf502c087165c5a9b6a1c66434fd4c0cf28a45485e2ce",
+      "status": "PASS",
+      "scope": "Compiled /SyntaxAtlas/ HTTP/media decode + assigned legacy/current saves through existing LocalStore and production load/save UI",
+      "checksCount": 5,
+      "errorsCount": 0,
+      "rankingRequestsCount": 0
+    },
+    {
+      "name": "install",
+      "source": ".local-validation/v0184/install/result.json",
+      "sha256": "6722dfee838ed8b205aa824b52f50bbe9c6f9bb1cd0c9703ef2c419391603d59",
+      "status": "PASS",
+      "scope": "Local Chromium trusted UI; synthetic install events and display modes, not OS installation",
+      "checksCount": 8,
+      "errorsCount": 0
+    },
+    {
+      "name": "common-flows",
+      "source": ".local-validation/v0184/common-flows/report.json",
+      "sha256": "b20aaa9797e420fe9dc12f1184c9f8d44edbdf8a861f084feee22ae3d29c2c4e",
+      "status": "PASS",
+      "scope": "Designated read-only UI states and real controller transactions",
+      "checksCount": 8,
+      "errorsCount": 0
+    },
+    {
+      "name": "polish-existing-final",
+      "source": ".local-validation/v0184/polish-existing-final/report.json",
+      "sha256": "4cda8a8c4ba07b58e345aa8de824fb038a96f49720af6b7f418d9aea2880719e",
+      "status": "PASS",
+      "scope": "Designated shop and physical copy, real SHOP_SERVICE, presentation only",
+      "checksCount": 6,
+      "errorsCount": 0
+    },
+    {
+      "name": "tutorial-repair-b",
+      "source": ".local-validation/v0184/tutorial-repair-b/report.json",
+      "sha256": "418dbe9578c06343a8cf71667f351b2ee4a97022f2eeda98e6c6812054d32e2b",
+      "status": "PASS",
+      "scope": "ACTUAL_TUTORIAL_UI_CHROMIUM_TOUCH_EMULATION",
+      "checksCount": 54,
+      "errorsCount": 0
+    },
+    {
+      "name": "cards-rotation-repair",
+      "source": ".local-validation/v0184/cards-rotation-repair/report.json",
+      "sha256": "b9792c8f436cbc77dbb8fc0e86a24cded98549cd22c16d253ce7998fa7bdbda3",
+      "status": "PASS",
+      "scope": "Registered forms and controller-backed assigned physical-card states",
+      "checksCount": 5,
+      "viewsCount": 1
+    },
+    {
+      "name": "cards-tablet-repair",
+      "source": ".local-validation/v0184/cards-tablet-repair/report.json",
+      "sha256": "5a5b2fd97bdafe0f55b796873d78032c59aa4395284070b5eed5802ccb2e4124",
+      "status": "PASS",
+      "scope": "Registered forms and controller-backed assigned physical-card states",
+      "checksCount": 2,
+      "viewsCount": 0
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "after-1024x600.png",
+      "sha256": "275d5dd918d0a8fa82933a17fc43a5661d26258fa69fbec1fbca014fd0add744"
+    },
+    {
+      "file": "after-1440x900.png",
+      "sha256": "512ab7ce5deb27a44e0d24313f52c997eadffa7dcfca21d3abfa8bbdc813b0a1"
+    },
+    {
+      "file": "after-390x690.png",
+      "sha256": "c493c067435dbcdf42287d4fc51c7f2e99f10a5657a3f9af85ea0571c9246e94"
+    },
+    {
+      "file": "after-844x390.png",
+      "sha256": "2a014d60549c131db968c05dbe59186fa7a6ced1acb65c72b876de315710f92a"
+    },
+    {
+      "file": "before-1024x600.png",
+      "sha256": "c7cea47a0e58e38a460a29962e99f9d474b3b5cdb9e2b9b69cda7b73fe86f16a"
+    },
+    {
+      "file": "before-1440x900.png",
+      "sha256": "b35b8ce630cdba76661a80a0daaf0408816902069141eafacebe44629ea81046"
+    },
+    {
+      "file": "before-390x690.png",
+      "sha256": "7a90bf3697e1b6121f337de0ea98c9976c6e8b1603f035147a76ec6ea1c7f73d"
+    },
+    {
+      "file": "before-844x390.png",
+      "sha256": "7dda8f90b86746c917ad6200136c12e4784677291962221dfc76e162c0e9e577"
+    },
+    {
+      "file": "cards-after.png",
+      "sha256": "5dafa31945a6602fd4c7c6a14b2af190930eb3fd54b526dca589098b6882e314"
+    },
+    {
+      "file": "cards-before.png",
+      "sha256": "006a720f0c13598fdb6bbd039df01944c91f7363ac0a7cb9c1ccb5ced222612e"
+    },
+    {
+      "file": "deep-guide-390x690.png",
+      "sha256": "dd3d7e73387aa0388357dc266a6a7c596ef8154cadd355435c968d96ce112948"
+    },
+    {
+      "file": "landscape-actual-score.png",
+      "sha256": "db05103c14486586a85f2c3f6443703bb32a30e72ae855c8da625c9a71bf7951"
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+# v0.18.4 현재 확인 상태 (2026-12-05)
+
+GitHub API의 실제 이름은 `YEOMT/SyntaxAtlas`, homepage는 `https://yeomt.github.io/SyntaxAtlas/`였다. 해당 경로는 HTTP200, 소문자 `/syntaxatlas/`는 HTTP404를 반환했다. 현재 공개 링크/manifest는 확인된 대소문자로 맞췄으며 저장소 재명명·Pages 설정 변경·공개 배포는 이번 패치에서 하지 않았다. 아래는 v0.18.3 작성 당시 전환 계획으로 보존한다.
+
 # Syntax Atlas 공식 주소 전환
 
 v0.18.3의 소스는 `https://yeomt.github.io/syntaxatlas/`와 패키지명 `syntax-atlas`를 준비한다. 기존 저장소를 새 저장소로 복제하지 않는다. **이 문서는 실제 이름 변경·배포 완료 기록이 아니다.**

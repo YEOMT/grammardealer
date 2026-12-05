@@ -6,7 +6,7 @@ export {fullscreenButton, lobbyAddress, syncFullscreenButtons} from './immersive
 export function handPageWindow({count,width,cardWidth,gap=5,page=0,pageSize=10,mobile=false}){
  const finite=(value,fallback,min=0)=>Number.isFinite(value)&&value>=min?value:fallback;
  count=Math.floor(finite(count,0));width=finite(width,82);cardWidth=finite(cardWidth,82,1);gap=finite(gap,5);page=Math.floor(finite(page,0));pageSize=Math.max(1,Math.floor(finite(pageSize,10,1)));
- const size=Math.max(1,Math.min(pageSize,mobile?7:pageSize,Math.floor((width+gap+.5)/(cardWidth+gap)))),pages=Math.max(1,Math.ceil(count/size));
+ const size=Math.max(1,Math.min(pageSize,Math.floor((width+gap+.5)/(cardWidth+gap)))),pages=Math.max(1,Math.ceil(count/size));
  const current=Math.max(0,Math.min(page,pages-1));return {size,pages,page:current,start:current*size,end:Math.min(count,(current+1)*size)};
 }
 /** Preserve the first visible physical card when a width/mode change alters page capacity.
@@ -20,17 +20,18 @@ export function handPageForLayout({cardIds,memory,preserveAnchor=true,...geometr
  return view;
 }
 export function portraitHandCapacity(width,gap=4,minCardWidth=0){return width<334||(width-gap*5)/6<minCardWidth?5:6;}
-export function cardPager(zone,{label,title,selected=()=>0,pageSize=10,memory={page:0}}={}){
+/** Landscape gets ten readable cards; narrow screens retain real pagination. */
+export function landscapeHandCapacity(width,gap=4,minCardWidth=0){return Math.max(1,Math.min(10,Math.floor((width+gap)/(Math.max(60,minCardWidth)+gap))));}
+export function cardPager(zone,{label,title,selected=()=>0,pageSize=14,memory={page:0}}={}){
  let metrics;
  const nav=document.createElement('div');nav.className='card-pager';
  const prev=button('‹',()=>{document.dispatchEvent(new Event('atlas:cancel-drag'));memory.page--;update(true);},'quiet',{'aria-label':'이전 손패 페이지'}),next=button('›',()=>{document.dispatchEvent(new Event('atlas:cancel-drag'));memory.page++;update(true);},'quiet',{'aria-label':'다음 손패 페이지'});
  const status=document.createElement('span');status.setAttribute('aria-live','polite');
- const row=document.createElement('div');row.className='hand-page-row';zone.before(row);row.append(prev,zone,next);
- nav.append(status);row.before(nav);
+ const row=document.createElement('div');row.className='hand-page-row';zone.before(row);row.append(zone);
+ nav.append(prev,status,next);row.before(nav);
  const update=(navigate=false)=>{
   const portrait=document.documentElement.dataset.portrait==='true';
-  if(portrait){if(prev.parentElement!==nav)nav.append(prev,status,next);}
-  else if(prev.parentElement!==row){row.prepend(prev);row.append(next);nav.append(status);}
+  const landscape=!portrait&&document.documentElement.dataset.handheld==='true';
   const cards=[...zone.querySelectorAll(':scope > .word-card')];
   const valid=value=>Number.isFinite(value)&&value>0;
   const measuredGap=parseFloat(getComputedStyle(zone).columnGap),gap=Number.isFinite(measuredGap)&&measuredGap>=0?measuredGap:5;
@@ -39,17 +40,19 @@ export function cardPager(zone,{label,title,selected=()=>0,pageSize=10,memory={p
   // Measure a visible physical card; preserve valid geometry through zero-size layouts.
   const visibleWidth=cards.find(n=>!n.hidden&&n.getBoundingClientRect().width>0)?.getBoundingClientRect().width;
   let minCardWidth=0;
-  if(portrait){
+  if(portrait||landscape){
    metrics??=zone.ownerDocument.createElement('canvas').getContext('2d');
    for(const node of cards){const word=node.querySelector('.card-word');if(!word)continue;const style=getComputedStyle(word);metrics.font=`${style.fontStyle} ${style.fontWeight} 12px ${style.fontFamily}`;const m=metrics.measureText(word.textContent),spacing=parseFloat(style.letterSpacing)||0;minCardWidth=Math.max(minCardWidth,(Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))+spacing*Math.max(0,word.textContent.length-1))*.8+8.5);}
   }
   // Six is independent of the board's five/six columns. Only a constrained
   // viewport or an actual long word may use the specification's five-card fallback.
   const portraitSize=portraitHandCapacity(zoneWidth,gap,minCardWidth);
-  const width=portrait?Math.max(1,(zoneWidth-gap*(portraitSize-1))/portraitSize):(valid(visibleWidth)?visibleWidth:(valid(memory.measuredCardWidth)?memory.measuredCardWidth:82));
+  const landscapeSize=landscapeHandCapacity(zoneWidth,gap,minCardWidth);
+  const width=portrait?Math.max(1,(zoneWidth-gap*(portraitSize-1))/portraitSize):landscape?Math.max(1,(zoneWidth-gap*(landscapeSize-1))/landscapeSize):(valid(visibleWidth)?visibleWidth:(valid(memory.measuredCardWidth)?memory.measuredCardWidth:82));
   if(portrait)zone.style.setProperty('--portrait-hand-card-width',`${width}px`);else zone.style.removeProperty('--portrait-hand-card-width');
+  if(landscape)zone.style.setProperty('--landscape-hand-card-width',`${width}px`);else zone.style.removeProperty('--landscape-hand-card-width');
   memory.measuredZoneWidth=zoneWidth;memory.measuredCardWidth=width;
-  const {size,pages,page,start,end}=handPageForLayout({cardIds:cards.map(n=>n.dataset.cardId),memory,preserveAnchor:navigate!==true,width:zoneWidth,cardWidth:width,gap,pageSize:portrait?portraitSize:pageSize,mobile:document.documentElement.dataset.handheld==='true'});memory.page=page;memory.size=size;memory.anchorId=cards[start]?.dataset.cardId??null;
+  const {size,pages,page,start,end}=handPageForLayout({cardIds:cards.map(n=>n.dataset.cardId),memory,preserveAnchor:navigate!==true,width:zoneWidth,cardWidth:width,gap,pageSize:portrait?portraitSize:landscape?landscapeSize:pageSize});memory.page=page;memory.size=size;memory.anchorId=cards[start]?.dataset.cardId??null;
   cards.forEach((n,i)=>{n.hidden=i<start||i>=end;n.dataset.absoluteIndex=String(i);});
   zone.style.setProperty('--visible-cards',String(end-start||1));
   zone.dataset.page=String(page);zone.dataset.pageSize=String(size);

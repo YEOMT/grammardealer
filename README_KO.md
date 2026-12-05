@@ -1,6 +1,12 @@
+## 0.18.4 · Cross-device UX & Card Polish
+
+PC·태블릿 안내 버튼 겹침을 해소하고 행동 순서를 턴 넘기기→조합대 비우기→공격으로 맞췄습니다. 모바일 가로는 자원 아래 실제 룬, HP 아래 안내, 넓어진 8/10열 조합대와 가로 기본 10장 손패를 제공합니다. 카드 희귀도는 기존 프레임, 연마는 같은 모양의 별 개수로 구분합니다. 게임·저장·점수 정책은 유지합니다.
+
+현재 저장소는 [YEOMT/SyntaxAtlas](https://github.com/YEOMT/SyntaxAtlas), 공식 주소는 [Syntax Atlas](https://yeomt.github.io/SyntaxAtlas/)입니다. 경로 대소문자를 실제 HTTP 응답으로 확인했습니다. 이번 개발 브랜치는 main 병합·배포를 하지 않았습니다. [실제 검증·전후 화면·제한](docs/CROSS_DEVICE_CARD_POLISH_0.18.4_REPORT.md).
+
 ## 0.18.3 · 모바일 UX와 공식 주소 전환 준비
 
-현재 구현·검사·제한은 [최신 README](README.md)와 [0.18.3 보고서](docs/MOBILE_UX_FINAL_IDENTITY_0.18.3_REPORT.md)를 참고합니다. `/syntaxatlas/`와 패키지명 `syntax-atlas`를 준비하며, 저장소 이름 변경·공개 배포는 승인 후 진행합니다. 기존 저장 식별자와 Firebase는 유지합니다. 아래는 과거 버전의 인계 기록이며 옛 주소를 보존합니다.
+현재 구현·검사·제한은 [최신 README](README.md)와 [0.18.3 보고서](docs/MOBILE_UX_FINAL_IDENTITY_0.18.3_REPORT.md)를 참고합니다. `/SyntaxAtlas/`와 패키지명 `syntax-atlas`를 준비하며, 저장소 이름 변경·공개 배포는 승인 후 진행합니다. 기존 저장 식별자와 Firebase는 유지합니다. 아래는 과거 버전의 인계 기록이며 옛 주소를 보존합니다.
 
 ## 0.12.1 후속 폴리싱
 

@@ -1,9 +1,9 @@
 # Codex 작업 원칙
 
-- v0.18.3 공식 주소 전환은 `docs/SYNTAXATLAS_ADDRESS_TRANSITION.md`를 따른다. 승인·병합·실제 이름 변경 전에는 `YEOMT/grammardealer`, 변경 후에는 같은 이력의 `YEOMT/syntaxatlas`를 사용한다. 공개 이름과 저장 키/DB/Firebase 식별자를 혼동하지 않는다.
+- 현재 저장소는 `YEOMT/SyntaxAtlas`, 공식 Pages 경로는 대소문자를 보존한 `/SyntaxAtlas/`다. v0.18.4에서 실제 저장소 이름과 HTTP 응답을 확인했다. `docs/SYNTAXATLAS_ADDRESS_TRANSITION.md`의 과거 전환 계획과 현재 확인 상태를 구분하고, 공개 이름과 저장 키/DB/Firebase 식별자를 혼동하지 않는다.
 
 - 최초 소스 이관이 `main`에 병합되기 전에는 인계받은 로컬 v0.1.1 소스와 이를 옮긴 개발 브랜치를 구현 기준으로 사용한다. 배포 산출물만 있는 원격 `main`으로 소스를 덮어쓰거나 번들에서 소스를 재구성하지 않는다.
-- 소스 이관이 `main`에 병합된 이후에는 `YEOMT/grammardealer` 최신 `main`에서 시작한 작업 브랜치를 개발 기준으로 사용한다. 작업 전 `main`과 현재 브랜치 차이를 확인한다. 과거 Work 대화나 이전 ZIP으로 현재 구현을 덮어쓰지 않는다.
+- 소스 이관이 `main`에 병합된 이후에는 현재 저장소 `YEOMT/SyntaxAtlas`의 최신 `main`에서 시작한 작업 브랜치를 개발 기준으로 사용한다. 작업 전 `main`과 현재 브랜치 차이를 확인한다. 과거 Work 대화나 이전 ZIP으로 현재 구현을 덮어쓰지 않는다.
 - 원본 인계 폴더와 ZIP은 보존한다. 이관 이후 개발·검증은 실제 Git checkout에서 수행한다. main 병합·Pages 설정 변경·공개 배포는 별도 사용자 승인이 필요하다.
 - 기존 정상 작동 시스템을 임의로 전면 재작성하지 않는다. 현재 구조 안에서 요청된 변경만 통합한다.
 - Vanilla JS + ES Modules + Vite 구조를 유지한다. React/서버/상태관리 프레임워크를 임의 도입하지 않는다.

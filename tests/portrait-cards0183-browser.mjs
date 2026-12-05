@@ -16,6 +16,14 @@ try{for(const[width,height]of[[320,480],[360,600],[390,690],[412,740],[430,760],
   await page.locator('.form-choice').last().tap();assert.equal(await page.evaluate(()=>selectedForm),expected.at(-1));assert.equal(await page.locator('dialog[open]').count(),0);await page.locator('.form-dialog').waitFor({state:'detached'});
  }
  report.checks.push(`compact_form_ids_and_selection_${width}`);
+ if(!portrait){
+  // v0.18.4: touch target adjustment must not redirect a tablet word tap to its detail action.
+  await page.evaluate(()=>{q.reset();q.f.assignSentence(q.c,'I run fast.');q.f.checked(q.c,{type:'RETURN_CARD',cardId:q.c.getState().combat.sentenceSlots.at(-1).cardInstanceId});q.show();});
+  const fast=page.locator('.hand-cards [data-lexeme-id="lex.fast.adverb"]');
+  if(width===1024){const g=await fast.evaluate(n=>{const r=s=>n.querySelector(s).getBoundingClientRect().toJSON();return{body:r('.card-body'),info:r('.card-info'),check:r('.card-select')};});assert.ok(g.info.y>=g.body.bottom&&g.info.right<=g.check.left+.5,'tablet detail is outside move body and checkbox');}
+  await fast.locator('.card-info').tap();await expect(page.locator('dialog[open]')).toContainText('fast');await page.keyboard.press('Escape');await page.locator('dialog').waitFor({state:'detached'});
+  await fast.locator('.card-body').tap();await expect(page.locator('.combat-sentence .word-card')).toHaveCount(3);await expect(page.locator('dialog[open]')).toHaveCount(0);report.checks.push(`tablet_dual_word_touch_${width}`);
+ }
  if(portrait){
   await page.evaluate(()=>{q.f.assignSentence(q.c,'I am happy');q.show();});const be=page.locator('.combat-sentence [data-lexeme-id="lex.be.verb"]'),beId=await be.getAttribute('data-card-id'),before=await page.evaluate(()=>q.c.getState());
   await be.locator('.form-button').tap();await expect(page.locator('.compact-form-dialog')).toBeVisible();await page.locator('[data-form-id="form.be.was"]').tap();await expect(be.locator('.card-word')).toHaveText('was');let state=await page.evaluate(()=>q.c.getState());assert.deepEqual(state.combat.sentenceSlots.map(s=>s.cardInstanceId),before.combat.sentenceSlots.map(s=>s.cardInstanceId));assert.equal(state.combat.handIds.length,before.combat.handIds.length,'form tap cannot return card');
@@ -28,7 +36,8 @@ try{for(const[width,height]of[[320,480],[360,600],[390,690],[412,740],[430,760],
   if(width===390){
    await page.locator('.combat-sentence [data-lexeme-id="lex.fast.adverb"] .card-body').tap();const saved=await page.evaluate(()=>JSON.stringify(q.c.getState()));
    await page.setViewportSize({width:844,height:390});await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>JSON.stringify(q.c.getState())),saved);
-   assert.equal(await fast.locator('.card-footer-detail').count(),0);await expect(fast.locator('.card-body .card-info')).toHaveCount(1);
+   // v0.18.4 narrow landscape uses the same separate detail footer as portrait.
+   assert.equal(await fast.locator('.card-footer-detail').count(),1);await expect(fast.locator('.card-body .card-info')).toHaveCount(0);
    await fast.locator('.card-info').tap();await expect(page.locator('dialog[open]')).toContainText('fast');await page.keyboard.press('Escape');await page.locator('dialog').waitFor({state:'detached'});await fast.locator('.card-body').tap();await expect(page.locator('.combat-sentence .word-card')).toHaveCount(3);await page.locator('.combat-sentence [data-lexeme-id="lex.fast.adverb"] .card-body').tap();
    await page.setViewportSize({width,height});await page.waitForTimeout(100);await expect(fast.locator('.card-footer-detail')).toHaveCount(1);await expect(fast.locator('.card-body .card-info')).toHaveCount(0);
    await fast.locator('.card-body').tap();await expect(page.locator('.combat-sentence .word-card')).toHaveCount(3);assert.equal(await page.locator('dialog[open]').count(),0);report.checks.push('dual_word_bidirectional_rotation_input');

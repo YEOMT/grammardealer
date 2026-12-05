@@ -9,8 +9,8 @@ export function boardRows(width, cardWidth, gap, count) {
 export function sentenceRows(cards){return cards.length?[cards.slice(0,12),...(cards.length>12?[cards.slice(12)]:[])]:[];}
 const MOBILE_COLUMNS = 8;
 const MOBILE_GAP = 4;
-/** Narrow touch windows trade a further internal row for readable physical words. */
-export function handheldBoardColumns(layoutWidth){return layoutWidth<720?6:MOBILE_COLUMNS;}
+/** Landscape uses the actual board width, including its optional scroll rail. */
+export function handheldBoardColumns(boardWidth){return Number.isFinite(boardWidth)&&boardWidth>=676?10:8;}
 export function portraitBoardColumns(width){return width>=404?6:5;}
 /** Ordered packing; long words may use a second visual column, never another card. */
 export function portraitRows(items,columns){
@@ -91,12 +91,11 @@ export function observeBoard(zone){
   delete zone.dataset.portraitOverflow;cards.forEach(card=>card.style.removeProperty('--portrait-card-width'));
   if(layoutKey!=='desktop'&&cards.length){zone.replaceChildren(...sentenceRows(cards).map(group=>el('div',{class:'sentence-row'},...group)));layoutKey='desktop';}
   if(document.documentElement.dataset.handheld==='true'){
-   const columns=handheldBoardColumns(document.documentElement.clientWidth||window.innerWidth);
    const css = getComputedStyle(zone);
    const horizontalPadding = parseFloat(css.paddingLeft) + parseFloat(css.paddingRight);
    const height = zone.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
    const columnGap = parseFloat(css.getPropertyValue('--sentence-column-gap')) || MOBILE_GAP;
-   const measure = () => mobileBoardLayout({width: zone.clientWidth - horizontalPadding, height, count: cards.length, columns, columnGap});
+   const measure = () => mobileBoardLayout({width: zone.clientWidth - horizontalPadding, height, count: cards.length, columns:handheldBoardColumns(zone.clientWidth-horizontalPadding), columnGap});
    let layout = measure();
    const hadScrollControls = !controls.hidden;
    controls.hidden = !layout.overflow;
@@ -137,7 +136,7 @@ export function observeBoard(zone){
   const columnGap=parseFloat(css.getPropertyValue('--sentence-column-gap'))||4;
   // CSS custom properties may contain clamp()/calc(); measure their resolved boxes.
   const body=portable?parseFloat(getComputedStyle(cards[0].querySelector('.card-body')).height):0;
-  const form=portable?parseFloat(getComputedStyle(cards[0].querySelector('.form-button')).height):0;
+  const form=portable?parseFloat(getComputedStyle(cards[0].querySelector('.form-button,.card-edit-button')).height):0;
   // On tablets the touch control remains full height; only the word body scales.
   const heightScale=portable?(zone.clientHeight-padding-(rows-1)*gap-rows*(form+6))/(rows*body):(zone.clientHeight-padding-(rows-1)*gap)/(rows*height);
   const scale=Math.min(target,(zone.clientWidth-padding-(columns-1)*columnGap)/(columns*base),heightScale);

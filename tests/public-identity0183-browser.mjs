@@ -16,11 +16,11 @@ import {RunController as LegacyController} from './helpers/legacy-014-controller
 import {newProfile,STORE_NAME} from '../src/services/localStore.js';
 import {OFFICIAL_GAME_URL,PUBLIC_BASE_PATH} from '../src/config/publicIdentity.js';
 
-const base=process.env.SB_PRODUCTION_URL||'http://127.0.0.1:5196/syntaxatlas/';
+const base=process.env.SB_PRODUCTION_URL||'http://127.0.0.1:5196/SyntaxAtlas/';
 const baseSha=process.env.SB_IDENTITY_BASE_SHA||'13ad8f72f3a399a9baf36c2bdd7e0a343a76c0fd';
 const out=process.env.SB_IDENTITY_OUT||'.local-validation/v0183/public-identity';await fs.mkdir(out,{recursive:true});
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const report={scope:'Compiled /syntaxatlas/ HTTP/media decode + assigned legacy/current saves through existing LocalStore and production load/save UI',base,baseSha,files:[],storage:[],checks:[],errors:[],notRun:['Physical device listening','Actual OS PWA installation','Public URL deployment and real repository rename','Natural 50-battle campaign','Live Firebase authentication or ranking write']};
+const report={scope:'Compiled /SyntaxAtlas/ HTTP/media decode + assigned legacy/current saves through existing LocalStore and production load/save UI',base,baseSha,files:[],storage:[],checks:[],errors:[],notRun:['Physical device listening','Actual OS PWA installation','Public URL deployment and real repository rename','Natural 50-battle campaign','Live Firebase authentication or ranking write']};
 const media=[...new Set([...Object.values(SCENE_ASSETS).flatMap(v=>[v.background,v.entry,v.combat,v.bgm,...Object.values(v.combatByEnemy??{})]),...Object.values(MONSTER_ASSETS).flatMap(v=>[v.idle,v.hit,...Object.values(v.states??{}).flatMap(s=>[s.idle,s.hit])])].filter(Boolean))];
 const runes=Object.values(RUNE_ART).map(v=>v.file);assert.equal(media.length,139);assert.equal(runes.length,22);
 const profile={...newProfile('주소 전환 저장 검사'),guidedTutorialCompletedVersion:'0.2.1'};

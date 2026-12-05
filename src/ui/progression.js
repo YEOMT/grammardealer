@@ -1,9 +1,9 @@
 import {runeArt} from './runeArt.js';
 import {resolvePresentationRegion} from '../services/presentationRegion.js';
-import {regionBonusSummary} from './targetGrammar.js';
+import {targetGrammarModel,openTargetGrammar} from './targetGrammar.js';
 import {openBossGuide} from './bossGuide.js';
 import {describeBoss} from './bossGuideModel.js';
-import {preparationGuide,battleLearningGuide} from '../data/battleLearningGuide.js';
+import {preparationGuide} from '../data/battleLearningGuide.js';
 import {panoramaPreview} from './panoramaPreview.js';
 import './panorama.css';
 import {soundButton} from './soundControls.js';
@@ -152,15 +152,16 @@ export function renderBetween(root, state, { onNext, onSaves, onDictionary, onSe
   applyStageTheme(state);
   const next=roundsForRun(state)[encounterIndex];
   const preview={...state,progress:{...state.progress,roundIndex:encounterIndex,battleNumber:next.battleNumber},combat:{enemyState:next}};
-  const g=preparationGuide(preview),panorama=panoramaPreview(state.progress.stageId,next,enemyDisplayName(next));
+  const g=preparationGuide(preview),target=targetGrammarModel(preview,{preview:true}),boss=next.kind==='REGIONAL_BOSS',singleTopic=target.topics.length===1?target.topics[0]:null,panorama=panoramaPreview(state.progress.stageId,next,enemyDisplayName(next));
+  const pattern=boss?singleTopic?.pattern:g.patternKo,meaning=boss?singleTopic?.meaning:g.meaningKo,example=boss?singleTopic?.example:g.example;
   const top=nav({onLobby,onSaves,onDictionary,onSettings});top.classList.add('preparation-topbar');
   top.querySelector('.brand-small').classList.add('eyebrow');
   top.querySelector('.brand-small').textContent=state.progress.stageId==='stage.final'?`FINAL BOSS - ${encounterIndex+1} / ${stageDisplayName(stageForRun(state))}`:`${stageDisplayName(stageForRun(state))} · ${first?'전투 준비':'다음 전투'}`;
   root.replaceChildren(top,el('main',{class:'intro-page battle-preparation panorama-preparation'},panorama.element,
     el('div',{class:'preparation-scroll'},el('div',{class:'preparation-identity'},el('h1',{text:enemyDisplayName(next)}),enemyEnglishName(next)&&el('small',{text:enemyEnglishName(next)}),el('small',{class:next.kind==='NORMAL'?'':'preparation-boss-badge',text:next.kind==='NORMAL'?'일반 전투':'BOSS'})),el('section',{class:'preparation-guide'},
-      el('strong',{text:'목표 문법: '+g.targetLabel}),el('p',{text:'형태: '+g.patternKo}),g.meaningKo&&el('p',{text:'뜻: '+g.meaningKo}),
-      g.example&&el('p',{class:'preparation-example',text:'예문: '+g.example}),el('p',{class:'preparation-effect',text:'지역 보너스: '+regionBonusSummary(battleLearningGuide(preview))}),
-      g.noticeKo&&el('small',{class:'preparation-notice',text:g.noticeKo}),
+      el('strong',{text:'목표 문법: '+target.title}),pattern&&el('p',{text:'형태: '+pattern}),meaning&&el('p',{text:'뜻: '+meaning}),
+      example&&el('p',{class:'preparation-example',text:'예문: '+example}),target.bonus&&el('p',{class:'preparation-effect',text:'지역 보너스: '+target.bonus}),
+      boss&&button('목표 문법',()=>openTargetGrammar(preview,{preview:true}),'secondary preparation-target'),
       describeBoss(next,{run:state,preview:true})&&button('보스 공략',()=>openBossGuide(next,{run:state,preview:true}),'secondary preparation-boss')),
       el('p',{class:'preparation-resources',text:`덱 ${state.activeCardIds.length}장 · 룬 ${state.runes.orderedInstanceIds.length}개 · ${state.economy.gold} 골드`})),
     el('div',{class:'reward-footer preparation-actions flow-actions'},button('저장',onSaves,'secondary'),onBack&&button('지역 입장으로',onBack,'secondary',{id:'preparation-back'}),button(first?'전투 시작':'다음 전투',onNext,'primary',{id:first?'first-battle-start':'next-battle'}))));
