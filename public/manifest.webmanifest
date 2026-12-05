@@ -1,10 +1,10 @@
 {
-  "id": "/grammardealer/",
+  "id": "/syntaxatlas/",
   "name": "Syntax Atlas · 신택스 아틀라스",
   "short_name": "Syntax Atlas",
   "lang": "ko",
-  "start_url": "/grammardealer/#lobby",
-  "scope": "/grammardealer/",
+  "start_url": "/syntaxatlas/#lobby",
+  "scope": "/syntaxatlas/",
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#092623",

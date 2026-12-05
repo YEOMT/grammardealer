@@ -1,3 +1,11 @@
+# 0.18.3 Mobile UX & Final Identity 인계
+
+기준 main `13ad8f72f3a399a9baf36c2bdd7e0a343a76c0fd`, 브랜치 `codex/v0.18.3-mobile-ux-final-identity`. 앱0.18.3·패키지명 syntax-atlas이며 게임/저장 정책은 변경하지 않는다. 현재 저장소는 grammardealer이고 공식 주소/manifest를 syntaxatlas로 준비했다. 실제 rename과 배포는 [승인 후 전환 순서](SYNTAXATLAS_ADDRESS_TRANSITION.md)를 따른다.
+
+본문 탭은 이동/즉시회수, 형태 버튼은 형태 선택, ⋯는 세부 편집이다. 손패 페이지는 조합대 열 수와 독립적이며 hidden 카드의 CSS calc 문자열을 숫자로 사용하지 않는다. 보너스·룬은 세로에서 같은 행, 자원/HP는 몬스터 좌우다. 게임 명령과 상태 커밋은 기존 Controller만 수행한다. 준비 확대는 전투 몸체 정책과 분리되어 있다.
+
+공통 진행은 저장/취소 왼쪽→확인/진행 오른쪽 DOM 순서다. `modal`의 선택적 actions footer는 본문만 스크롤하게 한다. 기믹 없는 보스의 공략은 null이고 공략 모델은 실제 committed 상태만 읽는다. 설치 이벤트/완료/standalone/fullscreen은 각각 구분한다. 원정 시작에서 fullscreen은 자동 호출하지 않는다. [실제 검증·남은 제한](MOBILE_UX_FINAL_IDENTITY_0.18.3_REPORT.md).
+
 # 0.18.2 Portrait & Intuitive UI 인계
 
 기준 main `81b8ba5982727fc685152a63977e808cb47ba7e1`. 앱/패키지만0.18.2. 원정·언어·채점·wordPolishPolicy·저장·Firestore 계약은 기존값 유지. `portraitLayout`은 가용 폭/높이로 세로 UI를 선택하며 키보드 표시 중에는 방향 분류를 유지한다. 강제 가로 dialog/lock은 제거하고 manifest.orientation은 any다.

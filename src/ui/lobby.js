@@ -2,8 +2,9 @@ import {STAGE_BY_ID} from '../data/stages.js';
 import {APP_VERSION} from '../appVersion.js';
 import {soundButton} from './soundControls.js';
 import './lobby.css';
+import './installGuide.css';
 import {sceneBackdrop} from '../services/sceneAssets.js';
-import {fullscreenButton, startImmersiveFromGesture, appInstallButton} from './immersive.js';
+import {fullscreenButton, appInstallButton} from './immersive.js';
 import {applyStageTheme} from './theme.js';
 import { el, button, modal, heading } from './dom.js';
 import './hallOfFame.css';
@@ -13,7 +14,7 @@ export function renderLobby(root,{profiles=[],activeProfile,onStart,onLoad,onPro
   const modeSelect=el('select',{id:'vocabulary-mode','aria-label':'어휘 수준'},[['BEGINNER','초급'],['STANDARD','중급'],['ADVANCED','고급'],['FREE','자유']].map(([value,text])=>el('option',{value,text,selected:activeProfile?.settings?.vocabularyMode===value})));
   const seedInput=el('input',{id:'run-seed',type:'text',maxLength:64,placeholder:'비워 두면 무작위', 'aria-label':'선택 시드'});
   const profileSelect=el('select',{'aria-label':'로컬 프로필 선택',onchange:e=>onProfile?.(e.target.value)},el('option',{value:'',text:'새 여행자'}),profiles.map(p=>el('option',{value:p.playerId,text:p.displayName,selected:p.playerId===activeProfile?.playerId})));
-  const setup=el('form',{class:`setup-card${onHallOfFame?' has-hall':''}`,onsubmit:async e=>{e.preventDefault();startImmersiveFromGesture(e);await onStart?.({displayName:activeProfile?.displayName?.trim()?activeProfile.displayName:(nameInput.value.trim()||'여행자'),profileId:activeProfile?.playerId,character:'traveler',difficulty:1,vocabularyMode:modeSelect.value,seed:seedInput.value.trim()||undefined});}},
+  const setup=el('form',{class:`setup-card${onHallOfFame?' has-hall':''}`,onsubmit:async e=>{e.preventDefault();await onStart?.({displayName:activeProfile?.displayName?.trim()?activeProfile.displayName:(nameInput.value.trim()||'여행자'),profileId:activeProfile?.playerId,character:'traveler',difficulty:1,vocabularyMode:modeSelect.value,seed:seedInput.value.trim()||undefined});}},
     el('div',{class:'setup-fields'},
     el('div',{class:'setup-heading'},el('span',{class:'eyebrow',text:'YOUR EXPEDITION'}),el('h2',{text:'새로운 원정'})),
     el('div',{class:'traveler-choice'},el('span',{class:'traveler-icon',text:'🧭'}),el('div',{},el('strong',{text:'여행자'})),el('span',{class:'pill',text:'난이도 1'})),

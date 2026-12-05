@@ -47,8 +47,22 @@ try{
   await boot(width,height,touch);
   for(const [stage,index]of bosses)await check(`${width}x${height} ${stage}/${index+1} combat+preview`,async()=>{
    const result=await page.evaluate(([s,i])=>bossQA.set(s,i),[stage,index]);
+   if(stage==='stage.01'||stage==='stage.final'&&index===2){
+    // v0.18.3 explicitly omits guides for bosses without a blocking mechanic.
+    for(const mode of ['combat','preview']){
+     await page.evaluate(([s,i,m])=>bossQA.set(s,i,m),[stage,index,mode]);
+     await expect(page.getByRole('button',{name:'보스 공략',exact:true})).toHaveCount(0);
+     await expect(page.locator('[data-presentation="boss-status"]')).toHaveCount(0);
+     await unchanged();
+    }
+    assert.equal(await page.evaluate(()=>bossQA.commandCount),0);
+    return {...result,guide:'intentionally absent',commands:0};
+   }
    const trigger=page.getByRole('button',{name:'보스 공략',exact:true});await expect(trigger).toHaveCount(1);await expect(trigger).toBeVisible();await trigger.click();
    const dialog=page.locator('.boss-guide-dialog[open]');await expect(dialog).toBeVisible();await expect(dialog.locator('.boss-guide-current')).toContainText('현재 상태');
+   await expect(dialog.locator('.boss-guide-key')).toHaveCount(0);
+   await expect(dialog.locator('.boss-guide-actions button')).toBeInViewport();
+   await expect(dialog.locator('.boss-guide')).not.toContainText('별도 방해 기믹 없음');
    const bounds=await dialog.evaluate(n=>{const r=n.getBoundingClientRect(),v=visualViewport;return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,vw:v.width,vh:v.height};});
    assert.ok(bounds.left>=-1&&bounds.top>=-1&&bounds.right<=bounds.vw+1&&bounds.bottom<=bounds.vh+1,JSON.stringify(bounds));
    await unchanged();

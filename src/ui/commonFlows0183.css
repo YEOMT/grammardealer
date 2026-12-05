@@ -1,0 +1,55 @@
+/* v0.18.3: explicit reading/selection actions; no card or battle geometry rules. */
+.topbar,.topbar nav,.dialog-header{align-items:center}
+.topbar>.brand-small,.dialog-header>h2{margin:0;line-height:1.25}
+.topbar nav{display:flex;align-self:center}
+.app-dialog>.dialog-header{padding-block:10px;min-height:56px;flex:none}
+.app-dialog>.dialog-header>button{min-height:40px;flex:none;white-space:nowrap}
+.app-dialog.with-actions[open]{display:flex;flex-direction:column;overflow:hidden}
+.app-dialog.with-actions>.dialog-body{min-height:0;max-height:none;overflow:auto;flex:1 1 auto;overscroll-behavior:contain}
+.app-dialog.with-actions>.dialog-footer{flex:none;border-top:1px solid var(--line,#658262);padding:10px 16px;margin:0;gap:8px;background:inherit}
+.flow-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px}
+.flow-actions>.primary:last-child,.flow-actions>.flow-forward:last-child{margin-inline-start:auto}
+.flow-actions button{flex:none}
+.intro-footer.flow-actions,.reward-footer.flow-actions{max-width:1000px;width:100%;margin-inline:auto}
+.responsive-intro .intro-footer.flow-actions{padding-inline:16px}
+.responsive-intro .intro-footer.flow-actions .start-button{width:auto;max-width:calc(100% - 90px)}
+.shop-footer.flow-actions .helper{flex:1;margin:0;text-align:center}
+.panorama-preparation .preparation-guide .preparation-boss{width:auto;justify-self:start;padding-inline:18px}
+.panorama-preparation .preparation-actions.flow-actions{width:100%;max-width:1000px;margin-inline:auto;align-self:center}
+.with-actions .reward-choices{gap:12px}
+.with-actions .reward-choice{padding:14px;gap:9px}
+.with-actions .reward-choice h3,.with-actions .reward-choice p{margin:0}
+.with-actions .reward-choice>button{margin-top:auto}
+.with-actions .reward-target-grid{max-height:none;overflow:visible}
+
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions[open]{max-height:calc(var(--visual-height) - var(--safe-top) - var(--safe-bottom) - 16px)}
+html[data-portrait=true][data-handheld=true] .app-dialog>.dialog-header{padding:8px 10px;min-height:52px}
+html[data-portrait=true][data-handheld=true] .app-dialog>.dialog-header>h2{font-size:17px;line-height:1.3}
+html[data-portrait=true][data-handheld=true] .app-dialog>.dialog-header>button{min-height:40px;padding:6px 8px}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions>.dialog-body{padding:10px}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions>.dialog-footer{padding:8px;gap:6px}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions>.dialog-footer button{padding:6px 10px;font-size:12px;min-height:44px}
+/* Keep the real card untouched. Choice text and its action share the other
+   column, avoiding three tall card-plus-paragraph stacks on a phone. */
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-choices{grid-template-columns:1fr;gap:8px;margin:8px 0}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-choice{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:4px 12px;padding:8px;text-align:left}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-choice>:is(.word-card,.rune-art,.service-symbol){grid-column:1;grid-row:1/span 6;justify-self:center}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-choice>:not(.word-card,.rune-art,.service-symbol){grid-column:2;min-width:0}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-choice h3{font-size:16px;line-height:1.3}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-choice p{font-size:12px;line-height:1.4;min-height:0}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-choice small{font-size:11px;line-height:1.35}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-choice>button{min-width:0;padding:6px;font-size:12px;margin:0}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-target-grid{margin:8px 0;gap:8px}
+html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-target{gap:6px}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-actions.flow-actions{flex-wrap:wrap;justify-content:flex-start}
+html[data-portrait=true][data-handheld=true] .panorama-preparation .preparation-actions.flow-actions button{flex:0 1 auto}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-footer.flow-actions{flex-direction:row;align-items:center;flex-wrap:wrap}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-footer.flow-actions .helper{display:none}
+html[data-portrait=true][data-handheld=true] .responsive-shop .shop-footer.flow-actions #leave-shop{width:auto;min-width:130px}
+html[data-portrait=true][data-handheld=true] .result-page .reward-footer.flow-actions{display:flex;flex-wrap:wrap}
+html[data-portrait=true][data-handheld=true] .result-page .reward-footer.flow-actions button{flex:1 1 auto}
+html[data-portrait=true][data-handheld=true] .shop-entry-preparation .shop-footer.flow-actions{justify-content:flex-start}
+@media(max-width:350px){
+ html[data-portrait=true][data-handheld=true] .app-dialog.with-actions .reward-choice{grid-template-columns:120px minmax(0,1fr);gap:4px 7px;padding:6px}
+ html[data-portrait=true][data-handheld=true] .flow-actions button{max-width:100%;white-space:normal}
+}

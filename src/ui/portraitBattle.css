@@ -1,8 +1,11 @@
 /* Portrait is a view-only mode selected from the measured usable viewport. */
-.portrait-bottom-actions,.portrait-discard-cancel { display:none; }
+.portrait-bottom-actions,.portrait-discard-cancel,.portrait-info-band,.card-edit-button { display:none; }
+.combat-sentence .word-card:not(:has(.form-button)) .card-edit-button { display:block; position:static; flex:none; width:100%; min-width:0; min-height:calc(var(--form-height,28px)*var(--board-scale,1)); height:calc(var(--form-height,28px)*var(--board-scale,1)); padding:0; border:0; border-top:1px solid #d5cbb4; background:#ece3cb; color:#5e6759; font-size:16px; border-radius:0 0 7px 7px; }
+html[data-portrait=false][data-portable=true][data-handheld=false] .combat-sentence .word-card:not(:has(.form-button)) .card-edit-button { height:var(--form-height); min-height:var(--form-height); }
+html[data-portrait=false][data-handheld=true] .combat-sentence .word-card:not(:has(.form-button)) .card-edit-button { flex:0 0 var(--mobile-form-height,28px); height:var(--mobile-form-height,28px); min-height:0; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .game-shell.responsive-battle {
- --portrait-card-height:54px; --portrait-visible-rows:3; --hand-card-height:80px;
- --hand-height:114px; --portrait-columns:5;
+ --portrait-card-height:64px; --portrait-visible-rows:3; --hand-card-height:74px;
+ --hand-height:108px;
  display:flex; flex-direction:column; gap:3px; width:100%; min-width:0;
  height:var(--app-height,var(--viewport-height,100dvh)); min-height:0;
  padding:2px 4px max(5px,env(safe-area-inset-bottom)); overflow:hidden;
@@ -17,54 +20,43 @@ html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .header-actions { gap:2px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .header-actions button { min-height:30px; height:30px; padding:2px 5px; font-size:10px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .header-actions button:not(.mobile-battle-menu):not(.sound-toggle) { display:none; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-area {
- order:1; position:relative; flex:1 1 0; min-height:110px; height:auto; margin:0; padding:0;
- display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:22px minmax(35px,1fr) auto 48px;
- gap:2px; overflow:visible; isolation:isolate;
-}
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-resources {
- grid-row:1; grid-column:1; display:flex; justify-content:space-evenly; align-items:center;
- width:100%; height:22px; padding:0 4px; border:1px solid var(--stage-border); border-radius:5px;
- background:color-mix(in srgb,var(--panel) 85%,transparent); font-size:10px;
-}
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-resources > div { display:flex; gap:5px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-area { order:1; position:relative; flex:1 1 0; min-height:105px; height:auto; margin:0; padding:0; display:grid; grid-template-columns:25% 50% 25%; grid-template-rows:minmax(0,1fr); gap:0; overflow:visible; isolation:isolate; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-resources { grid-column:1; grid-row:1; display:flex; flex-direction:column; align-self:start; gap:4px; width:100%; height:auto; margin-top:10px; padding:5px; border:1px solid var(--stage-border); border-radius:5px; background:color-mix(in srgb,var(--panel) 85%,transparent); font-size:10px; z-index:2; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-resources > div { display:flex; align-items:center; justify-content:space-between; gap:3px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-resources > div:first-child { flex-direction:column; align-items:flex-start; gap:0; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-resources strong { font-size:12px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .monster-slot { grid-row:2; grid-column:1; position:relative; inset:auto; width:100%; height:100%; min-height:0; align-self:stretch; margin:0; transform:none; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-resources > div:first-child strong { font-size:20px; line-height:24px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .monster-slot { grid-column:2; grid-row:1; position:relative; inset:auto; width:100%; height:100%; min-height:0; align-self:stretch; margin:0; transform:none; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-avatar { position:absolute; inset:0; width:100%; height:100%; margin:0; transform:none; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-info {
- grid-row:3; grid-column:1; position:relative; inset:auto; width:100%; max-width:none; min-width:0; min-height:0;
- padding:2px 8px!important; margin:0; display:block; text-align:center; border:0; background:transparent; box-shadow:none; transform:none;
-}
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-vitals { display:grid; grid-template-columns:1fr auto; align-items:center; gap:1px 7px; max-width:270px; margin:auto; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-info { grid-column:3; grid-row:1; position:relative; inset:auto; align-self:start; width:100%; max-width:none; min-width:0; min-height:0; padding:5px!important; margin:10px 0 0; display:block; text-align:center; border:1px solid var(--stage-border); border-radius:5px; background:color-mix(in srgb,var(--panel) 85%,transparent); box-shadow:none; transform:none; z-index:2; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-vitals { display:flex; flex-direction:column; align-items:stretch; gap:3px; margin:0; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-label { display:none; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-vitals h2 { grid-column:1; grid-row:1; margin:0; font-size:13px; line-height:16px; text-align:left; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-hp { grid-column:2; grid-row:1; margin:0; font-size:11px; line-height:16px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hp-track { grid-column:1/-1; grid-row:2; width:100%; height:7px; margin:0; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-mechanics { max-height:46px; font-size:9px; line-height:12px; overflow:auto; touch-action:pan-y; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-vitals h2 { margin:0; font-size:12px; line-height:15px; text-align:center; word-break:keep-all; overflow-wrap:anywhere; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-hp { order:3; margin:0; font-size:10px; line-height:14px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hp-track { order:2; width:100%; height:7px; margin:0; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-mechanics { max-height:86px; font-size:9px; line-height:12px; overflow:auto; touch-action:pan-y; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-mechanics :is(p,span) { font-size:9px; margin:0; line-height:12px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .battle-target-guide {
- grid-row:4; grid-column:1; display:flex; flex-direction:row; flex-wrap:nowrap; height:100%; min-height:0; align-self:stretch; align-items:center; justify-content:center; gap:4px;
- min-width:0; padding:2px 4px; border:1px solid var(--stage-border); border-radius:6px; background:color-mix(in srgb,var(--panel) 88%,transparent);
-}
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .battle-target-guide > strong { font-size:9px; white-space:nowrap; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .battle-target-guide .region-bonus { font-size:10px; line-height:12px; margin:0; white-space:normal; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .battle-target-guide button { flex-shrink:0; height:28px; min-height:28px; padding:2px 5px; font-size:10px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-backdrop { height:calc(var(--viewport-height) - 378px); min-height:130px; max-height:none; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-panel {
- order:2; flex:none; display:grid; grid-template-columns:repeat(var(--rune-slots,4),minmax(0,1fr)); grid-template-rows:15px 42px;
- width:100%; height:61px; min-height:61px; max-height:61px; gap:1px 3px; padding:2px 3px; overflow:visible;
-}
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-title { grid-column:1/-1; height:15px; justify-content:flex-start; font-size:10px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-title > span { margin-left:auto; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .portrait-info-band { order:2; flex:none; display:grid; grid-template-columns:minmax(0,44%) minmax(0,1fr); gap:3px; width:100%; height:64px; min-height:64px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .battle-target-guide { display:flex; flex-direction:row; flex-wrap:wrap; align-content:center; align-items:center; justify-content:center; gap:2px; width:100%; height:64px; min-height:0; padding:3px; border:1px solid var(--stage-border); border-radius:6px; background:color-mix(in srgb,var(--panel) 88%,transparent); }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .battle-target-guide > strong { flex-basis:100%; font-size:9px; line-height:11px; text-align:center; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .battle-target-guide .region-bonus { position:static; inset:auto; padding:0; border:0; background:none; min-width:0; max-width:100%; flex-basis:100%; font-size:9px; line-height:11px; margin:0; text-align:center; white-space:normal; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .battle-target-guide button { flex-shrink:1; height:24px; min-height:24px; padding:2px 4px; font-size:9px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-backdrop { height:var(--portrait-stage-bottom,220px); min-height:0; max-height:none; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-panel { display:grid; grid-template-columns:repeat(var(--rune-slots,4),minmax(0,1fr)); grid-template-rows:12px 46px; width:100%; height:64px; min-height:64px; max-height:64px; gap:1px 2px; padding:2px; overflow:visible; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-title { grid-column:1/-1; height:12px; justify-content:flex-start; font-size:9px; gap:3px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-title > span { margin-left:auto; font-size:8px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-help { min-width:12px; width:12px; min-height:12px; height:12px; font-size:9px; padding:0; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot { grid-row:2; padding:1px; border-radius:5px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot-head { height:100%; gap:1px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot .rune-order-toggle { height:40px; min-height:40px; min-width:25px; width:25px; flex-basis:25px; flex-direction:column; gap:0; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-art-panel { --rune-art-size:23px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-toggle-number { line-height:9px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-info { min-height:40px; align-content:center; line-height:11px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-name { font-size:9px; white-space:normal; word-break:keep-all; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-level { font-size:9px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-effect { display:none; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot-head { display:flex; flex-direction:column; height:100%; gap:0; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot .rune-order-toggle { position:relative; height:28px; min-height:28px; min-width:0; width:100%; flex:0 0 28px; padding:0; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-art-panel { --rune-art-size:28px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-toggle-number { position:absolute; top:0; left:0; font-size:8px; line-height:9px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-info { min-width:0; width:100%; min-height:16px; height:16px; padding:0; display:flex; align-items:center; justify-content:center; line-height:12px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle :is(.rune-name,.rune-effect) { display:none; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-level { font-size:9px; white-space:nowrap; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-seal-label { font-size:8px; line-height:10px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot.empty { font-size:0; display:grid; place-items:center; align-self:center; min-height:18px; height:18px; background:transparent; border:0; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot.empty::before { content:'◇'; font-size:15px; opacity:.6; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot.rune-order-open .rune-order-controls { inset:100% auto auto 0; width:138px; height:50px; z-index:40; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot:nth-last-child(-n+2).rune-order-open .rune-order-controls { left:auto; right:0; top:100%; bottom:auto; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-order-controls button { width:42px; min-width:42px; height:44px; min-height:44px; }
@@ -85,8 +77,8 @@ html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-
  flex:0 0 var(--portrait-card-width,60px); width:var(--portrait-card-width,60px); height:var(--portrait-card-height); min-height:0; margin:0; touch-action:none;
 }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .card-motion { height:100%; width:100%; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .card-body { height:100%; min-height:44px; padding:2px 3px; display:flex; align-items:center; justify-content:center; touch-action:none; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence :is(.card-topline,.card-footline,.form-button,.card-info,.empty-board-grid) { display:none; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .card-body { flex:none; height:calc(100% - 24px); min-height:0; padding:2px 3px; display:flex; align-items:center; justify-content:center; touch-action:none; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence :is(.card-topline,.card-footline,.card-info,.empty-board-grid) { display:none; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .card-word { position:static; max-width:none; margin:0; line-height:1.1; transform:scaleX(var(--measured-word-scale,1)); }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .board-placeholder { position:static; display:grid; place-items:center; margin:auto; font-size:11px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-section {
@@ -95,17 +87,19 @@ html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-
 }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-center { display:flex; flex-direction:column; width:100%; height:100%; gap:1px; margin:0; padding:0; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .card-pager { position:relative; display:flex; height:30px; min-height:30px; line-height:14px; gap:1px; justify-content:flex-start; margin:0; padding:0 116px 0 2px; font-size:9px; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .card-pager > span { display:flex; flex:1; flex-direction:column; align-items:center; gap:0; font-size:10px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .card-pager > span { display:flex; flex:1; flex-direction:row; justify-content:center; align-items:center; gap:4px; font-size:10px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .card-pager > button { height:30px; min-height:30px; width:27px; min-width:27px; padding:0; font-size:22px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-page-row { display:block; height:var(--hand-card-height); min-height:var(--hand-card-height); width:100%; margin:0; padding:0; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards { display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; width:100%; height:var(--hand-card-height); min-height:var(--hand-card-height); padding:0; margin:0; gap:4px; overflow:visible; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards > .word-card { width:calc((100% - (var(--portrait-columns) - 1)*4px)/var(--portrait-columns)); flex:0 0 calc((100% - (var(--portrait-columns) - 1)*4px)/var(--portrait-columns)); height:var(--hand-card-height); min-width:0; max-width:none; min-height:0; margin:0; }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-body { height:calc(var(--hand-card-height) - 23px); min-height:0; padding:3px 3px 1px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards > .word-card { width:var(--portrait-hand-card-width,52px); flex:0 0 var(--portrait-hand-card-width,52px); height:var(--hand-card-height); min-width:0; max-width:none; min-height:0; margin:0; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-body { height:calc(var(--hand-card-height) - 23px); min-height:0; padding:3px 3px 1px; grid-template-columns:minmax(0,1fr); }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-topline { font-size:8px; line-height:10px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-footline { height:20px; min-height:20px; font-size:8px; padding:0 3px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-select { min-width:22px; width:22px; height:22px; min-height:22px; padding:0; font-size:18px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-word { margin:0; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-info { width:22px; min-width:22px; height:22px; min-height:22px; line-height:22px; padding:0; top:auto; bottom:0; right:1px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-footer-detail { position:static; display:flex; justify-content:flex-start; align-items:center; gap:1px; width:calc(100% - 22px); min-width:0; height:22px; min-height:22px; margin:0; font-size:10px; line-height:10px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .card-detail-metadata { display:flex; flex-direction:column; align-items:flex-start; font-size:7px; line-height:8px; gap:0; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .exchange-row { position:absolute; inset:0 1px auto auto; display:flex; height:30px; width:auto; max-width:136px; gap:2px; margin:0; transform:none; z-index:4; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle #discard-selected { width:auto; min-width:88px; min-height:30px; height:30px; padding:2px 5px; font-size:10px; transform:none; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .portrait-discard-cancel:not([hidden]) { display:block; min-height:30px; padding:2px 4px; font-size:10px; }
@@ -128,29 +122,30 @@ html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .comma-anchor-before { margin-left:var(--comma-space); }
 html[data-portrait=true] .card-editor-dialog .dialog-actions { gap:6px; }
 html[data-portrait=true] .card-editor-dialog .dialog-actions button { min-height:44px; flex:1 1 42%; }
-@media(min-width:426px){html[data-portrait=true][data-handheld=true] body[data-stage-theme] .game-shell.responsive-battle { --portrait-columns:6; }}
-@media(max-height:540px){
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .game-shell.responsive-battle { --portrait-visible-rows:2; --portrait-card-height:46px; --hand-card-height:60px; --hand-height:94px; gap:1px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-area { min-height:118px; grid-template-rows:20px minmax(25px,1fr) auto 44px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .game-header { height:28px; min-height:28px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-panel { height:50px; min-height:50px; max-height:50px; grid-template-rows:12px 32px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-title { height:12px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-slot .rune-order-toggle, html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .rune-info { height:32px; min-height:32px; }
-}
-/* Keep three readable rows at 600px; only truly short boss windows use two. */
-@media(min-height:541px) and (max-height:640px){
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .game-shell.responsive-battle:has(.boss-status-compact) { --portrait-card-height:46px; --hand-card-height:60px; --hand-height:94px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .rune-panel { height:50px; min-height:50px; max-height:50px; grid-template-rows:12px 32px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .rune-title { height:12px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .rune-slot .rune-order-toggle, html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .rune-info { height:32px; min-height:32px; }
+
+/* The form action is separate from the return-card body and the auxiliary editor. */
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .form-button { display:block; position:absolute; bottom:0; left:0; width:calc(100% - 21px); height:24px; min-height:24px; padding:0 1px; font-size:10px; border-radius:0 0 0 6px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence .card-edit-button { display:block; position:absolute; right:0; bottom:0; width:21px; min-width:21px; height:24px; min-height:24px; padding:0; font-size:16px; background:#ece3cb; color:#5e6759; border:0; border-top:1px solid #d5cbb4; border-radius:0 0 6px; }
+@media(max-height:640px){
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .game-header { height:28px; min-height:28px; }
+ html[data-portrait=true][data-handheld=true] body[data-stage-theme] .game-shell.responsive-battle { --portrait-card-height:58px; --hand-card-height:64px; --hand-height:98px; gap:2px; }
 }
 @media(max-height:540px){
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .game-shell.responsive-battle:has(.boss-status-compact) { --portrait-visible-rows:2; --portrait-card-height:44px; --hand-card-height:56px; --hand-height:90px; gap:0; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .game-header { height:26px; min-height:26px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .rune-panel { height:42px; min-height:42px; max-height:42px; grid-template-rows:10px 26px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .rune-title { height:10px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .rune-slot .rune-order-toggle, html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .rune-info { height:26px; min-height:26px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .rune-art-panel { --rune-art-size:18px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle:has(.boss-status-compact) .enemy-area { grid-template-rows:20px minmax(15px,1fr) auto 44px; }
- html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .boss-status-compact { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 6px; }
+ html[data-portrait=true][data-handheld=true] body[data-stage-theme] .game-shell.responsive-battle { --portrait-visible-rows:2; --portrait-card-height:56px; --hand-card-height:60px; --hand-height:94px; gap:1px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-area { min-height:90px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .mobile-resources { font-size:9px; margin-top:3px; gap:1px; padding:3px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-info { margin-top:3px; padding:3px!important; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .enemy-mechanics { max-height:64px; }
 }
+/* Same form IDs and labels, without repeating headings above each choice. */
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog { --modal-width-limit:540px; }
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog > .dialog-header { padding:6px 10px; }
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog > .dialog-header h2 { font-size:17px; margin:0; }
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog > .dialog-header button { min-height:36px; padding:4px 8px; }
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog > .dialog-body { padding:9px; }
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog .form-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:0; }
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog .form-choice { min-width:0; min-height:54px; padding:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog .form-choice strong { font-size:24px; line-height:26px; }
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog .form-choice small { font-size:11px; line-height:13px; margin:0; }
+html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog .dialog-actions:empty { display:none; }
+@media(min-width:400px){html[data-portrait][data-handheld] dialog.app-dialog.compact-form-dialog .form-choices { grid-template-columns:repeat(3,minmax(0,1fr)); }}

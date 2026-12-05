@@ -10,11 +10,11 @@ export function scoreOverlayGeometry(root){
  const b=board??legacy;if(!b)return null;
  const left=Math.max(v?.offsetLeft??0,app?.left??0)+6,right=Math.min((v?.offsetLeft??0)+(v?.width??win.innerWidth),app?.right??win.innerWidth)-6,top=Math.max(v?.offsetTop??0,app?.top??0)+4;
  const header=root.querySelector('.game-header')?.getBoundingClientRect(),safeTop=Math.max(top,header?.bottom??top)+4;
- // Portrait temporarily borrows the existing bonus strip. Monster/HP, rune
- // art and the first card row remain unobscured; no extra layout row is created.
+ // Portrait borrows only the bonus half of the combined bonus/rune strip.
+ // Actual rune art and the first card row remain unobscured; no row is added.
  const guide=doc.documentElement?.dataset.portrait==='true'&&root.querySelector('.battle-target-guide')?.getBoundingClientRect();
  if(guide?.height){const x=clamp(guide.left+guide.width/2,left+10,right-10),y=guide.bottom-17;
-  return {x,y,rowTop:b.top,left,right,top:guide.top,maxWidth:guide.width-16,maxHeight:Math.max(18,y-guide.top-2),labelMax:guide.width-12,portrait:true};
+  return {x,y,rowTop:b.top,left,right,top:guide.top,bottom:guide.bottom,maxWidth:guide.width-16,maxHeight:Math.max(18,y-guide.top-2),labelMax:guide.width-12,portrait:true};
  }
  const visible=[...root.querySelectorAll('.combat-sentence .word-card')].map(n=>n.getBoundingClientRect()).filter(r=>r.width&&r.bottom>b.top&&r.top<b.bottom);
  const rowTop=visible.length?Math.max(b.top,Math.min(...visible.map(r=>r.top))):b.top+12;
@@ -42,7 +42,14 @@ export function createScoreOverlay(root){
  }
  function position(){if(!host)return;if(!root.isConnected){clear();return;}geometry=scoreOverlayGeometry(root);if(!geometry)return;
   const parent=doc.fullscreenElement??doc.body;if(host.parentNode!==parent)parent.append(host);
-  Object.assign(host.style,{left:geometry.x+'px',top:geometry.y+'px'});host.style.setProperty('--heat-label-max',geometry.labelMax+'px');host.dataset.anchor=geometry.portrait?'portrait-guide':'row-top';fit();
+  host.style.setProperty('--heat-label-max',geometry.labelMax+'px');
+  if(geometry.portrait){
+   // The current effect can wrap to two lines in the narrower combined strip.
+   // Measure it rather than reserving a fixed one-line allowance or clipping it.
+   geometry.y=geometry.bottom-label.getBoundingClientRect().height-3;
+   geometry.maxHeight=Math.max(12,(geometry.y-geometry.top-3)/1.08);
+  }
+  Object.assign(host.style,{left:geometry.x+'px',top:geometry.y+'px'});host.dataset.anchor=geometry.portrait?'portrait-guide':'row-top';fit();
  }
  function viewport(){stopEffects();position();}
  function hide(){if(doc.hidden)stopEffects();}
@@ -61,7 +68,7 @@ export function createScoreOverlay(root){
    doc.addEventListener('fullscreenchange',viewport);doc.addEventListener('atlas:viewport',viewport);doc.addEventListener('visibilitychange',hide);win.addEventListener('resize',viewport);position();tier(0);
    if(win.ResizeObserver){observer=new win.ResizeObserver(position);for(const n of [root.querySelector('.combat-sentence'),root.querySelector('.enemy-area')])if(n)observer.observe(n);}
   },
-  text(name,next){if(!host)return;if(name==='score')tier(Number(next));if(name==='label')label.textContent=String(next);},
+  text(name,next){if(!host)return;if(name==='score')tier(Number(next));if(name==='label'){label.textContent=String(next);position();}},
   score(event){if(!host)return;const state=heat.apply(event);if(state.duplicate)return;const feedback=scoreFeedback(event);host.dataset.feedback=feedback.kind;tier(state.value);number.style.removeProperty('color');number.style.removeProperty('text-shadow');
    const resonance=feedback.kind==='rune'?runeFxProfile(event.sourceId,event):null;
    if(state.burst&&!staticMode()){host.dataset.bursts=String(Number(host.dataset.bursts)+1);animate(number,[{filter:'brightness(1)',scale:'1'},{filter:`brightness(1.35)${resonance?` drop-shadow(0 0 8px ${resonance.color})`:''}`,scale:'1.1',offset:.35},{filter:'brightness(1)',scale:'1'}]);}

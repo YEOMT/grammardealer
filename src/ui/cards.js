@@ -3,13 +3,12 @@ import {operationText,cardDisplayScore,polishPreview} from './models.js';
 import {visibleForms,formLabel} from './formView.js';
 import {isIngForm} from '../data/language/desertLanguage.js';
 import { el, button, modal } from './dom.js';
-import {ING_FORM_GUIDE} from '../data/grammarGuideData.js';
 import {TURN_HAND_SEAL_LABEL} from '../data/stage5.js';
 import {installInputGuard,inputRevision} from './inputGuard.js';
 export const POS_LABELS = { NOUN: '명사', PRONOUN: '대명사', VERB: '동사', ADJECTIVE: '형용사', ADVERB: '부사', DETERMINER: '한정사', PREPOSITION: '전치사', FUNCTION: '연결어' };
 export const RARITY_LABELS = { COMMON: '일반', UNCOMMON: '고급', RARE: '희귀' };
 /** Display-only card model. No grammar inspection takes place while rendering. */
-export function wordCard(model, { zone, onActivate, onForm, onSelect, selected = false, readonly = false, compact = false, onUse, useCount, useDisabled=false, sealed=false } = {}) {
+export function wordCard(model, { zone, onActivate, onForm, onEdit, onSelect, selected = false, readonly = false, compact = false, onUse, useCount, useDisabled=false, sealed=false } = {}) {
   if(model.cardKind==='OBSTACLE')return obstacleCard(model,{zone,onSelect,selected,readonly,compact});
   if(model.cardKind==='OPERATION')return operationCard(model,{zone,onSelect,selected,readonly,compact,onUse,useCount,useDisabled});
   const node = el('article', { class: `word-card pos-${model.pos || 'NOUN'} rarity-${model.rarity} polish-${model.polish||0} ${selected ? 'selected' : ''} ${compact ? 'compact' : ''} ${sealed?'turn-sealed':''}`, dataset: { cardId: model.id, lexemeId: model.lexemeId, zone: zone || 'readonly',sealed:String(sealed) } });
@@ -36,25 +35,28 @@ export function wordCard(model, { zone, onActivate, onForm, onSelect, selected =
   if(onSelect){
     node.classList.add('selectable-card');
     const foot=body.querySelector('.card-footline');node.append(foot);
+    const info=body.querySelector('.card-info');
+    if(info&&document.documentElement.dataset.portrait==='true'){
+      // Keep the separate detail action outside the move-card body. Touch target
+      // adjustment must not turn an ordinary word tap into a detail dialog.
+      info.classList.add('card-footer-detail');
+      info.replaceChildren(el('span',{class:'card-detail-metadata'},...[...foot.children]),el('span',{'aria-hidden':'true',text:'ⓘ'}));
+      foot.append(info);
+    }
     foot.append(button(selected?'✓':'□',e=>{e.stopPropagation();onSelect(model.id);},'card-select',{disabled:readonly,'aria-label':`${model.surface} 버리기 선택`,'aria-pressed':String(selected),onpointerdown:e=>e.stopPropagation(),onkeydown:e=>e.stopPropagation()}));
   }
-  if (onForm) node.append(button('형태 ▾', e => { e.stopPropagation(); onForm(model.id); }, 'form-button', { disabled:readonly,'aria-label': `${model.surface} 형태 선택`, onpointerdown: e => e.stopPropagation() }));
+  if (onForm&&visibleForms(model.pos,model.forms).length>1) node.append(button('형태 ▾', e => { e.stopPropagation(); onForm(model.id); }, 'form-button', { disabled:readonly,'aria-label': `${model.surface} 형태 선택`, onpointerdown: e => e.stopPropagation() }));
+  if(onEdit)node.append(button('⋯',e=>{e.stopPropagation();onEdit(model.id);},'card-edit-button',{disabled:readonly,'aria-label':`${model.surface} 세부 편집`,onpointerdown:e=>e.stopPropagation()}));
   if(zone==='sentence')node.append(el('div',{class:'card-motion'},...[...node.childNodes]));
   return node;
 }
 export function formMenu(model, forms, onSelect, { onMoveLeft, onMoveRight, onRemove, onCopy, onSwap, editor=false } = {}) {
   let view;forms=visibleForms(model.pos,forms);
   const choices = el('div', { class: 'form-choices' }, forms.map(form => { const duplicate = forms.filter(f => f.surface === form.surface).length > 1; const choice = button('', () => { view.close(); onSelect(form.id || form.formId); }, `form-choice ${form.aliasFormIds.includes(model.formId) ? 'current' : ''}`, { 'aria-label': `형태 ${form.surface}${duplicate ? ` · ${form.labelKo}` : ''}`, dataset: { formId: form.id || form.formId,formAliases:form.aliasFormIds.join(' ') } }); choice.append(el('strong', { text: form.surface }), el('small', { text: form.id==='form.be.base'?'원형':isIngForm(form)?'-ing형':formLabel(form) || '기본형' })); return choice; }));
-  if(forms.some(f=>f.grammaticalFeatures.tense==='PAST')){
-    const groups=[['현재 / 원형',f=>!isIngForm(f)&&!['PAST','PAST_PARTICIPLE'].includes(f.grammaticalFeatures.tense)],['과거',f=>f.grammaticalFeatures.tense==='PAST'],['과거분사(p.p.)',f=>f.grammaticalFeatures.tense==='PAST_PARTICIPLE'],['-ing형',f=>isIngForm(f)]];
-    const buttons=[...choices.children];choices.classList.add('grouped-forms');choices.replaceChildren(...groups.filter(([,match])=>forms.some(match)).map(([label,match])=>el('section',{class:'form-group'},el('h3',{text:label}),el('div',{class:'form-choices'},...forms.flatMap((f,i)=>match(f)?[buttons[i]]:[])))));
-  }
-  if(['ADJECTIVE','ADVERB'].includes(model.pos)&&forms.some(f=>f.grammaticalFeatures.degree==='COMPARATIVE')){
-    const buttons=[...choices.children];choices.classList.add('grouped-forms');choices.replaceChildren(...[['원급','POSITIVE'],['비교급','COMPARATIVE'],['최상급','SUPERLATIVE']].filter(([,degree])=>forms.some(f=>f.grammaticalFeatures.degree===degree)).map(([label,degree])=>el('section',{class:'form-group'},el('h3',{text:label}),el('div',{class:'form-choices'},...forms.flatMap((f,i)=>f.grammaticalFeatures.degree===degree?[buttons[i]]:[])))));
-  }
   const extras = el('div', { class: 'dialog-actions wrap' }, onMoveLeft && button(editor?'← 앞으로':'← 왼쪽으로', () => { view.close(); onMoveLeft(); }, 'secondary'), onMoveRight && button(editor?'뒤로 →':'오른쪽으로 →', () => { view.close(); onMoveRight(); }, 'secondary'), onSwap && button('손패와 맞교환', () => { view.close(); onSwap(); }, 'secondary'), onCopy && button('한 장 복사', () => { view.close(); onCopy(); }, 'secondary'), onRemove && button(editor?'손패로 회수':'카드 회수', () => { view.close(); onRemove(); }, 'secondary'));
-  view = modal(`${model.surface} · ${editor?'카드 편집':'형태 선택'}`, [editor&&el('p',{class:'card-editor-current',text:`현재 형태 · ${model.surface}`}),choices, extras,editor&&el('div',{class:'dialog-actions'},button('완료',()=>view.close(),'primary'),button('취소',()=>view.close(),'quiet'))]);
+  view = modal(`${model.surface} · ${editor?'카드 편집':'형태 선택'}`, [editor&&el('p',{class:'card-editor-current',text:`현재 형태 · ${model.surface}`}),choices, extras,editor&&el('div',{class:'dialog-actions'},button('취소',()=>view.close(),'quiet'),button('완료',()=>view.close(),'primary'))]);
   view.dialog.classList.add('form-dialog');
+  view.dialog.classList.add('compact-form-dialog');
   if(editor)view.dialog.classList.add('card-editor-dialog');
   return view;
 }

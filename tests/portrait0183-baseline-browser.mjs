@@ -1,0 +1,13 @@
+/** Same assigned pager stress snapshot before/after; 14 cards with a 10-card
+ * limit is an intentional over-capacity display probe, not a legal expedition. */
+import {chromium} from '@playwright/test';
+import fs from 'node:fs/promises';
+import {mountCombatQA} from './helpers/combat-ui-browser.js';
+const out=process.env.SB_PORTRAIT_BASELINE_OUT??'.local-validation/v0183/before';await fs.mkdir(out,{recursive:true});
+const browser=await chromium.launch();const report=[];
+try{for(const [width,height] of [[320,480],[360,600],[390,690],[412,740],[430,760]]){
+ const ctx=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true}),page=await ctx.newPage();await page.goto(process.env.SB_BASE_URL??'http://127.0.0.1:5194/');await page.locator('#start-run').waitFor();await page.evaluate(mountCombatQA);
+ await page.evaluate(()=>{const s=q.c.getState();s.combat.sentenceSlots=s.activeCardIds.slice(0,10).map(cardInstanceId=>({cardInstanceId,selection:null}));s.combat.handIds=s.activeCardIds.slice(10,24);s.combat.drawIds=s.activeCardIds.slice(24);s.runes.slotLimit=4;const ids=['rune.longSentence','rune.perfectSentence','rune.svo','rune.svc'];s.runes.orderedInstanceIds=ids;s.runes.instances=Object.fromEntries(ids.map(id=>[id,{instanceId:id,runeId:id,level:2}]));q.c._state=s;q.show();});await page.waitForTimeout(150);
+ const measure=async()=>{const{monsterViewFor}=await import('/src/ui/monsterArt.js');const r=s=>document.querySelector(s)?.getBoundingClientRect().toJSON(),c=document.querySelector('.hand-cards>.word-card');return{title:document.querySelector('.card-pager').textContent,memory:{...q.view.handPageMemory},firstWidth:getComputedStyle(c).width,firstHidden:c.hidden,handWidth:r('.hand-cards'),card:r('.hand-cards>.word-card:not([hidden])'),stage:r('.enemy-area'),monster:r('.monster-art-motion'),monsterBody:monsterViewFor(document.querySelector('.enemy-avatar'))?.visibleRect(),board:r('.combat-sentence'),guide:r('.battle-target-guide'),runes:r('.rune-panel')};};
+ const initial=await page.evaluate(measure);await page.screenshot({path:`${out}/${width}.png`});await page.getByRole('button',{name:'다음 손패 페이지',exact:true}).tap();const paged=await page.evaluate(measure);await page.evaluate(()=>document.dispatchEvent(new Event('atlas:viewport')));await page.waitForTimeout(50);const rerender=await page.evaluate(measure);report.push({width,height,initial,paged,rerender});await ctx.close();
+}await fs.writeFile(out+'/measurements.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report.map(r=>({width:r.width,initial:r.initial.title,page:r.paged.title,rerender:r.rerender.title,first:r.rerender.firstWidth})),null,2));}finally{await browser.close();}

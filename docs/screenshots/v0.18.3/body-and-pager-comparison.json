@@ -1,0 +1,78 @@
+{
+  "method": "Before: reconstruct registered idle/hit alpha-union body from archived transformed original-canvas DOM box and unchanged source bounds. After: live monsterViewFor.visibleRect(); reconstruct cross-check <0.02px. Stage total differs because guide was moved out; do not compare stage totals as body heights. Snapshot is same over-capacity14/10 pager probe, not a legal campaign.",
+  "assetBounds": [
+    1254,
+    1254,
+    248,
+    251,
+    1032,
+    1048
+  ],
+  "rows": [
+    {
+      "viewport": "320x480",
+      "beforeBodyHeightDerived": 16.0,
+      "afterBodyHeightLive": 80.0,
+      "afterBodyWidthLive": 78.7,
+      "beforeStageTotalIncludingGuide": 124,
+      "afterStageExcludingMovedGuide": 90,
+      "handCardWidth": 58.796875,
+      "handCardHeight": 60,
+      "afterPageSize": 5,
+      "pageAfterViewport": 1,
+      "finiteAfterViewport": true
+    },
+    {
+      "viewport": "360x600",
+      "beforeBodyHeightDerived": 25.0,
+      "afterBodyHeightLive": 125.0,
+      "afterBodyWidthLive": 122.96,
+      "beforeStageTotalIncludingGuide": 125,
+      "afterStageExcludingMovedGuide": 135,
+      "handCardWidth": 55,
+      "handCardHeight": 64,
+      "afterPageSize": 6,
+      "pageAfterViewport": 1,
+      "finiteAfterViewport": true
+    },
+    {
+      "viewport": "390x690",
+      "beforeBodyHeightDerived": 101.0,
+      "afterBodyHeightLive": 172.19,
+      "afterBodyWidthLive": 169.38,
+      "beforeStageTotalIncludingGuide": 215,
+      "afterStageExcludingMovedGuide": 188,
+      "handCardWidth": 60,
+      "handCardHeight": 74,
+      "afterPageSize": 6,
+      "pageAfterViewport": 1,
+      "finiteAfterViewport": true
+    },
+    {
+      "viewport": "412x740",
+      "beforeBodyHeightDerived": 151.0,
+      "afterBodyHeightLive": 183.01,
+      "afterBodyWidthLive": 180.03,
+      "beforeStageTotalIncludingGuide": 265,
+      "afterStageExcludingMovedGuide": 238,
+      "handCardWidth": 63.65625,
+      "handCardHeight": 74,
+      "afterPageSize": 6,
+      "pageAfterViewport": 1,
+      "finiteAfterViewport": true
+    },
+    {
+      "viewport": "430x760",
+      "beforeBodyHeightDerived": 171.0,
+      "afterBodyHeightLive": 191.87,
+      "afterBodyWidthLive": 188.74,
+      "beforeStageTotalIncludingGuide": 285,
+      "afterStageExcludingMovedGuide": 258,
+      "handCardWidth": 66.65625,
+      "handCardHeight": 74,
+      "afterPageSize": 6,
+      "pageAfterViewport": 1,
+      "finiteAfterViewport": true
+    }
+  ]
+}

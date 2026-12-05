@@ -1,3 +1,11 @@
+## 0.18.3 · Mobile UX & Final Identity
+
+세로 화면의 손패 페이지 계산과 카드 잘림을 보완하고, 카드 본문 회수와 형태 선택을 분리했습니다. 몬스터 좌우 HUD·통합 보너스/룬 행, 간결한 공략·선택창, 저장 왼쪽/진행 오른쪽 배치를 적용합니다. 설치는 선택 사항이며 원정 시작 시 전체화면을 자동 요청하지 않습니다.
+
+새 공식 주소는 [Syntax Atlas](https://yeomt.github.io/syntaxatlas/), 저장소 전환 대상은 [YEOMT/syntaxatlas](https://github.com/YEOMT/syntaxatlas)입니다. **이번 PR은 전환 준비이며, 실제 이름 변경·공개 배포는 승인 후 진행합니다.** 현재 개발 저장소는 `YEOMT/grammardealer`입니다. [전환 순서·저장 보존](docs/SYNTAXATLAS_ADDRESS_TRANSITION.md) · [실행 결과](docs/MOBILE_UX_FINAL_IDENTITY_0.18.3_REPORT.md).
+
+아래 버전 기록의 옛 주소·명령은 당시의 근거로 보존합니다. 현재 production 경로 검사는 `/syntaxatlas/`를 사용하며 IndexedDB `sentence-balatro-v0-1` 등 저장 식별자는 유지합니다.
+
 ## 0.18.2 · Portrait & Intuitive UI
 
 세로 화면에서도 기존 전투를 진행합니다. 5/6열·기본 3행 조합대, 카드 편집, 가로 룬 행과 하단 행동 버튼을 지원하고 상점 연마 미리보기·보스 13종 공략을 정돈했습니다. 앱 버전만 변경하며 원정·점수·저장 정책은 유지합니다. [실제 검증과 한계](docs/PORTRAIT_INTUITIVE_UI_0.18.2_REPORT.md).

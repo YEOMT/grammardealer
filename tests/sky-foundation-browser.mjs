@@ -14,9 +14,10 @@ try{
   await page.setViewportSize({width,height});
   await page.evaluate(async()=>{const[{cardModel},{formMenu}]=await Promise.all([import('/src/ui/models.js'),import('/src/ui/cards.js')]);const m=cardModel({instanceId:'be',cardDefId:'card.be',polishLevel:0},null,'0.4.0');formMenu(m,m.forms,id=>window.selectedForm=id);});
   await page.locator('dialog[open]').waitFor();
-  const boxes=await page.locator('dialog[open] .form-group').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));
-  assert.equal(boxes.length,4);assert.equal(boxes[0].width,boxes[1].width);assert.ok(boxes[0].bottom<=boxes[1].top&&boxes[1].bottom<=boxes[2].top);assert.equal(boxes[2].top,boxes[3].top);assert.ok(boxes[2].right<=boxes[3].left);
-  assert.equal(await page.locator('[data-form-id="form.be.base"] small').innerText(),'원형');assert.equal(await page.locator('.form-group h3').last().innerText(),'-ing형');
+  // v0.18.3 §6 replaces repeated group headings with compact choices, preserving every form ID.
+  const boxes=await page.locator('dialog[open] .form-choice').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));
+  assert.equal(boxes.length,8);assert.ok(boxes.every(r=>r.width>=70&&r.height>=44&&r.top>=0&&r.bottom<=height));
+  assert.equal(await page.locator('[data-form-id="form.be.base"] small').innerText(),'원형');assert.equal(await page.locator('[data-form-id="form.be.ing"] small').innerText(),'-ing형');
   assert.ok(await page.locator('dialog').evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight));
   await page.screenshot({path:`${out}/forms-${width}.png`});captures.push(`forms-${width}.png`);await page.locator('[data-form-id="form.be.base"]').click();assert.equal(await page.evaluate(()=>selectedForm),'form.be.base');await page.locator('dialog').waitFor({state:'detached'});checks.push(`FORM_ROWS_${width}`);
  }
